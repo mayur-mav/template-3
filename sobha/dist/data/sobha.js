@@ -27,7 +27,7 @@ export const builderData = [
       "Possession: September 2028",
       "Lifestyle Amenities: Grand Clubhouse, Swimming Pool & Gymnasium",
       "Connectivity: Satellite Town Ring Road (STRR) (0.1 km) and Chikka Tirupathi Temple (2.5 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1265/347/PR/020226/008445",
+      "26+ acres master-planned community with 388 plots",
     ],
     specs: {
       possession: "September 2028",
@@ -158,12 +158,13 @@ export const builderData = [
     ],
     overview: "Sobha One World is a massive luxury high-rise residential township by SOBHA Limited located in Greater Whitefield, Hoskote (off Old Madras Road near the Hoskote Toll). Spread across a 48-acre net parcel (part of a larger 300-acre master plan), the project features 14 high-rise wings (3B + G + 45/46 floors) housing 3,484+ premium units, offering 1, 2, 3, and 4 BHK configurations with extensive green spaces and top-tier township amenities.",
     highlights: [
-      "High-Rise Luxury Integrated Township",
-      "Configuration: 2, 3 & 4 BHK Apartments across 48.00 Acres",
-      "Possession: July 2032 onwards (Phased)",
-      "Lifestyle Amenities: Grand Clubhouse, Swimming Pool & Kids Pool & Fully Equipped Gymnasium",
-      "Connectivity: Hoskote Toll / Old Madras Road (0.5 km) and ITPL Whitefield (8.7 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1250/304/PR/080526/008634",
+      "One Club: 1,00,000 sq ft social hub on 2.4 acres",
+      "One Emporium: 65,000 sq ft single-storey retail space managed by Sobha",
+      "Column-free living & dining area extending to panoramic views",
+      "5 themed landscape zones including Zen courtyard & Tuscan gardens",
+      "3 multi-purpose halls & grand hospitality lobbies in clubhouse",
+      "Premium sports amenities including a dedicated squash court",
+      "Dedicated co-working space, conference room & business lounge"
     ],
     specs: {
       possession: "July 2032 onwards (Phased)",
@@ -289,12 +290,11 @@ export const builderData = [
     ],
     overview: "SOBHA Altair is an exclusive, low-density luxury residential development by SOBHA Limited located in Hadosiddapura, off Sarjapur Main Road in East Bengaluru. Spread across 3.31 acres, the project features 3 high-rise towers (2B + G + 18 floors) housing just 207 ultra-luxurious 3 and 4 BHK residences designed with signature SOBHA construction quality, panoramic views, and wellness-centric amenities.",
     highlights: [
-      "Waterfront-Inspired Low-Density Sky Residences",
-      "Configuration: 3 & 4 BHK Luxury Residences (207 Units) across 3.31 Acres",
-      "Possession: May 2031",
-      "Lifestyle Amenities: Luxury Clubhouse, Leisure Pool & Sunken Deck & Gymnasium & Outdoor Fitness Corner",
-      "Connectivity: RGA Tech Park (0.6 km) and Carmelaram Railway Station (2.6 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/070126/008388",
+      "Only 207 residences on 3.3 acres for exclusive low-density living",
+      "Urban oasis shaped by biophilic-inspired contemporary architecture",
+      "Features a dedicated clubhouse wing for curated lifestyle amenities",
+      "Senior citizens gazebo and alfresco deck for social interactions",
+      "Direct access to Sarjapur Road, Outer Ring Road and Hosur Road"
     ],
     specs: {
       possession: "May 2031",
@@ -428,12 +428,12 @@ export const builderData = [
     ],
     overview: "SOBHA Townpark is a 33.17-acre New York City-themed integrated township by SOBHA Limited located on Hosur Road (NH 44) in Yadavanahalli, near Electronic City, South Bengaluru. Designed across distinct NYC-inspired borough phases (Manhattan Towers, Brooklyn Towers, Madison Heights, and Hamptons), the township features over 70% open green space, multiple clubhouses, a 90m cricket ground, and 1, 2, 3, and 4 BHK luxury residences.",
     highlights: [
-      "New York City-Themed Integrated Township",
-      "Configuration: 1, 2, 3 & 4 BHK Luxury Apartments across 33.17 Acres",
-      "Possession: December 2026 - June 2033 (Phased)",
-      "Lifestyle Amenities: Town Centre & Cluster Clubhouses, 90m Diameter Cricket Ground & Lap & Leisure Swimming Pools",
-      "Connectivity: Attibele Industrial Area (3.0 km) and Chandapura Junction (5.7 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/230125/007418",
+      "Themed Literary Walk featuring Tabebuia Rosea-lined avenues and seating",
+      "Ergonomically designed kitchens using the efficient work triangle principle",
+      "Strategic proximity to Electronic City and Attibele Industrial Area",
+      "Within 7 minutes of Harvest International School and Oxford Medical College",
+      "Metropolitan Club and Astoria Pool featuring extensive lifestyle facilities",
+      "Properties with 100% power backup available"
     ],
     specs: {
       possession: "December 2026 - June 2033 (Phased)",
@@ -574,9 +574,9 @@ export const builderData = [
       "Nature-Inspired Premium Plotted Development",
       "Configuration: Residential Villa Plots (265 Units) across 18 Acres",
       "Possession: December 2028",
-      "Lifestyle Amenities: MasterClass Clubhouse, Swimming Pool & Kids Pool & Fully Equipped Gymnasium",
-      "Connectivity: Doddaballapur Main Road (1.2 km) and Rajanukunte Railway Station (2.1 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/472/PR/210325/007605",
+      "Project features 45% open area for a spacious and airy environment",
+      "Five parks spread across a total area of 1.92 acres for leisure and recreation",
+      "Project includes 15m, 12m, and 9m wide internal roads for easy access"
     ],
     specs: {
       possession: "December 2028",
@@ -718,12 +718,13 @@ export const builderData = [
     ],
     overview: "SOBHA Neopolis is a sprawling Greek-themed luxury residential township by SOBHA Limited located at Panathur, off Marathahalli-Outer Ring Road in East Bengaluru. Set across 25.8 acres with 19 high-rise wings (2B + G + 18 floors) housing 1,875 units, the project offers Mediterranean-style living with 1, 3, 3.5, and 4 BHK residences, three Santorini-inspired clubhouses (77,850 sq. ft. total), an Aqua Park, and 78% open green space.",
     highlights: [
-      "Grecian-Themed Mediterranean High-Rise Township",
-      "Configuration: 1, 3, 3.5 & 4 BHK Luxury Apartments across 25.80 Acres",
-      "Possession: December 2028 – December 2031 (Phased)",
-      "Lifestyle Amenities: 3 Santorini-Style Clubhouses (77,850 sq ft), Meandering Pool & Aqua Park & Gymnasium & Health Club",
-      "Connectivity: Panathur Main Road (0.2 km) and RMZ Ecospace / Outer Ring Road (3.5 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/200923/006269",
+      "25-acre Greek-themed estate with 78% open spaces and pedestrian zones",
+      "Three massive Santorini-style clubhouses spanning 77,850 sq. ft.",
+      "Parthenon-inspired Olympus Plaza and stone clock tower for stargazing",
+      "Strategic connectivity to upcoming Metro Phase 2A and major tech parks",
+      "Extensive aqua park featuring a meandering pool and water slides",
+      "Smart homes featuring double-height private gardens for organic farming",
+      "Santorini Village with multi-level decks and unique flea market space"
     ],
     specs: {
       possession: "December 2028 – December 2031 (Phased)",
@@ -869,12 +870,12 @@ export const builderData = [
     ],
     overview: "SOBHA Ayana is a modern tropical-themed luxury residential enclave by SOBHA Limited located at Balagere, off Panathur Main Road and Outer Ring Road in East Bengaluru. Set across 6.28 acres within the larger 81-acre SOBHA Dream Acres township master plan, the project features 12 high-rise towers (2B + G + 14 floors) housing 683 exclusive residences offered strictly in spacious 3 BHK formats.",
     highlights: [
-      "Modern Tropical Living Integrated Within SOBHA Dream Acres",
-      "Configuration: 3 BHK Luxury Residences (683 Units) across 6.28 Acres",
-      "Possession: December 2031",
-      "Lifestyle Amenities: Grand Clubhouse & Activity Arena, Resort-Style Swimming Pool & Deck & Modern Gymnasium",
-      "Connectivity: Panathur Main Road (0.5 km) and National Public School (NPS) Marathahalli (2.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/030824/006958",
+      "3 acres of dedicated tropical forestscape for immersive nature living",
+      "5 grand clubhouses across 1.5 lakh sq. ft with over 100 amenities",
+      "Maximum privacy and better airflow with zero common walls between units",
+      "Pedestrian-friendly design with traffic-free walkways and basement ramps",
+      "Strategic location near the upcoming Namma Metro Phase 2A station",
+      "Superior build quality ensured by 1,456 rigorous pre-handover checks"
     ],
     specs: {
       possession: "December 2031",
@@ -1001,12 +1002,12 @@ export const builderData = [
     ],
     overview: "SOBHA Infinia is an ultra-luxurious residential development by SOBHA Limited located in Jakkasandra Extension, Koramangala 1st Block, directly opposite Agara Lake and seamlessly connecting Koramangala to HSR Layout and the Sarjapur Road / ORR tech corridors. Spread across 4.71 acres, the high-rise enclave features 3 towers (G + 13/14 floors) with 196 exclusive 3 and 4 BHK residences offering wraparound balcony views, minimal density, and a 20,000 sq. ft. clubhouse.",
     highlights: [
-      "Ultra-Luxe Urban Residences Opposite Agara Lake",
-      "Configuration: 3 & 4 BHK Ultra-Luxury Residences (196 Units) across 4.71 Acres",
-      "Possession: June 2030 - December 2030 (Phased)",
-      "Lifestyle Amenities: 20,000 Sq. Ft. Luxury Clubhouse, Reflexology Path & Step Garden & Swimming Pool & Kids Splash Pool",
-      "Connectivity: Agara Lake Park (0.3 km) and HSR Layout 27th Main (1.2 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/030824/006957",
+      "Low-density 4.7-acre enclave with only 196 units for enhanced privacy",
+      "Prime connectivity to Agara Lake Metro and major tech hubs like Intel",
+      "Premium residences featuring dedicated domestic help quarters",
+      "Curated wellness amenities including a pet park and reflexology path",
+      "Proximity to premier social infrastructure in HSR Layout and Koramangala",
+      "Properties with 100% power backup available"
     ],
     specs: {
       possession: "June 2030 - December 2030 (Phased)",
@@ -1148,12 +1149,12 @@ export const builderData = [
     ],
     overview: "SOBHA Magnus is an eco-luxe, biophilic-inspired high-rise residential enclave by SOBHA Limited located off Bannerghatta Main Road in Kothnur / Kalena Agrahara, South Bengaluru. Spread across 5.85 acres, the project comprises 294 exclusive 3 and 4 BHK luxury residences designed with climate-responsive architecture, extensive green features, and over 20 lifestyle amenities including a 2-storeyed clubhouse.",
     highlights: [
-      "Biophilic Eco-Luxe High-Rise Residences",
-      "Configuration: 3 & 4 BHK Eco-Luxe Residences (294 Units) across 5.85 Acres",
-      "Possession: May 2030",
-      "Lifestyle Amenities: 2-Storeyed Luxury Clubhouse, Swimming Pool & Kids Splash Pool & Fully Equipped Gymnasium",
-      "Connectivity: Mount St. Joseph (1.0 km) and Christ University (Bannerghatta Campus) (1.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/310/PR/131025/008160",
+      "Eco-luxe abodes, biophilic design, fluidic facades",
+      "Passive design principles for climate-responsive living spaces",
+      "Over 3.5 acres open space with 1.8 acres foliaged landscape",
+      "Linear towers offer unobstructed views, privacy, cross-ventilation",
+      "13,000 sq. ft. club spans across the ground and first floors",
+      "Smart home integrations for modern, convenient living"
     ],
     specs: {
       possession: "May 2030",
@@ -1287,12 +1288,12 @@ export const builderData = [
     ],
     overview: "SOBHA Galera is an ultra-exclusive, Spanish town-inspired enclave of luxury row houses by SOBHA Limited, located near Kannamangala on the Whitefield-Hoskote Road in East Bengaluru. Spread across 4.08 acres, the low-density development features just 40 private duplex and triplex row residences (32 Duplex and 8 Triplex units) crafted with traditional Spanish aesthetic accents, private open-to-sky courtyards, fountain features, and lush tree-lined avenues.",
     highlights: [
-      "Spanish Galera Town-Inspired Ultra-Luxe Row Houses",
-      "Configuration: 4 BHK Duplex & Triplex Luxury Row Houses (40 Units) across 4.08 Acres",
-      "Possession: December 2026",
-      "Lifestyle Amenities: Fountain Belleza & Majestic Entry Plaza, The Club & Community Lounge & Corner Cove & Leisure Trail",
-      "Connectivity: Orion Uptown Mall (2.5 km) and Brigade Signature Towers (3.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/050123/005601",
+      "Spanish villa inspired architecture with elegant sloping roofs",
+      "Spacious triplex homes with private lift provision",
+      "Private garden space for outdoor activities in every row house",
+      "An elegant Spanish-style fountain Belleza that delights the senses",
+      "Well connected to National Highway 75",
+      "Properties with 100% power backup available"
     ],
     specs: {
       possession: "December 2026",
@@ -1415,12 +1416,13 @@ export const builderData = [
     ],
     overview: "Sobha Valley View is a ready-to-move premium residential development by SOBHA Limited located in Hosakerehalli, Banashankari 3rd Stage, South Bengaluru. Spanning 7.17 acres with 75% open green space, the development features 4 high-rise towers (2B + G + 13 floors) housing 312 luxury residences in 2 and 3 BHK formats, accompanied by a 20,000 sq. ft. G+3 clubhouse and scenic views of the surrounding green valley.",
     highlights: [
-      "Scenic Hill-Facing Premium Residential Enclave",
-      "Configuration: 2 & 3 BHK Luxury Apartments (312 Units) across 7.17 Acres",
-      "Possession: Ready to Move",
-      "Lifestyle Amenities: 20,000 Sq. Ft. G+3 Grand Clubhouse, 3-Acre 'Social Sphere' Recreation Park & Outdoor Swimming Pool & Sunbathing Deck",
-      "Connectivity: PES University (BSK Campus) (1.5 km) and Gopalan Arcade Mall / Mysore Road (2.2 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/310/PR/170916/000117",
+      "Spacious 4.66-acre development with elegant floral pergolas and gazebos",
+      "Comprehensive fitness facilities including cycling and jogging tracks",
+      "Seamless connectivity to NICE Road and Outer Ring Road",
+      "Elite clubhouse featuring dedicated cards, carrom, and pool table lounges",
+      "Sustainable living with an advanced on-site organic waste converter",
+      "Two level podium designed for car-free recreational activities",
+      "Features a grand entrance with contemporary architecture design"
     ],
     specs: {
       possession: "Ready to Move",
@@ -1545,12 +1547,13 @@ export const builderData = [
     ],
     overview: "SOBHA Insignia is an exclusive, ultra-low-density boutique residential project by SOBHA Limited located on GEAR School Road in Bhoganahalli, behind Wells Fargo (Devarabisanahalli) near the Bellandur / ORR tech corridor in East Bengaluru. Set across 1.0 acre, the single-tower development (2B + G + 8 floors) comprises just 33 bespoke luxury residences in 3 BHK, 3.5 BHK (with home office), and 4 BHK configurations integrated with home automation and climate-adaptive smart features.",
     highlights: [
-      "Bespoke Smart Luxury & Low-Density Boutique Residences",
-      "Configuration: 3, 3.5 & 4 BHK Smart Luxury Residences (33 Units) across 1.00 Acre",
-      "Possession: March 2026",
-      "Lifestyle Amenities: Signia Swimming Pool & Kids Splash Pool, Boutique Clubhouse & Gym & Reflexology Path & Landscaped Garden",
-      "Connectivity: GEAR Innovative International School (0.3 km) and Wells Fargo / Embassy TechVillage (1.2 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/030922/005212",
+      "Sobha developer has a 30-year legacy and 150+ projects completed",
+      "Bespoke luxury residences project offering only 33 units",
+      "Adjacent to Bellandur; ideal for Bengaluru's workforce",
+      "Smart home automation for remote communication and control",
+      "Project construction using precast advance technology",
+      "Seamless RFID access for hassle-free entry and exit",
+      "38.35% price appreciation in the last 1 year"
     ],
     specs: {
       possession: "March 2026",

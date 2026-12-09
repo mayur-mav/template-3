@@ -22,12 +22,13 @@ export const builderData = [
     ],
     overview: "The Right Life (Mana Skanda The Right Life) is a 100+ acre child-centric mega township co-developed by Mana Projects and Skanda Group on Sarjapur-Varthur Main Road, East Bengaluru. Designed with over 84% open green space, the development is divided into themed provinces (including Lake Province, Sports Province, and Forest Province) offering 2, 3, 3.5, and 4 BHK high-rise residences along with sky homes and world-class integrated amenities.",
     highlights: [
-      "Child-Centric & Sustainable Integrated Mega Township",
-      "Configuration: 2, 3, 3.5 & 4 BHK Apartments & Sky Homes across 100.00 Acres",
-      "Possession: December 2035",
-      "Lifestyle Amenities: Mega Clubhouse (3.5 Lakh Sq. Ft.), Half Olympic Swimming Pool & Gymnasium & Fitness Studio",
-      "Connectivity: Inventure Academy (0.4 km) and Greenwood High International School (2.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/280324/006766",
+      "Bengaluru's largest child-centric township is on Sarjapur- Varthur Road",
+      "20+ World-class lifestyle amenities",
+      "Closely located to State Highway 35",
+      "Lake-side lifestyle, next to pristine lake",
+      "Biophilic landscape design",
+      "A central roundabout area to provide a feeling of vastness",
+      "Own your dream home with just 15% booking amount"
     ],
     specs: {
       possession: "December 2035",
@@ -171,12 +172,13 @@ export const builderData = [
     ],
     overview: "Mana Vista is a high-rise residential project by Mana Projects located at Gattahalli, off Sarjapur Road, South-East Bengaluru. Set on a 5.5 to 6-acre land parcel featuring 3 high-rise towers (2B + G + 14 floors) and 440+ units, the development offers 2, 2.5, and 3 BHK homes designed around 80% open green space and panoramic 180-degree lake views.",
     highlights: [
-      "Lakeview Park-Centric Residential Enclave",
-      "Configuration: 2, 2.5 & 3 BHK Apartments across 6 Acres",
-      "Possession: December 2030",
-      "Lifestyle Amenities: 3-Floor Clubhouse (12,000 sq ft), Gymnasium & Swimming Pool & Lakeview Deck",
-      "Connectivity: National Public School (NPS) (2.8 km) and Wipro Corporate Office (5.7 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/150325/007585",
+      "Breathtaking 180-degree panoramic lake views",
+      "Low-density living with 440 units spread across 6 acres",
+      "Terrace infinity pool and clubhouse with tiered greenery",
+      "Walking distance to Anandi International and Prakriya schools",
+      "Dedicated Paw Park for pet-friendly living",
+      "Pickleball court and cricket practice nets for sports enthusiasts",
+      "Just 5 km from the Metro Yellow Line at Hosa Road"
     ],
     specs: {
       possession: "December 2030",
@@ -306,12 +308,13 @@ export const builderData = [
     ],
     overview: "Mana Cresta is a premium residential development by Mana Projects located at Chikkanayakanahalli, off Sarjapur Road in South-East Bengaluru. Spread across 2.45 acres, the project consists of 4 high-rise towers (B + G + 7/8 floors) offering 180 residences in 2.5 and 3 BHK configurations designed with curvilinear architecture, zero-dead-space floor plans, and landscaped balconies.",
     highlights: [
-      "Nature-Inspired Contemporary High-Rise Living",
-      "Configuration: 2.5 & 3 BHK Apartments across 2.45 Acres",
-      "Possession: December 2028",
-      "Lifestyle Amenities: Gymnasium & Open Gym, Clubhouse & Swimming Pool",
-      "Connectivity: Primus Public School (0.5 km) and NPS East School (0.9 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/161224/007303",
+      "Nature-inspired design with landscaped balconies",
+      "Square-shaped floor plans, with no dead space",
+      "Only 6 flats per floor",
+      "EV charging station and tree court",
+      "Feature wall with lawn and tree planters",
+      "An excerpt of green hub",
+      "Unobstructed sunrise and sunset views"
     ],
     specs: {
       possession: "December 2028",
@@ -455,12 +458,13 @@ export const builderData = [
     ],
     overview: "Mana Dale is a luxury residential development by Mana Projects situated in Kodathi, off Sarjapur Road, East Bengaluru. Spread across 6.97 acres with 75% open spaces, the project features 6 high-rise towers (3B + G + 28 floors) and 680 units offering 3 and 4 BHK residences designed around 300+ mature trees, century-old orchards, and a massive 55,000 sq. ft. clubhouse.",
     highlights: [
-      "Tropical Nature-Inspired High-Rise Community",
-      "Configuration: 3 & 4 BHK Apartments across 6.85 Acres",
-      "Possession: December 2032",
-      "Lifestyle Amenities: Grand Clubhouse (55,000 sq ft), Gymnasium & Outdoor Gym & Swimming Pool & Skywalk",
-      "Connectivity: Vidya Siri College of Pharmacy (1.2 km) and Primus Public School (2.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/091123/006409",
+      "Tropicale paradise themed apartments nestled in the heart of the city",
+      "Extensive landscaped gardens and 75% open spaces",
+      "Largest clubhouse in the vicinity of 55000 sqft with 45 plus amenities",
+      "Just 4 units per floor for more privacy",
+      "Outdoor working pods surrounded by the sights and sounds of nature",
+      "Designed considering sun and wind path",
+      "Construction using Mivan Technology"
     ],
     specs: {
       possession: "December 2032",
@@ -601,12 +605,13 @@ export const builderData = [
     ],
     overview: "Mana Verdant Terraces is a ultra-luxury residential development by Mana Projects located off Sarjapur Road in Doddakannelli, South-East Bengaluru. Spread across 8.7 acres with 2 high-rise towers (2B + G + 19 floors) and 318 exclusive residences, the project features expansive 3 BHK format homes designed with signature stepped terraces, vertical landscaping, and 70+ lifestyle amenities.",
     highlights: [
-      "Vertical Landscape & Stepped Terrace Luxury Residences",
-      "Configuration: 3 BHK Luxury Apartments across 8.70 Acres",
-      "Possession: December 2031",
-      "Lifestyle Amenities: Grand Clubhouse (36,000 sq ft), Infinity Edge Swimming Pool & Gymnasium & Outdoor Fitness Arena",
-      "Connectivity: RGA Tech Park (1.5 km) and Wipro SEZ HQ (2.5 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/041225/008303",
+      "Privacy-focused homes with no common walls and extra-large vastu balconies",
+      "Strategically located within 7 minutes of RMZ Ecospace and major tech hubs",
+      "Unique lifestyle features including stargazing telescopes and butterfly garden",
+      "Expansive 5-level clubhouse with mini-theatre, guest suites, and workspace",
+      "Green Spires with lush terraces, verandahs, shade and natural ventilation",
+      "Enjoy a 2-year payment holiday on your property purchase",
+      "Flexible payment plan: 50% now, 50% near possession"
     ],
     specs: {
       possession: "December 2031",
@@ -737,12 +742,13 @@ export const builderData = [
     ],
     overview: "Daintree by Mana is a luxury villa enclave by Mana Projects located at V Kallahalli, off Sarjapur Road in South-East Bengaluru. Spread across 10.5 acres, the project features 116 climate-engineered triplex villas designed around natural sun paths, wind movement, double-height courtyards, and zero-energy rainwater harvesting.",
     highlights: [
-      "Climate-Responsive Luxury Villa Community",
-      "Configuration: 4 BHK Triplex Villas across 10.50 Acres",
-      "Possession: February 2027",
-      "Lifestyle Amenities: Grand Clubhouse, Swimming Pool & Gymnasium",
-      "Connectivity: International School of Management Excellence (ISME) (2.5 km) and Sri Ram Public School (3.9 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/200924/007052",
+      "Walkways with river-finish stone offer acupressure benefits",
+      "70% water reduction with 7 Kiloliters per Day rainwater tank for 30 days",
+      "Turbo ventilators for natural cooling and insulation tiles for warmth",
+      "Villas offer 50% more open spaces than typical homes",
+      "Harnesses sun, wind, rain for sustainable, comfortable living",
+      "Vastu-compliant villas with ceilings 2-3x average height",
+      "Comprehensive amenities: Tennis, Cricket, Golf, Yoga, Pet Corner"
     ],
     specs: {
       possession: "February 2027",
@@ -870,12 +876,13 @@ export const builderData = [
     ],
     overview: "Mana Jardin Neo is an ultra-luxury, low-density sky residence enclave by Mana Projects, strategically located on Sarjapur Main Road, Chikkakannalli, South-East Bengaluru. Set across 2.36 acres with over 85% open green spaces, the development comprises 2 high-rise towers (2B + G + 21 floors) housing just 82–83 exclusive residences, offering 3 BHK, 4 BHK, and signature 4 & 5 BHK duplex penthouses with 270-degree panoramic views and private stepped terraces.",
     highlights: [
-      "Low-Density Biophilic Sky Residences & Ultra-Luxury Penthouses",
-      "Configuration: 3, 4 & 5 BHK Duplex Penthouses across 2.37 Acres",
-      "Possession: December 2032",
-      "Lifestyle Amenities: 5-Level Signature Clubhouse, Rooftop & Infinity Swimming Pool & Gymnasium & Outdoor Gym",
-      "Connectivity: Harvest International School (1.5 km) and Belenus Champion Hospital (1.6 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/181223/006500",
+      "Privacy-focused design with zero common walls between units",
+      "Private stepped terraces and expansive balconies up to 653 sq. ft.",
+      "Exclusive Krishna Temple located within the residential community",
+      "Expansive 5-level clubhouse featuring a rooftop swimming pool",
+      "Professional sports zones for pickleball, archery, and squash",
+      "Strategic proximity to major IT hubs like Wipro SEZ and RMZ Ecoworld",
+      "Unique biophilic retention pond and community orchard"
     ],
     specs: {
       possession: "December 2032",
