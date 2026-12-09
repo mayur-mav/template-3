@@ -1,4 +1,3 @@
-
 function updatePageMetadata(title, description) {
   if (title) document.title = title;
   if (description) {
@@ -101,8 +100,8 @@ function renderProjectsCatalog() {
         const imgSrc = p.mainImg || p.thumbnail || p.gallery?.[0] || "";
         return `
     <article class="project-card cursor-pointer bg-white border border-gray-200 shadow-sm hover:shadow-xl transition-all group flex flex-col snap-start" data-id="${p.id}" data-category="${p.category}" data-search="${(p.title + " " + p.searchLocation).toLowerCase()}" tabindex="0" role="link" aria-label="View ${p.title} details">
-      <div class="project-image relative overflow-hidden text-left group">
-        <img src="${getCardImageUrl(imgSrc)}" alt="${p.title}" class="card-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async">
+      <div class="project-image relative overflow-hidden text-left group${imgSrc ? "" : " image-unavailable"}">
+        <img src="${imgSrc ? getCardImageUrl(imgSrc) : ""}" alt="${p.title}" class="card-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async">
         <span class="absolute top-4 left-4 bg-sobhaNavy text-[#E4C477] text-[10px] font-bold uppercase tracking-widest px-3 py-1.5">${p.badge}</span>
         <span class="project-image-overlay absolute inset-0 flex items-center justify-center bg-sobhaNavy/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
           <span class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm text-sobhaNavy px-5 py-3 text-xs font-bold uppercase tracking-widest shadow-lg">View Details <span aria-hidden="true">→</span></span>
@@ -804,7 +803,7 @@ function renderProjectComparison(item) {
     if (index === 0) {
       const currentLabel = document.createElement("span");
       currentLabel.className = "comparison-current-label";
-      currentLabel.style.cssText = "background:#143C47 !important; color:#FFFFFF !important; border:1px solid #C5A059 !important; font-weight:800 !important;";
+      currentLabel.style.cssText = "background:#0f172a !important; color:#FFFFFF !important; border:1px solid #C5A059 !important; font-weight:800 !important;";
       currentLabel.textContent = "Current Project";
       imageWrap.appendChild(currentLabel);
     }
@@ -898,6 +897,10 @@ function renderProjectGallerySection(item) {
   const preview = projectGalleryImages.find(image => image.type === 'photo') || projectGalleryImages[0];
   const previewImage = document.getElementById('projectGalleryPreviewImage');
   if (previewImage) {
+    // Hide the preview (no broken-image icon / alt text) until the CDN image actually loads.
+    previewImage.style.visibility = 'hidden';
+    previewImage.onload = () => { previewImage.style.visibility = ''; };
+    previewImage.onerror = () => { previewImage.style.visibility = 'hidden'; };
     previewImage.src = preview?.src || '';
     previewImage.alt = preview?.alt || `${item.title} gallery preview`;
   }
@@ -1097,7 +1100,7 @@ function initializeConnectivityPreview(item) {
     radius: 9,
     color: '#FFFFFF',
     weight: 3,
-    fillColor: '#143C47',
+    fillColor: '#0f172a',
     fillOpacity: 1
   }).addTo(connectivityPreviewMap);
   connectivityPreviewMarker.bindTooltip(item.title);
@@ -1144,7 +1147,7 @@ function initializeConnectivityMap(item) {
       radius: 9,
       color: '#FFFFFF',
       weight: 3,
-      fillColor: '#143C47',
+      fillColor: '#0f172a',
       fillOpacity: 1
     }).addTo(connectivityLeafletMap);
     connectivityOriginMarker.bindTooltip(`${item.title} (Property)`);
@@ -1189,7 +1192,7 @@ function renderConnectivityRoute(item, place, route) {
     coordinates: routeCoordinates
   }, {
     style: {
-      color: '#143C47',
+      color: '#0f172a',
       weight: 5,
       opacity: 0.85
     }
@@ -1246,7 +1249,7 @@ async function updateConnectivityRoute(item, place) {
     // Fallback: draw straight polyline between origin and destination
     if (connectivityRouteLayer) {
       window.L.polyline([[origin.lat, origin.lon], [destination.lat, destination.lon]], {
-        color: '#143C47',
+        color: '#0f172a',
         weight: 4,
         dashArray: '6, 8',
         opacity: 0.8
@@ -1471,11 +1474,17 @@ function openPropertyDetail(id, updateUrl = true, options = {}) {
   const mainImgSrc = p.mainImg || p.thumbnail || p.gallery?.[0] || "";
   const galleryImgs = Array.isArray(p.gallery) && p.gallery.length ? p.gallery : (p.images || [mainImgSrc]);
   if (main) {
+    main.closest(".group")?.classList.toggle("image-unavailable", !mainImgSrc);
     setImageSource(main, mainImgSrc, { loading: "eager", priority: "high" });
     main.addEventListener("error", () => {
       main.closest(".group")?.classList.add("image-unavailable");
     }, { once: true });
   }
+  [0, 1].forEach((i) => {
+    const el = document.getElementById("thumb" + i);
+    const src = galleryImgs[i];
+    el?.closest("button")?.classList.toggle("image-unavailable", !src);
+  });
   galleryImgs.slice(0, 2).forEach((src, i) => {
     const el = document.getElementById("thumb" + i);
     if (el) {
@@ -1895,21 +1904,813 @@ function resetFilters() {
   document.getElementById("heroSearchInput").value = "";
   filterProjects("all");
 }
+// Preselect a project in the main enquiry form's "Project of Interest" picker.
+function setEnquiryProject(title) {
+  const input = document.getElementById("formProject");
+  const valueEl = document.getElementById("formProjectValue");
+  if (!input || !valueEl) return;
+  const known = Boolean(title) && projectsData.some((p) => p.title === title);
+  const value = known ? title : "General Query";
+  input.value = value;
+  valueEl.textContent = known ? title : "All / General Query";
+  document
+    .querySelectorAll('#formProjectMenu [role="option"]')
+    .forEach((item) => item.setAttribute("aria-selected", String(item.dataset.value === value)));
+}
+
 function triggerEnquiryScroll() {
+  // When enquiring from a project page, carry that project into the form.
+  const onProjectPage = !document.getElementById("detailView")?.classList.contains("hidden");
+  const projectTitle = onProjectPage && activeProject ? activeProject.title : null;
   navigateToSection("enquiry");
+  if (projectTitle) setEnquiryProject(projectTitle);
 }
 function requestFloorPlanBrochure() {
   triggerEnquiryScroll();
 }
+/* ==================== COUNTRY CODES & PHONE INPUT VALIDATION ==================== */
+const COUNTRY_CODES = [
+  {
+    code: 'IN',
+    dial: '+91',
+    label: 'IN +91',
+    name: 'Indian',
+    min: 10,
+    max: 10,
+    minDigits: 10,
+    maxDigits: 10,
+    prefixRegex: /^[6-9]/,
+    pattern: /^[6-9]\d{9}$/,
+    placeholder: '10-digit mobile number',
+    startDesc: '6, 7, 8, or 9',
+    example: '98765 43210'
+  },
+  {
+    code: 'AE',
+    dial: '+971',
+    label: 'AE +971',
+    name: 'UAE',
+    min: 9,
+    max: 9,
+    minDigits: 9,
+    maxDigits: 9,
+    prefixRegex: /^5/,
+    pattern: /^5\d{8}$/,
+    placeholder: '9-digit mobile number',
+    startDesc: '5 (e.g. 50, 52, 54, 55, 56, 58)',
+    example: '50 123 4567'
+  },
+  {
+    code: 'US',
+    dial: '+1',
+    label: 'US +1',
+    name: 'US/Canada',
+    min: 10,
+    max: 10,
+    minDigits: 10,
+    maxDigits: 10,
+    prefixRegex: /^[2-9]/,
+    pattern: /^[2-9]\d{9}$/,
+    placeholder: '10-digit mobile number',
+    startDesc: '2-9 (area code)',
+    example: '212 555 0199'
+  },
+  {
+    code: 'UK',
+    dial: '+44',
+    label: 'UK +44',
+    name: 'UK',
+    min: 10,
+    max: 10,
+    minDigits: 10,
+    maxDigits: 10,
+    prefixRegex: /^7/,
+    pattern: /^7\d{9}$/,
+    placeholder: '10-digit mobile number',
+    startDesc: '7 (e.g. 71-75, 77-79)',
+    example: '7911 123456'
+  },
+  {
+    code: 'SG',
+    dial: '+65',
+    label: 'SG +65',
+    name: 'Singapore',
+    min: 8,
+    max: 8,
+    minDigits: 8,
+    maxDigits: 8,
+    prefixRegex: /^[89]/,
+    pattern: /^[89]\d{7}$/,
+    placeholder: '8-digit mobile number',
+    startDesc: '8 or 9',
+    example: '9123 4567'
+  },
+  {
+    code: 'AU',
+    dial: '+61',
+    label: 'AU +61',
+    name: 'Australian',
+    min: 9,
+    max: 9,
+    minDigits: 9,
+    maxDigits: 9,
+    prefixRegex: /^4/,
+    pattern: /^4\d{8}$/,
+    placeholder: '9-digit mobile number',
+    startDesc: '4 (mobile 04xx xxx xxx)',
+    example: '412 345 678'
+  },
+  {
+    code: 'SA',
+    dial: '+966',
+    label: 'SA +966',
+    name: 'Saudi',
+    min: 9,
+    max: 9,
+    minDigits: 9,
+    maxDigits: 9,
+    prefixRegex: /^5/,
+    pattern: /^5\d{8}$/,
+    placeholder: '9-digit mobile number',
+    startDesc: '5 (e.g. 50, 53, 54, 55, 56, 58, 59)',
+    example: '50 123 4567'
+  },
+  {
+    code: 'QA',
+    dial: '+974',
+    label: 'QA +974',
+    name: 'Qatar',
+    min: 8,
+    max: 8,
+    minDigits: 8,
+    maxDigits: 8,
+    prefixRegex: /^[3567]/,
+    pattern: /^[3567]\d{7}$/,
+    placeholder: '8-digit mobile number',
+    startDesc: '3, 5, 6, or 7',
+    example: '5512 3456'
+  },
+  {
+    code: 'OM',
+    dial: '+968',
+    label: 'OM +968',
+    name: 'Oman',
+    min: 8,
+    max: 8,
+    minDigits: 8,
+    maxDigits: 8,
+    prefixRegex: /^[79]/,
+    pattern: /^[79]\d{7}$/,
+    placeholder: '8-digit mobile number',
+    startDesc: '7 or 9',
+    example: '9123 4567'
+  },
+  {
+    code: 'KW',
+    dial: '+965',
+    label: 'KW +965',
+    name: 'Kuwait',
+    min: 8,
+    max: 8,
+    minDigits: 8,
+    maxDigits: 8,
+    prefixRegex: /^[569]/,
+    pattern: /^[569]\d{7}$/,
+    placeholder: '8-digit mobile number',
+    startDesc: '5, 6, or 9',
+    example: '9123 4567'
+  },
+  {
+    code: 'BH',
+    dial: '+973',
+    label: 'BH +973',
+    name: 'Bahrain',
+    min: 8,
+    max: 8,
+    minDigits: 8,
+    maxDigits: 8,
+    prefixRegex: /^[36]/,
+    pattern: /^[36]\d{7}$/,
+    placeholder: '8-digit mobile number',
+    startDesc: '3 or 6',
+    example: '3912 3456'
+  },
+  {
+    code: 'NZ',
+    dial: '+64',
+    label: 'NZ +64',
+    name: 'New Zealand',
+    min: 8,
+    max: 9,
+    minDigits: 8,
+    maxDigits: 9,
+    prefixRegex: /^2/,
+    pattern: /^2\d{7,8}$/,
+    placeholder: '8-9 digit mobile number',
+    startDesc: '2 (mobile 02x)',
+    example: '21 123 4567'
+  },
+  {
+    code: 'DE',
+    dial: '+49',
+    label: 'DE +49',
+    name: 'German',
+    min: 10,
+    max: 11,
+    minDigits: 10,
+    maxDigits: 11,
+    prefixRegex: /^1/,
+    pattern: /^1\d{9,10}$/,
+    placeholder: '10-11 digit mobile number',
+    startDesc: '1 (mobile 015x, 016x, 017x)',
+    example: '151 23456789'
+  },
+  {
+    code: 'HK',
+    dial: '+852',
+    label: 'HK +852',
+    name: 'Hong Kong',
+    min: 8,
+    max: 8,
+    minDigits: 8,
+    maxDigits: 8,
+    prefixRegex: /^[5-9]/,
+    pattern: /^[5-9]\d{7}$/,
+    placeholder: '8-digit mobile number',
+    startDesc: '5, 6, 7, 8, or 9',
+    example: '9123 4567'
+  },
+  {
+    code: 'MY',
+    dial: '+60',
+    label: 'MY +60',
+    name: 'Malaysian',
+    min: 9,
+    max: 10,
+    minDigits: 9,
+    maxDigits: 10,
+    prefixRegex: /^1/,
+    pattern: /^1\d{8,9}$/,
+    placeholder: '9-10 digit mobile number',
+    startDesc: '1 (mobile 01x)',
+    example: '12 345 6789'
+  }
+];
+
+function getSelectedCountryForInput(inputEl) {
+  if (!inputEl) return COUNTRY_CODES[0];
+  const group = inputEl.closest('.phone-input-group');
+  const code = group?.querySelector('input[name="countryCode"]')?.value || 'IN';
+  return COUNTRY_CODES.find(c => c.code === code) || COUNTRY_CODES[0];
+}
+
+function initCountrySelectors() {
+  document.querySelectorAll('.country-select').forEach(select => {
+    const listbox = select.querySelector('.country-select-options');
+    if (!listbox) return;
+    if (!listbox.children.length) {
+      COUNTRY_CODES.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'country-select-option';
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', item.code === 'IN' ? 'true' : 'false');
+        btn.dataset.code = item.code;
+        btn.dataset.dial = item.dial;
+        btn.textContent = item.label;
+        listbox.appendChild(btn);
+      });
+    }
+  });
+}
+
+function handleCountryDropdownClick(event) {
+  const select = event.target.closest('.country-select');
+  const trigger = event.target.closest('.country-select-trigger');
+
+  if (trigger && select?.contains(trigger)) {
+    const listbox = select.querySelector('.country-select-options');
+    if (!listbox) return;
+    const open = trigger.getAttribute('aria-expanded') === 'true';
+
+    document.querySelectorAll('.country-select-options:not([hidden])').forEach(el => {
+      if (el !== listbox) {
+        el.hidden = true;
+        el.classList.remove('opens-up');
+        el.closest('.country-select')?.querySelector('.country-select-trigger')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    listbox.hidden = open;
+    trigger.setAttribute('aria-expanded', String(!open));
+
+    if (!open) {
+      const rect = trigger.getBoundingClientRect();
+      const menuHeight = Math.min(COUNTRY_CODES.length * 36 + 10, 230);
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      const modalBox = trigger.closest('.modal-box') || trigger.closest('.wa-popup-box') || trigger.closest('.whatsapp-card');
+      let shouldOpenUp = spaceBelow < menuHeight && spaceAbove > spaceBelow;
+      if (modalBox) {
+        const modalRect = modalBox.getBoundingClientRect();
+        if (modalRect.bottom - rect.bottom < menuHeight && (rect.top - modalRect.top) > 100) {
+          shouldOpenUp = true;
+        }
+      }
+      listbox.classList.toggle('opens-up', shouldOpenUp);
+      const activeOpt = listbox.querySelector('.country-select-option[aria-selected="true"]') || listbox.querySelector('.country-select-option');
+      activeOpt?.focus();
+    }
+    return;
+  }
+
+  const option = event.target.closest('.country-select-option');
+  if (option && select?.contains(option)) {
+    const listbox = select.querySelector('.country-select-options');
+    const code = option.dataset.code;
+    const item = COUNTRY_CODES.find(c => c.code === code) || COUNTRY_CODES[0];
+
+    const currentSpan = select.querySelector('.country-select-current');
+    if (currentSpan) currentSpan.textContent = item.label;
+    const hiddenCode = select.querySelector('input[name="countryCode"]');
+    if (hiddenCode) hiddenCode.value = item.code;
+    const hiddenDial = select.querySelector('input[name="dialCode"]');
+    if (hiddenDial) hiddenDial.value = item.dial;
+
+    listbox.querySelectorAll('.country-select-option').forEach(candidate => {
+      candidate.setAttribute('aria-selected', String(candidate === option));
+    });
+
+    listbox.hidden = true;
+    listbox.classList.remove('opens-up');
+    const activeTrigger = select.querySelector('.country-select-trigger');
+    if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'false');
+
+    const group = select.closest('.phone-input-group');
+    const phoneInput = group?.querySelector('input[type="tel"]');
+    if (phoneInput) {
+      phoneInput.setAttribute('maxlength', String(item.max));
+      phoneInput.setAttribute('placeholder', item.placeholder);
+      let digits = phoneInput.value.replace(/\D/g, '');
+
+      const dialDigits = item.dial.replace(/\D/g, '');
+      if (digits.startsWith(dialDigits) && digits.length > item.max) {
+        digits = digits.slice(dialDigits.length);
+      }
+      if (digits.length > item.max && digits.startsWith('0')) {
+        digits = digits.replace(/^0+/, '');
+      }
+
+      if (digits.length > 0 && !item.prefixRegex.test(digits.charAt(0))) {
+        phoneInput.value = '';
+        showFieldError(phoneInput, `${item.name} mobile numbers must start with ${item.startDesc}.`);
+      } else {
+        phoneInput.value = digits.slice(0, item.max);
+        phoneInput.classList.remove('is-invalid');
+        const container = group.closest('.form-group') || group.parentElement;
+        container?.querySelector('.field-error-msg')?.remove();
+      }
+      phoneInput.focus();
+    }
+    return;
+  }
+
+  document.querySelectorAll('.country-select-options:not([hidden])').forEach(listbox => {
+    listbox.hidden = true;
+    listbox.classList.remove('opens-up');
+    listbox.closest('.country-select')?.querySelector('.country-select-trigger')?.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function handleCountryDropdownKeydown(event) {
+  const select = event.target.closest('.country-select');
+  if (!select) return;
+  const trigger = select.querySelector('.country-select-trigger');
+  const listbox = select.querySelector('.country-select-options');
+  if (!trigger || !listbox) return;
+
+  if (event.target === trigger && ['ArrowDown', 'Enter', ' '].includes(event.key) && trigger.getAttribute('aria-expanded') !== 'true') {
+    event.preventDefault();
+    trigger.click();
+    return;
+  }
+
+  if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+    listbox.hidden = true;
+    listbox.classList.remove('opens-up');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.focus();
+    return;
+  }
+
+  if (event.target.classList.contains('country-select-option')) {
+    const options = [...listbox.querySelectorAll('.country-select-option')];
+    const index = options.indexOf(event.target);
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      const next = options[(index + 1) % options.length];
+      next?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      const prev = options[(index - 1 + options.length) % options.length];
+      prev?.focus();
+    }
+  }
+}
+
+function resetCountrySelector(container) {
+  const select = container ? container.querySelector('.country-select') : document.querySelector('.country-select');
+  if (!select) return;
+  const def = COUNTRY_CODES[0];
+  const cur = select.querySelector('.country-select-current');
+  if (cur) cur.textContent = def.label;
+  const cCode = select.querySelector('input[name="countryCode"]');
+  if (cCode) cCode.value = def.code;
+  const dCode = select.querySelector('input[name="dialCode"]');
+  if (dCode) dCode.value = def.dial;
+  const phone = select.closest('.phone-input-group')?.querySelector('input[type="tel"]');
+  if (phone) {
+    phone.setAttribute('maxlength', String(def.max));
+    phone.setAttribute('placeholder', def.placeholder);
+  }
+}
+
+function sanitizeIndianPhone(val) {
+  if (!val || typeof val !== 'string') return '';
+  let digits = val.replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91') && /^[6-9]/.test(digits.slice(2))) {
+    digits = digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith('0') && /^[6-9]/.test(digits.slice(1))) {
+    digits = digits.slice(1);
+  }
+  if (digits.length > 0 && !/^[6-9]/.test(digits)) {
+    digits = '';
+  }
+  return digits.slice(0, 10);
+}
+
+function isValidIndianPhone(phone) {
+  return typeof phone === 'string' && /^[6-9]\d{9}$/.test(phone.trim().replace(/\D/g, ''));
+}
+
+function showFieldError(targetElement, message) {
+  if (!targetElement) return;
+  targetElement.classList.add('is-invalid');
+  targetElement.classList.remove('is-valid');
+  const container = targetElement.closest('.form-group') || targetElement.closest('.phone-input-group')?.parentElement || targetElement.parentElement;
+  if (!container) return;
+
+  let errorMsg = container.querySelector('.field-error-msg');
+  if (!errorMsg) {
+    errorMsg = document.createElement('div');
+    errorMsg.className = 'field-error-msg';
+    errorMsg.setAttribute('role', 'alert');
+    errorMsg.innerHTML = `<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> <span>${message}</span>`;
+    container.appendChild(errorMsg);
+  } else {
+    const span = errorMsg.querySelector('span');
+    if (span) span.textContent = message;
+  }
+}
+
+/* ==================== WHATSAPP CONFIG & INTEGRATION ==================== */
+const WHATSAPP_CONFIG = {
+  phone: '917411662228',
+  displayPhone: '+91 74116 62228',
+  defaultProject: 'Bhartiya Group projects in Bangalore',
+  brandMessage: 'Hi, I am interested in Bhartiya Group projects in Bangalore. Please share brochures, pricing details, and ongoing/new launch offers.',
+  buildMessage(target = null, maybeBhk = null) {
+    if (!target) {
+      return WHATSAPP_CONFIG.brandMessage;
+    }
+
+    let name = '';
+    let phone = '';
+    let email = '';
+    let project = '';
+    let bhk = '';
+
+    if (typeof target === 'object') {
+      name = (target.fullName || target.name || '').trim();
+      phone = (target.mobileNumber || target.phone || '').trim();
+      email = (target.email || '').trim();
+      const rawProject = (target.project || target.projectId || '').trim();
+      project = rawProject || (activeProject ? activeProject.title : '');
+      bhk = (target.preferredBhk || target.bhk || target.preferredUnitType || '').trim();
+    } else if (typeof target === 'string') {
+      project = target.trim();
+      if (typeof maybeBhk === 'string') {
+        bhk = maybeBhk.trim();
+      }
+    }
+
+    // 1. Pop-up WhatsApp Lead submission (Phone entered in modal):
+    const isWaPopupLead = (!name || name.toLowerCase() === 'whatsapp lead') && Boolean(phone);
+    if (isWaPopupLead) {
+      return `${WHATSAPP_CONFIG.brandMessage}\n\nMobile Number: ${phone}`;
+    }
+
+    // 2. Full VIP enquiry form submission (Name, Phone, Project, Unit):
+    const isRealName = name && name.toLowerCase() !== 'whatsapp lead';
+    if (isRealName) {
+      const targetProj = project || (activeProject ? activeProject.title : WHATSAPP_CONFIG.defaultProject);
+      const lines = [
+        `Hi, I am interested in ${targetProj}.`,
+        '',
+        '*Enquiry Details:*',
+        `• *Name:* ${name}`
+      ];
+      if (phone) lines.push(`• *Phone Number:* ${phone}`);
+      if (email) lines.push(`• *Email:* ${email}`);
+      if (targetProj) lines.push(`• *Interested Project:* ${targetProj}`);
+      if (bhk) lines.push(`• *Preferred Unit / BHK:* ${bhk}`);
+      lines.push('');
+      lines.push('Please share brochures, pricing details, and ongoing/new launch offers.');
+      return lines.join('\n');
+    }
+
+    // 3. Default "Chat on WhatsApp" brand message (Header, Contact section, direct CTAs):
+    if (!project || project === WHATSAPP_CONFIG.defaultProject || project === 'Bhartiya Group' || project === 'Bhartiya Group') {
+      return WHATSAPP_CONFIG.brandMessage;
+    }
+
+    const bhkPart = bhk ? ` (${bhk})` : '';
+    return `Hi, I am interested in ${project}${bhkPart}. Please share brochures, pricing details, and ongoing/new launch offers.`;
+  },
+  buildUrl(target = null, maybeBhk = null) {
+    const text = WHATSAPP_CONFIG.buildMessage(target, maybeBhk);
+    return `https://api.whatsapp.com/send/?phone=${WHATSAPP_CONFIG.phone}&text=${encodeURIComponent(text)}`;
+  }
+};
+
+function openWhatsAppChat(target = null, maybeBhk = null) {
+  const url = WHATSAPP_CONFIG.buildUrl(target, maybeBhk);
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function closeModal(id) {
+  const modal = typeof id === 'string' ? document.getElementById(id) : id;
+  if (modal) {
+    modal.classList.remove('active');
+    modal.hidden = true;
+  }
+  document.body.style.overflow = '';
+}
+
+function openWhatsAppModal() {
+  const modal = document.getElementById('waPopModal') || document.getElementById('whatsappDialog');
+  if (modal) {
+    modal.classList.add('active');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('input[type="tel"]')?.focus();
+  }
+}
+
+function sendWhatsAppLead() {
+  const input = document.getElementById('waPhoneInput') || document.getElementById('whatsappNumber');
+  if (!input) return;
+  const country = getSelectedCountryForInput(input);
+  let digits = input.value.replace(/\D/g, '');
+
+  if (!digits) {
+    showFieldError(input, 'Please enter your WhatsApp mobile number');
+    input.focus();
+    return;
+  }
+
+  if (!country.prefixRegex.test(digits)) {
+    showFieldError(input, `${country.name} mobile numbers must start with ${country.startDesc}.`);
+    input.focus();
+    return;
+  }
+
+  if (digits.length < country.min || digits.length > country.max) {
+    const lenMsg = country.min === country.max 
+      ? `Enter a valid ${country.min}-digit ${country.name} mobile number.`
+      : `Enter a valid ${country.min}-${country.max}-digit ${country.name} mobile number.`;
+    showFieldError(input, lenMsg);
+    input.focus();
+    return;
+  }
+
+  if (country.pattern && !country.pattern.test(digits)) {
+    showFieldError(input, `Please enter a valid ${country.name} mobile number (e.g. ${country.example}).`);
+    input.focus();
+    return;
+  }
+
+  if (country.code === 'IN') digits = sanitizeIndianPhone(digits);
+  const formattedPhone = `${country.dial} ${digits}`;
+
+  const currentProj = activeProject ? activeProject.title : WHATSAPP_CONFIG.defaultProject;
+  const leadPayload = {
+    name: 'WhatsApp Lead',
+    fullName: 'WhatsApp Lead',
+    phone: formattedPhone,
+    mobileNumber: formattedPhone,
+    project: currentProj
+  };
+
+  const dialog = document.getElementById('whatsappDialog');
+  if (dialog) {
+    dialog.hidden = true;
+    document.body.style.overflow = "";
+  }
+  input.value = '';
+  resetCountrySelector(dialog);
+
+  openWhatsAppChat(leadPayload);
+}
+
+/* ==================== FORM SUBMISSIONS WITH VALIDATION ==================== */
 function handleLeadSubmit(e) {
   e.preventDefault();
+  const form = e.target;
+  form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+  form.querySelectorAll('.field-error-msg').forEach(el => el.remove());
+
+  const nameInput = form.querySelector('#formName') || form.querySelector('input[type="text"]');
+  const phoneInput = form.querySelector('#formPhone') || form.querySelector('input[type="tel"]');
+  const emailInput = form.querySelector('#formEmail') || form.querySelector('input[type="email"]');
+  const projectInput = document.getElementById("formProject");
+
+  let isValid = true;
+  let firstInvalid = null;
+
+  // 1. Name is COMPULSORY (at least 2 chars)
+  if (nameInput) {
+    const nameVal = nameInput.value.trim();
+    if (!nameVal) {
+      isValid = false;
+      showFieldError(nameInput, 'Please enter your full name');
+      if (!firstInvalid) firstInvalid = nameInput;
+    } else if (nameVal.length < 2) {
+      isValid = false;
+      showFieldError(nameInput, 'Please enter a valid name (at least 2 characters)');
+      if (!firstInvalid) firstInvalid = nameInput;
+    }
+  }
+
+  // 2. Phone is COMPULSORY (validated based on selected country starting digit, length & pattern)
+  if (phoneInput) {
+    const country = getSelectedCountryForInput(phoneInput);
+    let digits = phoneInput.value.replace(/\D/g, '');
+
+    if (!digits) {
+      isValid = false;
+      showFieldError(phoneInput, 'Please enter your mobile number');
+      if (!firstInvalid) firstInvalid = phoneInput;
+    } else if (!country.prefixRegex.test(digits)) {
+      isValid = false;
+      showFieldError(phoneInput, `${country.name} mobile numbers must start with ${country.startDesc}.`);
+      if (!firstInvalid) firstInvalid = phoneInput;
+    } else if (digits.length < country.min || digits.length > country.max) {
+      isValid = false;
+      const lenMsg = country.min === country.max 
+        ? `Enter a valid ${country.min}-digit ${country.name} mobile number.`
+        : `Enter a valid ${country.min}-${country.max}-digit ${country.name} mobile number.`;
+      showFieldError(phoneInput, lenMsg);
+      if (!firstInvalid) firstInvalid = phoneInput;
+    } else if (country.pattern && !country.pattern.test(digits)) {
+      isValid = false;
+      showFieldError(phoneInput, `Please enter a valid ${country.name} mobile number (e.g. ${country.example}).`);
+      if (!firstInvalid) firstInvalid = phoneInput;
+    }
+  }
+
+  // 3. Email is OPTIONAL: validate format only if filled
+  if (emailInput && emailInput.value.trim()) {
+    const emailVal = emailInput.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(emailVal)) {
+      isValid = false;
+      showFieldError(emailInput, 'Please enter a valid email address or leave blank');
+      if (!firstInvalid) firstInvalid = emailInput;
+    }
+  }
+
+  if (!isValid) {
+    if (firstInvalid) {
+      firstInvalid.focus();
+      if (typeof firstInvalid.scrollIntoView === 'function') {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+    return false;
+  }
+
+  const country = getSelectedCountryForInput(phoneInput);
+  let rawDigits = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
+  if (country.code === 'IN') rawDigits = sanitizeIndianPhone(rawDigits);
+  const formattedPhone = rawDigits ? `${country.dial} ${rawDigits}` : '';
+
+  const leadData = {
+    fullName: nameInput ? nameInput.value.trim() : '',
+    name: nameInput ? nameInput.value.trim() : '',
+    phone: formattedPhone,
+    mobileNumber: formattedPhone,
+    email: emailInput && emailInput.value.trim() ? emailInput.value.trim() : '',
+    project: (projectInput && projectInput.value && projectInput.value !== 'General Query') ? projectInput.value : 'Bhartiya Group projects in Bangalore',
+    preferredBhk: null
+  };
+
   document.getElementById("enquiryAlert")?.classList.remove("hidden");
-  e.target.reset();
+  form.reset();
+  resetCountrySelector(form);
+
+  openWhatsAppChat(leadData);
+  return false;
 }
+
 function handleDetailLeadSubmit(e) {
   e.preventDefault();
-  alert("Thank you. Our property advisor will contact you shortly.");
-  e.target.reset();
+  const form = e.target;
+  form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+  form.querySelectorAll('.field-error-msg').forEach(el => el.remove());
+
+  const nameInput = form.querySelector('input[type="text"]');
+  const phoneInput = form.querySelector('input[type="tel"]');
+  const unitField = document.getElementById("sidebarUnitSelect");
+
+  let isValid = true;
+  let firstInvalid = null;
+
+  if (nameInput) {
+    const nameVal = nameInput.value.trim();
+    if (!nameVal) {
+      isValid = false;
+      showFieldError(nameInput, 'Please enter your full name');
+      if (!firstInvalid) firstInvalid = nameInput;
+    } else if (nameVal.length < 2) {
+      isValid = false;
+      showFieldError(nameInput, 'Please enter a valid name (at least 2 characters)');
+      if (!firstInvalid) firstInvalid = nameInput;
+    }
+  }
+
+  if (phoneInput) {
+    const country = getSelectedCountryForInput(phoneInput);
+    let digits = phoneInput.value.replace(/\D/g, '');
+
+    if (!digits) {
+      isValid = false;
+      showFieldError(phoneInput, 'Please enter your mobile number');
+      if (!firstInvalid) firstInvalid = phoneInput;
+    } else if (!country.prefixRegex.test(digits)) {
+      isValid = false;
+      showFieldError(phoneInput, `${country.name} mobile numbers must start with ${country.startDesc}.`);
+      if (!firstInvalid) firstInvalid = phoneInput;
+    } else if (digits.length < country.min || digits.length > country.max) {
+      isValid = false;
+      const lenMsg = country.min === country.max 
+        ? `Enter a valid ${country.min}-digit ${country.name} mobile number.`
+        : `Enter a valid ${country.min}-${country.max}-digit ${country.name} mobile number.`;
+      showFieldError(phoneInput, lenMsg);
+      if (!firstInvalid) firstInvalid = phoneInput;
+    } else if (country.pattern && !country.pattern.test(digits)) {
+      isValid = false;
+      showFieldError(phoneInput, `Please enter a valid ${country.name} mobile number (e.g. ${country.example}).`);
+      if (!firstInvalid) firstInvalid = phoneInput;
+    }
+  }
+
+  if (!isValid) {
+    if (firstInvalid) {
+      firstInvalid.focus();
+      if (typeof firstInvalid.scrollIntoView === 'function') {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+    return false;
+  }
+
+  const country = getSelectedCountryForInput(phoneInput);
+  let rawDigits = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
+  if (country.code === 'IN') rawDigits = sanitizeIndianPhone(rawDigits);
+  const formattedPhone = rawDigits ? `${country.dial} ${rawDigits}` : '';
+
+  const currentProjName = activeProject ? activeProject.title : (document.getElementById("detailTitle")?.textContent || "Bhartiya Group");
+  const selectedUnit = unitField?.value || "";
+
+  const leadData = {
+    fullName: nameInput ? nameInput.value.trim() : '',
+    name: nameInput ? nameInput.value.trim() : '',
+    phone: formattedPhone,
+    mobileNumber: formattedPhone,
+    email: '',
+    project: currentProjName,
+    preferredBhk: selectedUnit,
+    bhk: selectedUnit
+  };
+
+  alert("Thank you! Opening WhatsApp to share your priority visit details with our advisory desk.");
+  form.reset();
+  resetCountrySelector(form);
+
+  openWhatsAppChat(leadData);
+  return false;
 }
 function renderBuilderFaq(faqs) {
   const section = document.getElementById("faq");
@@ -2016,6 +2817,7 @@ function loadBuilderData() {
       );
       if (footerPropertyCount)
         footerPropertyCount.textContent = String(builderData.length);
+      initCountrySelectors();
       renderProjectsCatalog();
       renderEnquiryProjectOptions();
       renderBuilderFaq(builderFaq);
@@ -2323,6 +3125,49 @@ function smoothScrollTo(elementId) {
   });
 };
 
+
+// Country selector click and keydown handlers
+document.addEventListener('click', handleCountryDropdownClick);
+document.addEventListener('keydown', handleCountryDropdownKeydown);
+
+// Real-time phone number sanitization and error dismissal
+document.addEventListener('input', (event) => {
+  const el = event.target;
+  if (el && el.type === 'tel') {
+    const country = getSelectedCountryForInput(el);
+    let digits = el.value.replace(/\D/g, '');
+    const dialDigits = country.dial.replace(/\D/g, '');
+
+    if (digits.startsWith(dialDigits) && digits.length > country.max) {
+      digits = digits.slice(dialDigits.length);
+    }
+
+    if (digits.length > country.max && digits.startsWith('0')) {
+      digits = digits.replace(/^0+/, '');
+    }
+
+    if (digits.length > 0 && !country.prefixRegex.test(digits.charAt(0))) {
+      el.value = '';
+      showFieldError(el, `${country.name} mobile numbers must start with ${country.startDesc}.`);
+      return;
+    }
+
+    if (digits.length > country.max) {
+      digits = digits.slice(0, country.max);
+    }
+
+    if (el.value !== digits) {
+      el.value = digits;
+    }
+  }
+  if (el && el.classList.contains('is-invalid')) {
+    el.classList.remove('is-invalid');
+    const container = el.closest('.form-group') || el.closest('.phone-input-group')?.parentElement || el.parentElement;
+    const err = container?.querySelector('.field-error-msg');
+    if (err) err.remove();
+  }
+});
+
 window.smoothScrollTo = smoothScrollTo;
 window.navigateToComparedProperty = navigateToComparedProperty;
 window.handleDetailBackClick = handleDetailBackClick;
@@ -2348,3 +3193,44 @@ window.openProjectGallery = openProjectGallery;
 window.closeProjectGallery = closeProjectGallery;
 window.openConnectivityMap = openConnectivityMap;
 window.closeConnectivityMap = closeConnectivityMap;
+window.openWhatsAppChat = openWhatsAppChat;
+window.closeModal = closeModal;
+window.openWhatsAppModal = openWhatsAppModal;
+window.sendWhatsAppLead = sendWhatsAppLead;
+window.handleLeadSubmit = handleLeadSubmit;
+window.handleDetailLeadSubmit = handleDetailLeadSubmit;
+window.WHATSAPP_CONFIG = WHATSAPP_CONFIG;
+window.COUNTRY_CODES = COUNTRY_CODES;
+
+// Modal overlay backdrop click and Escape key dismissal
+document.addEventListener('click', (event) => {
+  if (event.target.classList.contains('modal-overlay') || event.target.id === 'waPopModal' || event.target.id === 'whatsappDialog') {
+    closeModal('waPopModal');
+    closeModal('whatsappDialog');
+  }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeModal('waPopModal');
+    closeModal('whatsappDialog');
+  }
+});
+
+// Timed WhatsApp Modal trigger (Century Standard)
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const showPopup = () => {
+      const modal = document.getElementById('waPopModal') || document.getElementById('whatsappDialog');
+      if (modal && !sessionStorage.getItem('waPopupShown')) {
+        modal.classList.add('active');
+        modal.hidden = false;
+        sessionStorage.setItem('waPopupShown', 'true');
+      }
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(showPopup, { timeout: 15000 });
+    } else {
+      showPopup();
+    }
+  }, 3500);
+});

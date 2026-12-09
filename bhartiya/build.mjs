@@ -157,7 +157,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const seoBySlug = {
-  assetz: { name: "Bhartiya Group", title: "Bhartiya Group Bangalore | Bhartiya Group Apartments", heading: "Bhartiya Group Bangalore", description: "Explore Bhartiya Group Bangalore, Bhartiya Group apartments, Bhartiya Group East Point Bangalore in Bellandur, and Bhartiya Group upcoming projects in Bangalore." },
+  assetz: { name: "Assetz Property Group", title: "Assetz Property Group Bangalore | Assetz Apartments", heading: "Assetz Property Group Bangalore", description: "Explore Assetz Property Group Bangalore, Assetz apartments, Assetz East Point Bangalore in Bellandur, and Assetz upcoming projects in Bangalore." },
   bhartiya: { name: "Bhartiya Group", title: "Bhartiya Group Bangalore | Bhartiya City", heading: "Bhartiya Group Bangalore", description: "Explore Bhartiya Group Bangalore and Bhartiya real estate, including Bhartiya City Bangalore, Leela Bhartiya City Bangalore, and Bangalore Bhartiya City." },
   "ds-max": { name: "DS-MAX Properties", title: "DS Max Properties Bangalore | DS Max Apartments", heading: "DS Max Properties Bangalore", description: "Explore DS Max Properties Bangalore, DS Max apartments, and DS Max flats for sale in Bangalore, including DS Max Yelahanka, DS Max Sarjapur, DS Max Sky Fields, and DS Max Sky Sisira." },
   embassy: { name: "Embassy Group", title: "Embassy Group Projects in Bangalore", heading: "Embassy Group Projects in Bangalore", description: "Explore Embassy Group Bangalore and Embassy Group real estate, including Embassy developers Bangalore, Embassy group projects, and Embassy group projects in Bangalore." },
@@ -299,7 +299,7 @@ function applyBuilderSeo(html, seo, route, basePath, siteOrigin) {
           <div class="comparison-project-card">
             <div class="comparison-project-image-wrap">
               <img class="comparison-project-image" src="${seoEscape(imgSrc)}" alt="${seoEscape(pTitle)} project" loading="lazy" decoding="async">
-              ${isCurr ? '<span class="comparison-current-label" style="background:#143C47 !important; color:#FFFFFF !important; border:1px solid #C5A059 !important; font-weight:800 !important;">Current Project</span>' : ''}
+              ${isCurr ? '<span class="comparison-current-label" style="background:#0f172a !important; color:#FFFFFF !important; border:1px solid #C5A059 !important; font-weight:800 !important;">Current Project</span>' : ''}
             </div>
             <div class="comparison-project-name">
               <span>${seoEscape(pTitle)}</span>

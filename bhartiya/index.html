@@ -63,7 +63,7 @@
         },
       };
     </script>
-    <link rel="stylesheet" href="css/styles.css?v=3.9" />
+    <link rel="stylesheet" href="css/styles.css?v=4.0" />
 
     <!-- Font Awesome Icons (Non-Render-Blocking) -->
     <link
@@ -158,10 +158,21 @@
         </nav>
 
         <!-- CTA -->
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <a
+            href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Bhartiya+Group+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-header-wa header-cta-desktop"
+            aria-label="Chat on WhatsApp"
+            onclick="openWhatsAppChat(); return false;"
+          >
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Chat on WhatsApp</span>
+          </a>
           <button
             onclick="triggerEnquiryScroll()"
-            class="bg-sobhaNavy hover:bg-sobhaGold hover:text-sobhaNavy text-white font-bold text-[10px] sm:text-xs tracking-widest uppercase px-4 sm:px-6 py-2.5 sm:py-3 transition-all duration-300 shadow-md"
+            class="header-cta-desktop bg-sobhaNavy hover:bg-sobhaGold hover:text-sobhaNavy text-white font-bold text-[10px] sm:text-xs tracking-widest uppercase px-3 sm:px-5 py-2.5 sm:py-3 transition-all duration-300 shadow-md"
           >
             Enquire Now
           </button>
@@ -251,6 +262,18 @@
           class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-white/90 hover:text-[#60a5fa] border-b border-transparent"
           >FAQ</a
         >
+        <div class="pt-3 pb-2 mt-2">
+          <a
+            href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Bhartiya+Group+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-header-wa flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider text-emerald-800 bg-white hover:bg-emerald-50 transition-colors"
+            onclick="openWhatsAppChat(); return false;"
+          >
+            <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
       </nav>
     </header>
 
@@ -264,7 +287,7 @@
         <div class="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
-            alt="Assetz Luxury Residence Banner"
+            alt="Bhartiya Group Luxury Residence Banner"
             class="w-full h-full object-cover"
             loading="eager"
             fetchpriority="high"
@@ -288,13 +311,13 @@
           >
             <span
               class="text-sobhaGold uppercase tracking-[0.2em] text-[10px] sm:text-xs font-bold"
-              >LIFE REIMAGINED SINCE 2006</span
+              >THE CITY OF JOY, DESIGNED TO DELIGHT</span
             >
           </div>
 
           <h1
             class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white max-w-4xl mx-auto"
-          >Assetz Property Group Bangalore</h1>
+          >Bhartiya Group Bangalore</h1>
 
           <p class="text-gray-200 text-xs sm:text-base max-w-2xl mx-auto font-normal leading-relaxed" style="color: #FFFFFF !important; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85) !important; opacity: 0.95 !important;">Explore Bhartiya Group Bangalore and Bhartiya real estate, including Bhartiya City Bangalore, Leela Bhartiya City Bangalore, and Bangalore Bhartiya City.</p>
 
@@ -588,7 +611,7 @@
               </div>
 
               <form
-                onsubmit="handleLeadSubmit(event)"
+                onsubmit="handleLeadSubmit(event)" novalidate novalidate
                 class="space-y-4 sm:space-y-5"
               >
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -610,13 +633,42 @@
                       class="block text-[10px] uppercase font-bold text-gray-700 mb-1"
                       >Phone Number *</label
                     >
-                    <input
-                      type="tel"
-                      id="formPhone"
-                      required
-                      placeholder="+91 98765 43210"
-                      class="w-full border border-gray-300 bg-gray-50 p-3 text-xs focus:outline-none focus:border-sobhaGold focus:bg-white transition-all"
-                    />
+                    <div class="phone-input-group">
+                      <div class="country-select" id="enquiryCountrySelect">
+                        <button type="button" class="country-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Country Dial Code">
+                          <span class="country-select-current">IN +91</span>
+                          <i class="fa-solid fa-chevron-down text-[9px] ml-1 opacity-70" aria-hidden="true"></i>
+                        </button>
+                        <div class="country-select-options" role="listbox" aria-label="Country Code List" hidden>
+                          <button type="button" class="country-select-option" role="option" aria-selected="true" data-code="IN" data-dial="+91">IN +91</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AE" data-dial="+971">AE +971</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="US" data-dial="+1">US +1</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="UK" data-dial="+44">UK +44</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SG" data-dial="+65">SG +65</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AU" data-dial="+61">AU +61</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SA" data-dial="+966">SA +966</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="QA" data-dial="+974">QA +974</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="OM" data-dial="+968">OM +968</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="KW" data-dial="+965">KW +965</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="BH" data-dial="+973">BH +973</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="NZ" data-dial="+64">NZ +64</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="DE" data-dial="+49">DE +49</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="HK" data-dial="+852">HK +852</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="MY" data-dial="+60">MY +60</button>
+                        </div>
+                        <input type="hidden" name="countryCode" value="IN">
+                        <input type="hidden" name="dialCode" value="+91">
+                      </div>
+                      <input
+                        type="tel"
+                        id="formPhone"
+                        required
+                        maxlength="10"
+                        inputmode="numeric"
+                        placeholder="10-digit mobile number"
+                        class="phone-number-input form-input w-full border border-gray-300 bg-gray-50 p-3 text-xs focus:outline-none focus:border-sobhaGold focus:bg-white transition-all"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -624,13 +676,12 @@
                   <div>
                     <label
                       class="block text-[10px] uppercase font-bold text-gray-700 mb-1"
-                      >Email Address *</label
+                      >Email Address (Optional)</label
                     >
                     <input
                       type="email"
                       id="formEmail"
-                      required
-                      placeholder="ananya@example.com"
+                      placeholder="ananya@example.com (optional)"
                       class="w-full border border-gray-300 bg-gray-50 p-3 text-xs focus:outline-none focus:border-sobhaGold focus:bg-white transition-all"
                     />
                   </div>
@@ -735,7 +786,7 @@
               data-builder-name
               class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight block focus:outline-none"
             >
-              Assetz Property Group
+              Bhartiya Group
             </a>
             <p
               class="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"
@@ -747,7 +798,7 @@
             >
               <p class="text-sm text-slate-300">
                 Explore <span id="footerPropertyCount">0</span> properties by
-                <span data-builder-name>Assetz Property Group</span> featured on this
+                <span data-builder-name>Bhartiya Group</span> featured on this
                 page.
               </p>
               <p
@@ -790,7 +841,7 @@
           </p>
           <p>
             Residential properties by
-            <span data-builder-name>Assetz Property Group</span>
+            <span data-builder-name>Bhartiya Group</span>
           </p>
         </div>
       </div>
@@ -888,7 +939,7 @@
                 <span id="galleryCaption">Exterior View</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 lg:grid-cols-1 gap-4">
+            <div class="gallery-thumbs grid grid-cols-2 lg:grid-cols-1 gap-4">
               <button
                 onclick="setGalleryImage(0)"
                 aria-pressed="true"
@@ -898,7 +949,7 @@
                 <img
                   id="thumb0"
                   src=""
-                  alt="Assetz Project Gallery Thumbnail 1"
+                  alt="Bhartiya Group Project Gallery Thumbnail 1"
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover hover:scale-105 transition-transform"
@@ -913,7 +964,7 @@
                 <img
                   id="thumb1"
                   src=""
-                  alt="Assetz Project Gallery Thumbnail 2"
+                  alt="Bhartiya Group Project Gallery Thumbnail 2"
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover hover:scale-105 transition-transform"
@@ -1004,10 +1055,10 @@
                     class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed"
                   >
                     <p class="overview-text leading-relaxed text-slate-700 mb-4">
-                      Assetz City of Palms is a premium luxury residential plotted development by Assetz Property Group located off IVC Road in Devanahalli, North Bengaluru. Spanning a massive 35-acre master development (with Phase 1 covering ~25 acres and offering 442 plots out of a total 642 plots), the gated community features expansive green parks, wide paved internal roads, underground utility cabling, and a modern clubhouse designed for custom luxury villa construction. Buyers researching Assetz Property Group in Bangalore can explore Assetz Property Group homes in Doddacheemanahalli, Off IVC Road &amp; Chapparakallu Road, Devanahalli, North Bengaluru, with project status, location, and configuration details available to compare.
+                      Nikoo Homes 8 is a residential project by Bhartiya Urban located within the Bhartiya City township on Thanisandra Main Road, North Bengaluru. The project offers Studio, 1, 2, 3, and 4 BHK apartments along with Loft duplexes set within a thoughtfully designed township community focused on modern lifestyle and convenience.
                     </p>
                     <p class="overview-text leading-relaxed text-slate-700 mb-4">
-                      Assetz City of Palms is listed with Residential Villa Plots — 620 Total Plots across 35.00 Acres (Total Master Plan), with new launch status and possession scheduled for February 2029. Listed floor plan options include 30 x 40 Plot, 30 x 50 Plot and 40 x 60 Plot. Residents can explore lifestyle amenities such as Modern Lifestyle Clubhouse &amp; Multipurpose Hall, Swimming Pool &amp; Sun Deck, Fully Equipped Gymnasium &amp; Yoga Deck and 66% Open Spaces &amp; Landscaped Green Parks, with nearby destinations including Chapparakallu Road / IVC Road (0.5 km), Cambridge Institute of Technology North Campus (1.0 km) and National Highway 44 (NH 44) (6.0 km). Review this Assetz Property Group project’s floor plans, amenities, and connectivity when comparing homes in Bengaluru.
+                      Nikoo Homes 8 is listed with Studio, 1, 2, 3 &amp; 4 BHK Apartments &amp; Lofts across 7.54 Acres, with possession scheduled for March 2031. Review this Bhartiya Group project's floor plans, amenities, and connectivity when comparing homes in Bengaluru.
                     </p>
                   </div>
                 </div>
@@ -1042,7 +1093,7 @@
                     <img id="projectGalleryPreviewImage" src="" alt="Project Gallery Preview" loading="lazy" decoding="async">
                     <span class="project-gallery-preview-overlay" style="color: #ffffff !important;">
                       <span class="project-gallery-image-count" id="projectGalleryImageCount" style="color: #ffffff !important; text-shadow: 0 1px 4px rgba(0,0,0,0.85);">Photos &amp; Plans</span>
-                      <span class="project-gallery-preview-action" style="color: #ffffff !important; background: #143C47 !important; border: 1px solid #C5A059 !important;">
+                      <span class="project-gallery-preview-action" style="color: #ffffff !important; background: #0f172a !important; border: 1px solid #C5A059 !important;">
                         <i class="fa-solid fa-images" style="color: #C5A059 !important;" aria-hidden="true"></i>
                         <span style="color: #ffffff !important; font-weight: 700;">View Gallery</span>
                       </span>
@@ -1131,7 +1182,7 @@
                     </div>
                     <div class="emi-sync-badge" id="emiSyncBadge">
                       <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
-                      <span>Synced with: <strong id="emiSyncProperty">Assetz City of Palms</strong></span>
+                      <span>Synced with: <strong id="emiSyncProperty">Nikoo Homes 8</strong></span>
                     </div>
                   </div>
 
@@ -1230,7 +1281,7 @@
                     <!-- Right Column: Results & Interactive SVG Chart -->
                     <div class="emi-results-col">
                       <!-- Hero EMI Card -->
-                      <div class="emi-hero-card" style="background: linear-gradient(135deg, #143C47 0%, #0F2D35 100%) !important; color: #FFFFFF !important;">
+                      <div class="emi-hero-card" style="background: linear-gradient(135deg, #0f172a 0%, #020617 100%) !important; color: #FFFFFF !important;">
                         <span class="emi-hero-label" style="color: #FFFFFF !important; font-weight: 700 !important; opacity: 0.95 !important;">Estimated Monthly EMI</span>
                         <div class="emi-hero-amount" id="emiMonthlyOutput" style="color: #FFFFFF !important; font-weight: 800 !important;">₹70,086</div>
                         <span class="emi-hero-footnote" id="emiHeroFootnote" style="color: #FFFFFF !important; opacity: 0.9 !important;">*For ₹80.80 L loan at 8.50% for 20 yrs</span>
@@ -1375,7 +1426,7 @@
                 </div>
 
                 <form
-                  onsubmit="handleDetailLeadSubmit(event)"
+                  onsubmit="handleDetailLeadSubmit(event)" novalidate novalidate
                   class="space-y-4"
                 >
                   <div>
@@ -1395,12 +1446,42 @@
                       class="block text-[10px] uppercase font-bold text-gray-700 mb-1"
                       >Phone Number *</label
                     >
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+91 98765 43210"
-                      class="w-full border border-gray-300 p-2.5 text-xs focus:outline-none focus:border-sobhaGold"
-                    />
+                    <div class="phone-input-group">
+                      <div class="country-select" id="detailCountrySelect">
+                        <button type="button" class="country-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Country Dial Code">
+                          <span class="country-select-current">IN +91</span>
+                          <i class="fa-solid fa-chevron-down text-[9px] ml-1 opacity-70" aria-hidden="true"></i>
+                        </button>
+                        <div class="country-select-options" role="listbox" aria-label="Country Code List" hidden>
+                          <button type="button" class="country-select-option" role="option" aria-selected="true" data-code="IN" data-dial="+91">IN +91</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AE" data-dial="+971">AE +971</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="US" data-dial="+1">US +1</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="UK" data-dial="+44">UK +44</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SG" data-dial="+65">SG +65</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AU" data-dial="+61">AU +61</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SA" data-dial="+966">SA +966</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="QA" data-dial="+974">QA +974</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="OM" data-dial="+968">OM +968</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="KW" data-dial="+965">KW +965</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="BH" data-dial="+973">BH +973</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="NZ" data-dial="+64">NZ +64</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="DE" data-dial="+49">DE +49</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="HK" data-dial="+852">HK +852</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="MY" data-dial="+60">MY +60</button>
+                        </div>
+                        <input type="hidden" name="countryCode" value="IN">
+                        <input type="hidden" name="dialCode" value="+91">
+                      </div>
+                      <input
+                        type="tel"
+                        id="detailPhone"
+                        required
+                        maxlength="10"
+                        inputmode="numeric"
+                        placeholder="10-digit mobile number"
+                        class="phone-number-input form-input w-full border border-gray-300 p-2.5 text-xs focus:outline-none focus:border-sobhaGold"
+                      />
+                    </div>
                   </div>
                   <div>
                     <label
@@ -1445,20 +1526,19 @@
                   </button>
                 </form>
 
-                <div
-                  class="bg-sobhaGoldLight p-4 border border-sobhaGold/30 text-center"
-                >
+                <div class="bg-sobhaGoldLight p-4 border border-sobhaGold/30 text-center rounded">
                   <p class="text-xs font-bold text-sobhaNavy">
                     Need Direct Assistance?
                   </p>
-                  <p class="text-xs text-gray-600 mt-1">
-                    Call Advisory Desk:
-                    <a
-                      href="tel:18004250000"
-                      class="font-bold text-sobhaGold underline"
-                      >1800 425 0000</a
-                    >
+                  <p class="text-xs text-gray-700 mt-1.5 flex items-center justify-center gap-1.5 flex-wrap">
+                    <span>Call Sales Desk:</span>
+                    <a href="tel:+917411662228" class="font-bold text-sobhaNavy hover:text-sobhaGold underline" aria-label="Call Sales Desk at +91 74116 62228">+91 74116 62228</a>
                   </p>
+                  <div class="mt-2.5 pt-2 border-t border-sobhaGold/20">
+                    <a href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Bhartiya+Group+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800" onclick="openWhatsAppChat(); return false;">
+                      <i class="fa-brands fa-whatsapp text-sm text-emerald-600"></i> Instant WhatsApp: +91 74116 62228
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1468,310 +1548,74 @@
     </div>
 
     
-    <!-- WhatsApp brochure request -->
-    <button
-      id="whatsappLauncher"
-      class="whatsapp-launcher"
-      type="button"
-      aria-label="Request a brochure on WhatsApp"
-      aria-haspopup="dialog"
-      aria-controls="whatsappDialog"
-    >
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-    </button>
-    <div
-      id="whatsappDialog"
-      class="whatsapp-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="whatsappTitle"
-      aria-describedby="whatsappDescription"
-      hidden
-    >
-      <div class="whatsapp-card">
-        <button
-          id="whatsappClose"
-          class="whatsapp-close"
-          type="button"
-          aria-label="Close dialog"
-        >
-          &times;
-        </button>
-        <div class="whatsapp-mark">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <!-- 12. TIMED WHATSAPP POPUP MODAL (Triggers after 3.5 seconds) -->
+    <div class="modal-overlay" id="waPopModal" role="dialog" aria-modal="true" aria-labelledby="waPopModalTitle">
+        <div class="modal-box wa-popup-box">
+            <button class="modal-close-btn" type="button" aria-label="Close WhatsApp modal" onclick="closeModal('waPopModal')">&times;</button>
+            <div class="wa-popup-icon">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h2 class="serif-font" id="waPopModalTitle">Get Instant E-Brochure</h2>
+            <p class="wa-popup-subtitle">
+                Receive instant floor plans, pricing sheets, and payment schedules directly on your WhatsApp.
+            </p>
+            <div class="form-group">
+                <div class="phone-input-group">
+                    <div class="country-select" id="waCountrySelect">
+                        <button type="button" class="country-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Country Dial Code">
+                            <span class="country-select-current">IN +91</span>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="country-select-options" role="listbox" aria-label="Country Code List" hidden>
+                            <button type="button" class="country-select-option" role="option" aria-selected="true" data-code="IN" data-dial="+91">IN +91</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AE" data-dial="+971">AE +971</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="US" data-dial="+1">US +1</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="UK" data-dial="+44">UK +44</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SG" data-dial="+65">SG +65</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AU" data-dial="+61">AU +61</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SA" data-dial="+966">SA +966</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="QA" data-dial="+974">QA +974</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="OM" data-dial="+968">OM +968</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="KW" data-dial="+965">KW +965</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="BH" data-dial="+973">BH +973</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="NZ" data-dial="+64">NZ +64</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="DE" data-dial="+49">DE +49</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="HK" data-dial="+852">HK +852</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="MY" data-dial="+60">MY +60</button>
+                        </div>
+                        <input type="hidden" name="countryCode" value="IN">
+                        <input type="hidden" name="dialCode" value="+91">
+                    </div>
+                    <input type="tel" id="waPhoneInput" class="form-input phone-number-input" placeholder="10-digit mobile number" aria-label="WhatsApp Number" maxlength="10" inputmode="numeric" required>
+                </div>
+            </div>
+            <div class="wa-popup-helper">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Instant floor plans, pricing sheets &amp; payment schedule on WhatsApp.</span>
+            </div>
+            <button class="wa-btn" type="button" onclick="sendWhatsAppLead()">
+                <i class="fa-brands fa-whatsapp"></i> Get Info on WhatsApp
+            </button>
         </div>
-        <h2 id="whatsappTitle">Get Instant E-Brochure</h2>
-        <p id="whatsappDescription">
-          Receive floor plans, pricing sheets, and payment schedules directly on
-          WhatsApp.
-        </p>
-        <form id="whatsappForm">
-          <label class="sr-only" for="whatsappNumber"
-            >Your WhatsApp number</label
-          >
-          <input
-            id="whatsappNumber"
-            name="phone"
-            type="tel"
-            inputmode="tel"
-            autocomplete="tel"
-            placeholder="Enter Your WhatsApp Number"
-            required
-            pattern="[+0-9() -]{8,20}"
-            aria-describedby="whatsappNumberHelp"
-          />
-          <small id="whatsappNumberHelp"
-            >Include your country code for faster assistance.</small
-          >
-          <button type="submit">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Get Info on
-            WhatsApp
-          </button>
-        </form>
-      </div>
     </div>
-    <style>
-      .whatsapp-launcher {
-        position: fixed;
-        right: max(1.25rem, env(safe-area-inset-right));
-        bottom: max(1.25rem, env(safe-area-inset-bottom));
-        z-index: 80;
-        width: 3.5rem;
-        height: 3.5rem;
-        border: 0;
-        border-radius: 50%;
-        background: #20c96b;
-        color: #fff;
-        font-size: 1.65rem;
-        box-shadow: 0 8px 22px #20c96b55;
-        cursor: pointer;
-        transition:
-          transform 0.2s,
-          box-shadow 0.2s;
-      }
-      .whatsapp-launcher:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 34px #20c96b70;
-      }
-      .whatsapp-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        display: grid;
-        place-items: center;
-        padding: 1rem;
-        background: rgba(10, 21, 38, 0.62);
-        backdrop-filter: blur(7px);
-        -webkit-backdrop-filter: blur(7px);
-      }
-      .whatsapp-overlay[hidden] {
-        display: none;
-      }
-      .whatsapp-card {
-        position: relative;
-        width: min(100%, 38rem);
-        max-height: calc(100dvh - 2rem);
-        overflow: auto;
-        border: 1px solid #e8dfca;
-        border-radius: 1rem;
-        background: #fff;
-        padding: 2rem clamp(1.25rem, 4vw, 2rem) 1.75rem;
-        text-align: center;
-        box-shadow: 0 24px 80px #0a152655;
-      }
-      .whatsapp-close {
-        position: absolute;
-        right: 1rem;
-        top: 0.75rem;
-        width: 2.75rem;
-        height: 2.75rem;
-        border: 0;
-        background: transparent;
-        color: #94a3b8;
-        font-size: 2rem;
-        line-height: 1;
-        cursor: pointer;
-      }
-      .whatsapp-mark {
-        display: grid;
-        place-items: center;
-        width: 4.25rem;
-        height: 4.25rem;
-        margin: 0 auto 1rem;
-        border-radius: 50%;
-        background: #20c96b;
-        color: #fff;
-        font-size: 2.15rem;
-        box-shadow: 0 10px 22px #20c96b40;
-      }
-      .whatsapp-card h2 {
-        margin: 0;
-        color: #111827;
-        font:
-          700 clamp(1.45rem, 3vw, 1.9rem) / 1.2 "Playfair Display",
-          serif;
-      }
-      .whatsapp-card > p {
-        max-width: 32rem;
-        margin: 0.7rem auto 1.2rem;
-        color: #596579;
-        font-size: clamp(0.9rem, 1.6vw, 1.05rem);
-        line-height: 1.6;
-      }
-      #whatsappForm {
-        display: grid;
-        gap: 0.8rem;
-        text-align: left;
-      }
-      #whatsappForm input {
-        width: 100%;
-        min-height: 4rem;
-        border: 1px solid #d6deea;
-        border-radius: 0.55rem;
-        padding: 0.85rem 1rem;
-        font-size: 1rem;
-        color: #172033;
-      }
-      #whatsappForm input::placeholder {
-        color: #9aa4b4;
-      }
-      #whatsappForm small {
-        margin-top: -0.45rem;
-        color: #68758a;
-        font-size: 0.75rem;
-      }
-      #whatsappForm button {
-        min-height: 3.75rem;
-        border: 0;
-        border-radius: 0.55rem;
-        background: #20c96b;
-        color: #fff;
-        font-size: 1.05rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      #whatsappForm button:hover {
-        background: #18b85e;
-      }
-      body.whatsapp-open {
-        overflow: hidden;
-      }
-      @media (max-width: 600px) {
-        .whatsapp-launcher {
-          right: max(1rem, env(safe-area-inset-right));
-          bottom: max(1rem, env(safe-area-inset-bottom));
-          width: 3rem;
-          height: 3rem;
-          font-size: 1.4rem;
-        }
-        .whatsapp-card {
-          padding: 3rem 1rem 1.15rem;
-          border-radius: 0.85rem;
-        }
-        .whatsapp-mark {
-          width: 3.5rem;
-          height: 3.5rem;
-          font-size: 1.8rem;
-          margin-bottom: 0.8rem;
-        }
-        .whatsapp-card > p {
-          margin: 0.6rem auto 1rem;
-        }
-        .whatsapp-close {
-          right: 0.45rem;
-          top: 0.4rem;
-        }
-      }
-      @media (max-height: 520px) {
-        .whatsapp-card {
-          padding-top: 2.5rem;
-        }
-        .whatsapp-mark {
-          width: 3.5rem;
-          height: 3.5rem;
-          font-size: 1.8rem;
-          margin-bottom: 0.8rem;
-        }
-        .whatsapp-card > p {
-          margin: 0.5rem auto 1rem;
-        }
-      }
-    </style>
-    <script>
-      (() => {
-        const overlay = document.getElementById("whatsappDialog");
-        const launcher = document.getElementById("whatsappLauncher");
-        const closeButton = document.getElementById("whatsappClose");
-        const form = document.getElementById("whatsappForm");
-        const phoneInput = document.getElementById("whatsappNumber");
-        const storageKey = "waPopupShown";
-        let previousFocus;
-        const openDialog = () => {
-          previousFocus = document.activeElement;
-          overlay.hidden = false;
-          document.body.classList.add("whatsapp-open");
-          try {
-            sessionStorage.setItem(storageKey, "true");
-          } catch (_) {}
-          window.setTimeout(() => phoneInput.focus(), 40);
-        };
-        const closeDialog = () => {
-          overlay.hidden = true;
-          document.body.classList.remove("whatsapp-open");
-          try {
-            sessionStorage.setItem(storageKey, "true");
-          } catch (_) {}
-          if (previousFocus && previousFocus.focus) previousFocus.focus();
-        };
-        launcher.addEventListener("click", openDialog);
-        closeButton.addEventListener("click", closeDialog);
-        overlay.addEventListener("click", (event) => {
-          if (event.target === overlay) closeDialog();
-        });
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && !overlay.hidden) closeDialog();
-          if (event.key === "Tab" && !overlay.hidden) {
-            const focusable = [...overlay.querySelectorAll("button,input")];
-            if (event.shiftKey && document.activeElement === focusable[0]) {
-              event.preventDefault();
-              focusable.at(-1).focus();
-            } else if (
-              !event.shiftKey &&
-              document.activeElement === focusable.at(-1)
-            ) {
-              event.preventDefault();
-              focusable[0].focus();
-            }
-          }
-        });
-        form.addEventListener("submit", (event) => {
-          event.preventDefault();
-          if (!form.reportValidity()) return;
-          const phone = phoneInput.value.trim();
-          const message = `Hi, I would like the Bhartiya Group e-brochure. My WhatsApp number is ${phone}. Please share floor plans, pricing, and payment schedules.`;
-          closeDialog();
-          window.open(
-            `https://wa.me/918004250000?text=${encodeURIComponent(message)}`,
-            "_blank",
-            "noopener,noreferrer",
-          );
-        });
-        let seen = false;
-        try {
-          seen = sessionStorage.getItem(storageKey) === "true";
-        } catch (_) {}
-        if (!seen) window.setTimeout(openDialog, 3500);
-      })();
-    </script>
-    <script type="module" src="js/main.js?v=3.9"></script>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Bhartiya+Group+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers." target="_blank" rel="noopener noreferrer" class="floating-wa-btn" aria-label="Chat on WhatsApp" onclick="openWhatsAppModal(); return false;">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script type="module" src="js/main.js?v=4.0"></script>
   
     <!-- MOBILE BOTTOM STICKY ACTION BAR -->
-    <div id="mobileBottomBar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2.5 flex items-center justify-between gap-3 shadow-lg">
-      <a href="tel:+918040000000" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#FAF8F5] text-sobhaNavy border border-gray-300 py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-gray-100 transition-colors">
+    <div id="mobileBottomBar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2 flex items-center justify-between gap-2 shadow-lg">
+      <a href="tel:+917411662228" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#FAF8F5] text-sobhaNavy border border-gray-300 py-2.5 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-gray-100 transition-colors">
         <i class="fa-solid fa-phone text-sobhaGold" aria-hidden="true"></i> Call
       </a>
-      <button type="button" onclick="triggerEnquiryScroll()" class="flex-[2] inline-flex items-center justify-center gap-2 bg-sobhaNavy text-white py-2.5 px-4 rounded-lg text-xs font-bold uppercase tracking-wider shadow-md hover:bg-sobhaGold hover:text-sobhaNavy transition-all">
-        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Enquire Now
+      <a href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Bhartiya+Group+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 text-white py-2.5 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-emerald-500 transition-colors" onclick="openWhatsAppChat(); return false;">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+      </a>
+      <button type="button" onclick="triggerEnquiryScroll()" class="flex-[1.2] inline-flex items-center justify-center gap-1.5 bg-sobhaNavy text-white py-2.5 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider shadow-md hover:bg-sobhaGold hover:text-sobhaNavy transition-all">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Enquire
       </button>
     </div>
 

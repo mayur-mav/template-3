@@ -100,8 +100,8 @@ function renderProjectsCatalog() {
         const imgSrc = p.mainImg || p.thumbnail || p.gallery?.[0] || "";
         return `
     <article class="project-card cursor-pointer bg-white border border-gray-200 shadow-sm hover:shadow-xl transition-all group flex flex-col snap-start" data-id="${p.id}" data-category="${p.category}" data-search="${(p.title + " " + p.searchLocation).toLowerCase()}" tabindex="0" role="link" aria-label="View ${p.title} details">
-      <div class="project-image relative overflow-hidden text-left group">
-        <img src="${getCardImageUrl(imgSrc)}" alt="${p.title}" class="card-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async">
+      <div class="project-image relative overflow-hidden text-left group${imgSrc ? "" : " image-unavailable"}">
+        <img src="${imgSrc ? getCardImageUrl(imgSrc) : ""}" alt="${p.title}" class="card-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async">
         <span class="absolute top-4 left-4 bg-sobhaNavy text-[#E4C477] text-[10px] font-bold uppercase tracking-widest px-3 py-1.5">${p.badge}</span>
         <span class="project-image-overlay absolute inset-0 flex items-center justify-center bg-sobhaNavy/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
           <span class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm text-sobhaNavy px-5 py-3 text-xs font-bold uppercase tracking-widest shadow-lg">View Details <span aria-hidden="true">→</span></span>
@@ -897,6 +897,10 @@ function renderProjectGallerySection(item) {
   const preview = projectGalleryImages.find(image => image.type === 'photo') || projectGalleryImages[0];
   const previewImage = document.getElementById('projectGalleryPreviewImage');
   if (previewImage) {
+    // Hide the preview (no broken-image icon / alt text) until the CDN image actually loads.
+    previewImage.style.visibility = 'hidden';
+    previewImage.onload = () => { previewImage.style.visibility = ''; };
+    previewImage.onerror = () => { previewImage.style.visibility = 'hidden'; };
     previewImage.src = preview?.src || '';
     previewImage.alt = preview?.alt || `${item.title} gallery preview`;
   }
@@ -1470,11 +1474,17 @@ function openPropertyDetail(id, updateUrl = true, options = {}) {
   const mainImgSrc = p.mainImg || p.thumbnail || p.gallery?.[0] || "";
   const galleryImgs = Array.isArray(p.gallery) && p.gallery.length ? p.gallery : (p.images || [mainImgSrc]);
   if (main) {
+    main.closest(".group")?.classList.toggle("image-unavailable", !mainImgSrc);
     setImageSource(main, mainImgSrc, { loading: "eager", priority: "high" });
     main.addEventListener("error", () => {
       main.closest(".group")?.classList.add("image-unavailable");
     }, { once: true });
   }
+  [0, 1].forEach((i) => {
+    const el = document.getElementById("thumb" + i);
+    const src = galleryImgs[i];
+    el?.closest("button")?.classList.toggle("image-unavailable", !src);
+  });
   galleryImgs.slice(0, 2).forEach((src, i) => {
     const el = document.getElementById("thumb" + i);
     if (el) {
@@ -1894,8 +1904,26 @@ function resetFilters() {
   document.getElementById("heroSearchInput").value = "";
   filterProjects("all");
 }
+// Preselect a project in the main enquiry form's "Project of Interest" picker.
+function setEnquiryProject(title) {
+  const input = document.getElementById("formProject");
+  const valueEl = document.getElementById("formProjectValue");
+  if (!input || !valueEl) return;
+  const known = Boolean(title) && projectsData.some((p) => p.title === title);
+  const value = known ? title : "General Query";
+  input.value = value;
+  valueEl.textContent = known ? title : "All / General Query";
+  document
+    .querySelectorAll('#formProjectMenu [role="option"]')
+    .forEach((item) => item.setAttribute("aria-selected", String(item.dataset.value === value)));
+}
+
 function triggerEnquiryScroll() {
+  // When enquiring from a project page, carry that project into the form.
+  const onProjectPage = !document.getElementById("detailView")?.classList.contains("hidden");
+  const projectTitle = onProjectPage && activeProject ? activeProject.title : null;
   navigateToSection("enquiry");
+  if (projectTitle) setEnquiryProject(projectTitle);
 }
 function requestFloorPlanBrochure() {
   triggerEnquiryScroll();

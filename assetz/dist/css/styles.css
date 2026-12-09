@@ -4639,3 +4639,61 @@ textarea.is-invalid {
     padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* ==========================================================================
+   READABILITY FLOOR — minimum legible sizes + WCAG AA contrast fixes
+   (kept last so it wins over earlier theme rules; shared by all builders)
+   ========================================================================== */
+html .text-\[8px\],
+html .text-\[9px\] {
+  font-size: 10px;
+}
+html .text-\[10px\] {
+  font-size: 11px;
+}
+@media (min-width: 640px) {
+  html .sm\:text-\[9px\] { font-size: 10.5px; }
+  html .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+  html .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  html .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+}
+@media (max-width: 767px) {
+  html .project-image-overlay > span { font-size: 0.6875rem; }
+}
+
+/* Gold badges / pills: dark text instead of white (white on gold is ~2.5:1) */
+html body #detailView #detailBadge,
+html body #detailView #detailReraBadge,
+html body .emi-val-pill,
+html body #detailView .emi-val-pill,
+html body #detailView .bg-white .emi-val-pill {
+  color: var(--theme-on-gold, var(--theme-topbar-bg, #112236)) !important;
+}
+
+/* Gold / accent text on light backgrounds: use the theme's readable accent */
+html body #detailView #emiTableTotal,
+html body #emiTableTotal,
+html body .emi-reset-link,
+html body #detailView .emi-reset-link {
+  color: var(--theme-text-accent, #80601e) !important;
+}
+
+/* WhatsApp CTA: deeper brand green so white text passes AA */
+html body .wa-btn {
+  background: #0e7a43;
+  box-shadow: 0 4px 15px rgba(14, 122, 67, 0.3);
+}
+html body .wa-btn:hover {
+  background: #0a6638;
+}
+
+html body .emi-donut-center-lbl {
+  font-size: 0.6875rem !important;
+}
+
+/* Keep the two gallery thumbnails side by side on small phones (shorter page, less empty space) */
+@media (max-width: 380px) {
+  #detailView .grid.grid-cols-2.gallery-thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

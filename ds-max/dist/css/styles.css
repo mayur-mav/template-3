@@ -6,8 +6,9 @@
   --theme-hero-text-shadow: 0 2px 12px rgba(255, 255, 255, 0.72), 0 4px 20px rgba(30, 27, 75, 0.38);
   --theme-hero-badge-bg: #fef3c7;
   --theme-hero-badge-text: #92400e;
-  --theme-primary-accent: #d97706;
-  --theme-primary-accent-hover: #b45309;
+  --theme-primary-accent: #b45309;
+  --theme-primary-accent-hover: #92400e;
+  --theme-on-gold: #3b0764;
   --theme-btn-text: #FFFFFF;
   --theme-text-primary: #2a2140;
   --theme-text-secondary: #5b5568;
@@ -4112,5 +4113,587 @@ footer a {
   #detailView #emiTableTotal,
   #emiTableTotal {
     font-size: 0.96rem !important;
+  }
+}
+
+
+/* ==========================================================================
+   WHATSAPP PILL BUTTON, PHONE INPUT GROUP & FORM VALIDATION STYLES
+   ========================================================================== */
+
+/* Navbar Luxury WhatsApp Pill */
+.btn-header-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+  border: 1.5px solid #25D366;
+  background: #FFFFFF;
+  color: #0F5132 !important;
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.16);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.btn-header-wa i {
+  font-size: 1.15rem;
+  color: #25D366;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.btn-header-wa:hover,
+.btn-header-wa:focus-visible {
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+  border-color: #25D366 !important;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-header-wa:hover i,
+.btn-header-wa:focus-visible i {
+  color: #FFFFFF !important;
+  transform: scale(1.15);
+}
+
+/* Phone Input Group with Country Dial Selector */
+.phone-input-group {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  width: 100%;
+  border-radius: 4px;
+  background: #FFFFFF;
+}
+
+.country-select {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.country-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  border-right: 1px solid #E5E7EB;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1F2937;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.country-select-trigger:hover,
+.country-select-trigger:focus-visible {
+  background: #E5E7EB;
+}
+
+.country-select-trigger i {
+  font-size: 0.72rem;
+  color: #666666;
+  transition: transform 0.2s ease;
+}
+
+.country-select-trigger[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+.country-select-options {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 110px;
+  max-height: 230px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  background: #FAF9F6;
+  border: 1px solid #D6D4CD;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+  padding: 4px;
+  list-style: none;
+  margin: 0;
+}
+
+.country-select-options[hidden] {
+  display: none !important;
+}
+
+.country-select-options.opens-up {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.country-select-options::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.country-select-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #222222;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+}
+
+.country-select-option:hover,
+.country-select-option:focus-visible {
+  background: #ECEAE3;
+  color: #111111;
+  outline: none;
+}
+
+.country-select-option[aria-selected="true"] {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+}
+
+.country-select-option[aria-selected="true"]:hover {
+  background: #1D4ED8 !important;
+  color: #FFFFFF !important;
+}
+
+.phone-input-group .phone-number-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-left: none !important;
+}
+
+/* Field Validation Error Feedback */
+.form-input.is-invalid,
+.phone-number-input.is-invalid,
+input.is-invalid,
+select.is-invalid,
+textarea.is-invalid {
+  border-color: #EF4444 !important;
+  background-color: #FEF2F2 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2) !important;
+  animation: fieldShake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes fieldShake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
+  40%, 60% { transform: translate3d(3px, 0, 0); }
+}
+
+.field-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #DC2626;
+  margin-top: 5px;
+  font-weight: 600;
+  line-height: 1.3;
+  animation: fadeInError 0.2s ease-out;
+}
+
+@keyframes fadeInError {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   CENTURY STANDARD MODAL OVERLAY, WA POPUP & COUNTRY SELECTOR
+   ========================================================================== */
+
+.serif-font,
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+/* Modals & Pop-ups */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 19, 32, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex !important;
+}
+
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 16px;
+  max-width: 550px;
+  width: 100%;
+  padding: 32px 28px;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  border: 1px solid #E2E8F0;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes modalSlideUp {
+  from { transform: translateY(24px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #64748B;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.modal-close-btn:hover {
+  color: #0F172A;
+  background: #E2E8F0;
+  border-color: #CBD5E1;
+  transform: scale(1.05);
+}
+
+/* WhatsApp Timed Pop-up */
+.wa-popup-box {
+  text-align: center;
+  overflow: visible;
+  max-width: 470px;
+  padding: 38px 32px 32px;
+}
+
+.wa-popup-icon {
+  width: 64px;
+  height: 64px;
+  background: #25D366;
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  margin: 0 auto 16px;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+  transition: transform 0.3s ease;
+}
+
+.wa-popup-icon:hover {
+  transform: scale(1.06);
+}
+
+.wa-popup-box h2.serif-font,
+.wa-popup-box .serif-font {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.wa-popup-subtitle {
+  font-size: 0.92rem;
+  color: #64748B;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+/* Unified Cohesive Phone Input Group */
+.wa-popup-box .phone-input-group {
+  text-align: left;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wa-popup-box .phone-input-group:focus-within {
+  border-color: #25D366;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.18);
+}
+
+.wa-popup-box .phone-input-group.is-invalid,
+.wa-popup-box .phone-input-group:has(.phone-number-input.is-invalid) {
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18) !important;
+}
+
+.wa-popup-box .country-select {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.wa-popup-box .country-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: #F8FAFC;
+  border: none;
+  border-right: 1.5px solid #E2E8F0;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1E293B;
+  cursor: pointer;
+  transition: background 0.18s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.wa-popup-box .country-select-trigger:hover {
+  background: #F1F5F9;
+}
+
+.wa-popup-box .country-select-trigger i {
+  font-size: 0.72rem;
+  color: #64748B;
+  transition: transform 0.2s ease;
+}
+
+.wa-popup-box .country-select-trigger[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+.wa-popup-box .phone-number-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  font-size: 0.95rem;
+  color: #0F172A;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.wa-popup-box .phone-number-input::placeholder {
+  color: #94A3B8;
+  font-weight: 400;
+}
+
+/* Trust note / helper info */
+.wa-popup-helper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #64748B;
+  margin-top: 10px;
+  margin-bottom: 2px;
+}
+
+.wa-popup-helper i {
+  color: #25D366;
+  font-size: 0.85rem;
+}
+
+.wa-btn {
+  width: 100%;
+  padding: 14px 20px;
+  min-height: 50px;
+  margin-top: 16px;
+  background: #25D366;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+  transition: all 0.2s ease;
+}
+
+.wa-btn:hover {
+  background: #1EBE5D;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Floating WhatsApp Button */
+.floating-wa-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  background: #25D366;
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  z-index: 990;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+
+.floating-wa-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
+}
+
+/* Responsive adjustment for Mobile Bottom Bar */
+@media (max-width: 768px) {
+  .floating-wa-btn {
+    bottom: 74px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    min-height: 50px;
+    font-size: 1.5rem;
+  }
+}
+
+/* Header CTAs are hidden on mobile: the bottom sticky bar already carries Call / WhatsApp / Enquire */
+@media (max-width: 767.98px) {
+  .header-cta-desktop {
+    display: none !important;
+  }
+}
+
+/* Keep the last footer lines clear of the fixed mobile bottom bar */
+@media (max-width: 767.98px) {
+  #siteFooter {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ==========================================================================
+   READABILITY FLOOR — minimum legible sizes + WCAG AA contrast fixes
+   (kept last so it wins over earlier theme rules; shared by all builders)
+   ========================================================================== */
+html .text-\[8px\],
+html .text-\[9px\] {
+  font-size: 10px;
+}
+html .text-\[10px\] {
+  font-size: 11px;
+}
+@media (min-width: 640px) {
+  html .sm\:text-\[9px\] { font-size: 10.5px; }
+  html .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+  html .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  html .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+}
+@media (max-width: 767px) {
+  html .project-image-overlay > span { font-size: 0.6875rem; }
+}
+
+/* Gold badges / pills: dark text instead of white (white on gold is ~2.5:1) */
+html body #detailView #detailBadge,
+html body #detailView #detailReraBadge,
+html body .emi-val-pill,
+html body #detailView .emi-val-pill,
+html body #detailView .bg-white .emi-val-pill {
+  color: var(--theme-on-gold, var(--theme-topbar-bg, #112236)) !important;
+}
+
+/* Gold / accent text on light backgrounds: use the theme's readable accent */
+html body #detailView #emiTableTotal,
+html body #emiTableTotal,
+html body .emi-reset-link,
+html body #detailView .emi-reset-link {
+  color: var(--theme-text-accent, #80601e) !important;
+}
+
+/* WhatsApp CTA: deeper brand green so white text passes AA */
+html body .wa-btn {
+  background: #0e7a43;
+  box-shadow: 0 4px 15px rgba(14, 122, 67, 0.3);
+}
+html body .wa-btn:hover {
+  background: #0a6638;
+}
+
+html body .emi-donut-center-lbl {
+  font-size: 0.6875rem !important;
+}
+
+/* Keep the two gallery thumbnails side by side on small phones (shorter page, less empty space) */
+@media (max-width: 380px) {
+  #detailView .grid.grid-cols-2.gallery-thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

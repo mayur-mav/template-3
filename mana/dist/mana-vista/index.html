@@ -2,7 +2,6 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <base href="/">
-    <base href="/" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mana Vista | Mana Projects</title>
@@ -13,13 +12,31 @@
       content="Mana Vista is a high-rise residential project by Mana Projects located at Gattahalli, off Sarjapur Road, South-East Bengaluru. Set on a 5.5 to 6-acre..."
     />
 
-    <!-- Google Fonts -->
+
+    <!-- Preconnect & Preload Critical Resources -->
+    <link rel="preconnect" href="https://media.justflip.in" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    
+
+    <!-- Google Fonts (Non-Render-Blocking) -->
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -42,18 +59,41 @@
         },
       };
     </script>
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=4.0" />
+
+    <!-- Font Awesome Icons (Non-Render-Blocking) -->
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      media="print"
+      onload="this.media='all'"
     />
-  <style>body[data-property-route-loading="true"] #catalogView{display:none!important}body[data-property-route-loading="true"] #detailView{display:block!important}</style>
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      />
+    </noscript>
+
+    <!-- Leaflet CSS (Non-Render-Blocking) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      />
+    </noscript>
+    <link rel="preload" as="image" href="https://media.justflip.in/builder-brand-pages/mana/mana-vista/thumbnail.webp" fetchpriority="high">
+<style>body[data-property-route-loading="true"] #catalogView{display:none!important}body[data-property-route-loading="true"] #detailView{display:block!important}</style>
     <meta property="og:title" content="Mana Vista | Mana Projects">
     <meta property="og:description" content="Mana Vista is a high-rise residential project by Mana Projects located at Gattahalli, off Sarjapur Road, South-East Bengaluru. Set on a 5.5 to 6-acre...">
 </head>
-  <body
+  <body data-property-route-loading="true"
     data-builder="mana"
     class="font-sans bg-white text-sobhaDarkText antialiased flex flex-col min-h-screen selection:bg-sobhaGold selection:text-sobhaNavy"
   >
@@ -65,19 +105,20 @@
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between"
       >
         <!-- Brand Logo -->
-        <button
-          onclick="showCatalogView()"
+        <a
+          href="/"
+          onclick="navigateToSection('hero'); return false;"
           class="flex flex-col text-left group focus:outline-none"
         >
           <span
-            class="font-serif text-xl sm:text-2xl font-bold tracking-[0.2em] text-sobhaNavy group-hover:text-sobhaGold transition-colors duration-300"
+            class="font-serif text-xl sm:text-2xl font-bold tracking-[0.2em] text-white group-hover:text-[#f2a07b] transition-colors duration-300"
             >MANA</span
           >
           <span
-            class="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] text-gray-500 font-medium"
-            >Live Brilliantly</span
+            class="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] text-white/80 group-hover:text-white font-medium transition-colors duration-300"
+            >LIVE BRILLIANTLY</span
           >
-        </button>
+        </a>
 
         <!-- Shared section navigation for catalog and property detail views -->
         <nav
@@ -87,40 +128,51 @@
           <a
             href="/"
             onclick="navigateToSection('hero'); return false"
-            class="nav-section-link text-gray-700 hover:text-sobhaGold transition-colors py-2 border-b-2 border-transparent hover:border-sobhaGold"
+            class="nav-section-link text-white/90 hover:text-[#f2a07b] transition-colors py-2 border-b-2 border-transparent hover:border-[#f2a07b]"
             >Overview</a
           >
           <a
             href="/residences"
             onclick="navigateToSection('projects'); return false"
-            class="nav-section-link text-gray-700 hover:text-sobhaGold transition-colors py-2 border-b-2 border-transparent hover:border-sobhaGold"
+            class="nav-section-link text-white/90 hover:text-[#f2a07b] transition-colors py-2 border-b-2 border-transparent hover:border-[#f2a07b]"
             >Residences</a
           >
           <a
             href="/about"
             onclick="navigateToSection('legacy'); return false"
-            class="nav-section-link text-gray-700 hover:text-sobhaGold transition-colors py-2 border-b-2 border-transparent hover:border-sobhaGold"
+            class="nav-section-link text-white/90 hover:text-[#f2a07b] transition-colors py-2 border-b-2 border-transparent hover:border-[#f2a07b]"
             >About Us</a
           >
           <a
             href="/contact"
             onclick="navigateToSection('enquiry'); return false"
-            class="nav-section-link text-gray-700 hover:text-sobhaGold transition-colors py-2 border-b-2 border-transparent hover:border-sobhaGold"
+            class="nav-section-link text-white/90 hover:text-[#f2a07b] transition-colors py-2 border-b-2 border-transparent hover:border-[#f2a07b]"
             >Contact</a
           >
           <a
             href="/faq"
             onclick="navigateToSection('faq'); return false"
-            class="nav-section-link text-gray-700 hover:text-sobhaGold transition-colors py-2 border-b-2 border-transparent hover:border-sobhaGold"
+            class="nav-section-link text-white/90 hover:text-[#f2a07b] transition-colors py-2 border-b-2 border-transparent hover:border-[#f2a07b]"
             >FAQ</a
           >
         </nav>
 
         <!-- CTA -->
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <a
+            href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Mana+Projects+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-header-wa header-cta-desktop"
+            aria-label="Chat on WhatsApp"
+            onclick="openWhatsAppChat(); return false;"
+          >
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Chat on WhatsApp</span>
+          </a>
           <button
             onclick="triggerEnquiryScroll()"
-            class="bg-sobhaNavy hover:bg-sobhaGold hover:text-sobhaNavy text-white font-bold text-[10px] sm:text-xs tracking-widest uppercase px-4 sm:px-6 py-2.5 sm:py-3 transition-all duration-300 shadow-md"
+            class="header-cta-desktop bg-sobhaNavy hover:bg-sobhaGold hover:text-sobhaNavy text-white font-bold text-[10px] sm:text-xs tracking-widest uppercase px-3 sm:px-5 py-2.5 sm:py-3 transition-all duration-300 shadow-md"
           >
             Enquire Now
           </button>
@@ -131,7 +183,7 @@
             aria-controls="mobileNavigation"
             aria-expanded="false"
             aria-label="Open navigation menu"
-            class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-gray-200 text-sobhaNavy"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-white/30 text-white hover:text-[#f2a07b] hover:border-[#f2a07b] transition-colors bg-white/5"
           >
             <svg
               id="mobileMenuIcon"
@@ -151,42 +203,77 @@
           </button>
         </div>
       </div>
-      <nav
+            <!-- Sticky Sub-Navigation Tabs Bar for Project Details (Scrolls into view past hero) -->
+      <nav class="detail-subnav-bar" id="detailSubnavBar" aria-label="Project sections navigation">
+        <div class="subnav-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <button type="button" class="subnav-arrow subnav-arrow-left" id="subnavArrowLeft" aria-label="Scroll tabs left">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="subnav-track" id="subnavTrack" role="tablist">
+            <button type="button" class="subnav-tab active" role="tab" id="subnav-tab-overview" data-target="detailOverviewSection" aria-selected="true" tabindex="0">Overview</button>
+            <button type="button" class="subnav-tab" role="tab" id="subnav-tab-highlights" data-target="detailHighlightsSection" aria-selected="false" tabindex="-1">Highlights</button>
+            <button type="button" class="subnav-tab" role="tab" id="subnav-tab-gallery" data-target="detailGallerySection" aria-selected="false" tabindex="-1">Project Gallery</button>
+            <button type="button" class="subnav-tab" role="tab" id="subnav-tab-floorplans" data-target="detailFloorPlansSection" aria-selected="false" tabindex="-1">Floor Plans</button>
+            <button type="button" class="subnav-tab" role="tab" id="subnav-tab-emi" data-target="detailEmiSection" aria-selected="false" tabindex="-1">Financial Estimator</button>
+            <button type="button" class="subnav-tab" role="tab" id="subnav-tab-amenities" data-target="detailAmenitiesSection" aria-selected="false" tabindex="-1">Amenities</button>
+            <button type="button" class="subnav-tab" role="tab" id="subnav-tab-connectivity" data-target="detailConnectivitySection" aria-selected="false" tabindex="-1">Connectivity</button>
+            <button type="button" class="subnav-tab" role="tab" id="subnav-tab-comparison" data-target="detailComparisonSection" aria-selected="false" tabindex="-1">Compare</button>
+            <button type="button" class="subnav-tab" role="tab" id="subnav-tab-enquiry" data-target="detailEnquirySidebar" aria-selected="false" tabindex="-1">Enquire</button>
+          </div>
+          <button type="button" class="subnav-arrow subnav-arrow-right" id="subnavArrowRight" aria-label="Scroll tabs right">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+
+<nav
         id="mobileNavigation"
         hidden
-        class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-2 shadow-md"
+        class="hidden lg:hidden border-t border-white/10 bg-[#2c1810] px-4 py-2 shadow-md"
         aria-label="Mobile navigation"
       >
         <a
           href="/"
           onclick="navigateToSection('hero'); return false"
-          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-gray-700 border-b-2 border-transparent"
+          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-white/90 hover:text-[#f2a07b] border-b border-white/10"
           >Overview</a
         >
         <a
           href="/residences"
           onclick="navigateToSection('projects'); return false"
-          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-gray-700 border-b-2 border-transparent"
+          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-white/90 hover:text-[#f2a07b] border-b border-white/10"
           >Residences</a
         >
         <a
           href="/about"
           onclick="navigateToSection('legacy'); return false"
-          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-gray-700 border-b-2 border-transparent"
+          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-white/90 hover:text-[#f2a07b] border-b border-white/10"
           >About Us</a
         >
         <a
           href="/contact"
           onclick="navigateToSection('enquiry'); return false"
-          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-gray-700 border-b-2 border-transparent"
+          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-white/90 hover:text-[#f2a07b] border-b border-white/10"
           >Contact</a
         >
         <a
           href="/faq"
           onclick="navigateToSection('faq'); return false"
-          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-gray-700 border-b-2 border-transparent"
+          class="nav-section-link block min-h-11 py-3 text-xs font-semibold uppercase tracking-widest text-white/90 hover:text-[#f2a07b] border-b border-transparent"
           >FAQ</a
         >
+        <div class="pt-3 pb-2 mt-2">
+          <a
+            href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Mana+Projects+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-header-wa flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider text-emerald-800 bg-white hover:bg-emerald-50 transition-colors"
+            onclick="openWhatsAppChat(); return false;"
+          >
+            <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
       </nav>
     </header>
 
@@ -200,10 +287,13 @@
         <div class="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
-            alt="DS-MAX Luxury Residence Banner"
+            alt="Mana Projects Luxury Residence Banner"
+            class="w-full h-full object-cover"
+            loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="w-full h-full object-cover"
+            width="2000"
+            height="1200"
           />
           <div
             class="absolute inset-0 bg-gradient-to-r from-sobhaNavy/90 via-sobhaNavy/70 to-sobhaNavy/40"
@@ -221,7 +311,7 @@
           >
             <span
               class="text-sobhaGold uppercase tracking-[0.2em] text-[10px] sm:text-xs font-bold"
-              >25+ Years Of Excellence</span
+              >25+ YEARS OF EXCELLENCE</span
             >
           </div>
 
@@ -229,9 +319,7 @@
             class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white max-w-4xl mx-auto"
           >Mana Projects Bangalore</h1>
 
-          <p
-            class="text-gray-200 text-xs sm:text-base max-w-2xl mx-auto font-normal leading-relaxed"
-          >Explore Mana Projects Bangalore, Mana Builders Bangalore, Mana Properties Bangalore, and Mana Projects Sarjapur Road.</p>
+          <p class="text-gray-200 text-xs sm:text-base max-w-2xl mx-auto font-normal leading-relaxed" style="color: #FFFFFF !important; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85) !important; opacity: 0.95 !important;">Explore Mana Projects Bangalore, Mana Builders Bangalore, Mana Properties Bangalore, and Mana Projects Sarjapur Road.</p>
 
           <!-- Interactive Search -->
           <div
@@ -528,9 +616,7 @@
                 >
                   Schedule A Private Site Visit
                 </h3>
-                <p
-                  class="text-gray-300 text-xs sm:text-sm leading-relaxed font-light"
-                >
+                <p class="text-gray-300 text-xs sm:text-sm leading-relaxed font-light" style="color: #FFFFFF !important; opacity: 0.95 !important;">
                   Connect with our senior property advisors to receive
                   comprehensive cost sheets, floor plans, and personalized
                   tours.
@@ -540,15 +626,15 @@
               <div
                 class="relative z-10 pt-8 border-t border-white/10 space-y-3 mt-6"
               >
-                <div class="flex items-center gap-3 text-xs text-gray-300">
+                <div class="flex items-center gap-3 text-xs text-gray-300" style="color: #FFFFFF !important;">
                   <span class="text-sobhaGold font-bold">✓</span> Personalized
                   One-on-One Property Tour
                 </div>
-                <div class="flex items-center gap-3 text-xs text-gray-300">
+                <div class="flex items-center gap-3 text-xs text-gray-300" style="color: #FFFFFF !important;">
                   <span class="text-sobhaGold font-bold">✓</span> Direct Unit
                   Selection & Custom Pricing
                 </div>
-                <div class="flex items-center gap-3 text-xs text-gray-300">
+                <div class="flex items-center gap-3 text-xs text-gray-300" style="color: #FFFFFF !important;">
                   <span class="text-sobhaGold font-bold">✓</span> Complete
                   Transparent Cost Breakdowns
                 </div>
@@ -567,7 +653,7 @@
               </div>
 
               <form
-                onsubmit="handleLeadSubmit(event)"
+                onsubmit="handleLeadSubmit(event)" novalidate novalidate
                 class="space-y-4 sm:space-y-5"
               >
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -589,13 +675,42 @@
                       class="block text-[10px] uppercase font-bold text-gray-700 mb-1"
                       >Phone Number *</label
                     >
-                    <input
-                      type="tel"
-                      id="formPhone"
-                      required
-                      placeholder="+91 98765 43210"
-                      class="w-full border border-gray-300 bg-gray-50 p-3 text-xs focus:outline-none focus:border-sobhaGold focus:bg-white transition-all"
-                    />
+                    <div class="phone-input-group">
+                      <div class="country-select" id="enquiryCountrySelect">
+                        <button type="button" class="country-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Country Dial Code">
+                          <span class="country-select-current">IN +91</span>
+                          <i class="fa-solid fa-chevron-down text-[9px] ml-1 opacity-70" aria-hidden="true"></i>
+                        </button>
+                        <div class="country-select-options" role="listbox" aria-label="Country Code List" hidden>
+                          <button type="button" class="country-select-option" role="option" aria-selected="true" data-code="IN" data-dial="+91">IN +91</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AE" data-dial="+971">AE +971</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="US" data-dial="+1">US +1</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="UK" data-dial="+44">UK +44</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SG" data-dial="+65">SG +65</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AU" data-dial="+61">AU +61</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SA" data-dial="+966">SA +966</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="QA" data-dial="+974">QA +974</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="OM" data-dial="+968">OM +968</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="KW" data-dial="+965">KW +965</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="BH" data-dial="+973">BH +973</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="NZ" data-dial="+64">NZ +64</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="DE" data-dial="+49">DE +49</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="HK" data-dial="+852">HK +852</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="MY" data-dial="+60">MY +60</button>
+                        </div>
+                        <input type="hidden" name="countryCode" value="IN">
+                        <input type="hidden" name="dialCode" value="+91">
+                      </div>
+                      <input
+                        type="tel"
+                        id="formPhone"
+                        required
+                        maxlength="10"
+                        inputmode="numeric"
+                        placeholder="10-digit mobile number"
+                        class="phone-number-input form-input w-full border border-gray-300 bg-gray-50 p-3 text-xs focus:outline-none focus:border-sobhaGold focus:bg-white transition-all"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -603,13 +718,12 @@
                   <div>
                     <label
                       class="block text-[10px] uppercase font-bold text-gray-700 mb-1"
-                      >Email Address *</label
+                      >Email Address (Optional)</label
                     >
                     <input
                       type="email"
                       id="formEmail"
-                      required
-                      placeholder="ananya@example.com"
+                      placeholder="ananya@example.com (optional)"
                       class="w-full border border-gray-300 bg-gray-50 p-3 text-xs focus:outline-none focus:border-sobhaGold focus:bg-white transition-all"
                     />
                   </div>
@@ -699,10 +813,85 @@
           <div id="faqList" class="space-y-4"></div>
         </div>
       </section>
+    
+      <!-- 9. FOOTER -->
+    <footer
+      id="siteFooter"
+      class="bg-[#0b1220] text-slate-300 text-sm py-12 sm:py-16 mt-auto"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="pb-8 border-b border-white/10">
+          <div>
+            <a
+              href="/"
+              onclick="navigateToSection('hero'); return false;"
+              data-builder-name
+              class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight block focus:outline-none"
+            >
+              Mana Projects
+            </a>
+            <p
+              class="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"
+            >
+              Bengaluru
+            </p>
+            <div
+              class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-8 md:items-center"
+            >
+              <p class="text-sm text-slate-300">
+                Explore <span id="footerPropertyCount">0</span> properties by
+                <span data-builder-name>Mana Projects</span> featured on this
+                page.
+              </p>
+              <p
+                class="md:justify-self-end max-w-xl leading-relaxed text-slate-300"
+              >
+                This page is published and maintained by
+                <strong class="text-white">M&amp;A Ventures</strong>, an
+                <strong class="text-white">Authorised Channel Partner</strong>.
+                It is not the developer’s official website.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="py-7 border-b border-white/10 text-sm leading-7 text-slate-300"
+        >
+          <p>
+            Disclaimer: this website is operated by an Authorised Channel
+            Partner and is not the developer’s official website. All images are
+            artistic impressions and representative imagery, indicative only.
+            Floor plans, layouts, furniture, fixtures and fittings shown are for
+            illustrative purposes only and do not form part of the offering.
+            Plans, specifications, areas and amenities are subject to change
+            basis receipt of approvals and NOCs; dimensions and areas may
+            change. Drive times are approximate. Nothing on this page
+            constitutes an offer or a contract. Project information on this page
+            is taken from the developer’s brochure and applicable RERA records.
+          </p>
+        </div>
+        <div
+          class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-7 text-xs text-slate-400"
+        >
+          <p>
+            © 2026 · M&amp;A Ventures · Authorised Channel Partner ·
+            <a
+              href="/privacy-policy"
+              class="text-slate-300 underline underline-offset-2 hover:text-white"
+              >Privacy Policy</a
+            >
+          </p>
+          <p>
+            Residential properties by
+            <span data-builder-name>Mana Projects</span>
+          </p>
+        </div>
+      </div>
+    </footer>
     </div>
 
     <!-- 8. PROPERTY FULL DETAIL PAGE VIEW (SPA ROUTE TARGET) -->
-    <div id="detailView" class="hidden fade-in bg-white min-h-screen">
+    <div id="detailView" class="hidden fade-in bg-[#FAF8F5] min-h-screen pb-20 sm:pb-0">
       <!-- Detail view hero banner & gallery header -->
       <section
         class="bg-sobhaNavy text-white py-8 sm:py-12 border-b border-white/10"
@@ -712,9 +901,7 @@
             class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6"
           >
             <div>
-              <button
-                id="detailBackButton"
-                onclick="showCatalogView()"
+              <a href="/residences" id="detailBackButton" onclick="showCatalogView(); return false;" role="button"
                 class="hidden items-center gap-2 text-xs uppercase font-bold text-white hover:text-sobhaGold transition-colors bg-white/10 hover:bg-white/20 px-3 py-2 rounded-sm border border-white/20 mb-5"
               >
                 <svg
@@ -732,38 +919,28 @@
                   />
                 </svg>
                 Back to Residences
-              </button>
+              </a>
               <div class="flex flex-wrap items-center gap-3 mb-2">
                 <span
                   id="detailBadge"
                   class="bg-sobhaGold text-sobhaNavy text-[10px] font-bold uppercase tracking-widest px-3 py-1"
-                ></span>
+                >Ongoing</span>
                 <span
                   id="detailTheme"
                   class="text-sobhaGold text-xs uppercase tracking-widest font-semibold"
                 ></span>
-                <button
-                  id="detailReraToggle"
-                  type="button"
-                  onclick="toggleReraId(this)"
-                  aria-expanded="false"
-                  class="hidden bg-sobhaGold text-sobhaNavy text-[10px] font-bold uppercase tracking-widest px-3 py-1 cursor-pointer hover:bg-sobhaGoldHover transition-colors"
+                <span
+                  id="detailReraBadge"
+                  class="bg-sobhaGold text-sobhaNavy text-[10px] font-bold uppercase tracking-widest px-3 py-1 select-none pointer-events-none cursor-default"
                 >
                   ✓ RERA Verified
-                </button>
-                <span
-                  id="detailReraValue"
-                  class="hidden text-xs text-gray-200"
-                ></span>
+                </span>
               </div>
               <h1
                 id="detailTitle"
                 class="font-serif text-3xl sm:text-5xl font-bold text-white mb-2"
               >Mana Vista</h1>
-              <p
-                id="detailLocation"
-                class="text-gray-300 text-xs sm:text-sm flex items-center gap-1.5"
-              >Gattahalli, Off Sarjapur Road, South-East Bengaluru</p>
+              <p id="detailLocation" class="text-gray-300 text-xs sm:text-sm flex items-center gap-1.5" style="color: #FFFFFF !important; opacity: 0.95 !important;">Gattahalli, Off Sarjapur Road, South-East Bengaluru</p>
             </div>
 
             <div
@@ -774,8 +951,8 @@
               >
               <span
                 id="detailPrice"
-                class="font-serif text-2xl sm:text-3xl font-bold text-sobhaGold"
-              ></span>
+                class="font-sans text-2xl sm:text-3xl font-bold text-sobhaGold"
+              >₹ 1.45 Cr*</span>
               <span class="text-[10px] text-gray-300 mt-0.5"
                 >*Govt Taxes & Charges Extra</span
               >
@@ -785,15 +962,18 @@
           <!-- Main Gallery Showcase -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div
-              class="lg:col-span-2 relative h-72 sm:h-96 bg-gray-800 rounded overflow-hidden group"
+              class="lg:col-span-2 relative h-72 sm:h-96 bg-[#FAF8F5] border border-gray-200 rounded overflow-hidden group"
             >
               <img
                 id="mainGalleryImage"
-                src=""
+                src="https://media.justflip.in/builder-brand-pages/mana/mana-vista/thumbnail.webp"
                 alt="Main Project Gallery"
-                loading="lazy"
-                decoding="async"
                 class="w-full h-full object-cover transition-all duration-500"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                width="1200"
+                height="800"
               />
               <div
                 class="absolute bottom-4 left-4 bg-sobhaNavy/80 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded"
@@ -801,17 +981,17 @@
                 <span id="galleryCaption">Exterior View</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 lg:grid-cols-1 gap-4">
+            <div class="gallery-thumbs grid grid-cols-2 lg:grid-cols-1 gap-4">
               <button
                 onclick="setGalleryImage(0)"
                 aria-pressed="true"
                 aria-label="Show first project image"
-                class="relative h-32 sm:h-44 bg-gray-800 rounded overflow-hidden focus:outline-none ring-2 ring-sobhaGold"
+                class="relative h-32 sm:h-44 bg-[#FAF8F5] border border-gray-200 rounded overflow-hidden focus:outline-none ring-2 ring-sobhaGold"
               >
                 <img
                   id="thumb0"
-                  src=""
-                  alt="Project gallery thumbnail 1"
+                  src="https://media.justflip.in/builder-brand-pages/mana/mana-vista/gallery/exterior-view.webp"
+                  alt="Mana Projects Project Gallery Thumbnail 1"
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover hover:scale-105 transition-transform"
@@ -821,12 +1001,12 @@
                 onclick="setGalleryImage(1)"
                 aria-pressed="false"
                 aria-label="Show second project image"
-                class="relative h-32 sm:h-44 bg-gray-800 rounded overflow-hidden focus:outline-none"
+                class="relative h-32 sm:h-44 bg-[#FAF8F5] border border-gray-200 rounded overflow-hidden focus:outline-none"
               >
                 <img
                   id="thumb1"
-                  src=""
-                  alt="Project gallery thumbnail 2"
+                  src="https://media.justflip.in/builder-brand-pages/mana/mana-vista/gallery/interior-view.webp"
+                  alt="Mana Projects Project Gallery Thumbnail 2"
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover hover:scale-105 transition-transform"
@@ -852,7 +1032,7 @@
               <p
                 id="specPossession"
                 class="text-sm sm:text-base font-bold text-sobhaNavy mt-1"
-              ></p>
+              >December 2030</p>
             </div>
             <div
               class="bg-white min-h-24 p-3 border border-gray-200 rounded shadow-sm flex flex-col items-center justify-center"
@@ -865,7 +1045,7 @@
               <p
                 id="specLandArea"
                 class="text-sm sm:text-base font-bold text-sobhaNavy mt-1"
-              ></p>
+              >6 Acres</p>
             </div>
             <div
               class="bg-white min-h-24 p-3 border border-gray-200 rounded shadow-sm flex flex-col items-center justify-center"
@@ -878,7 +1058,7 @@
               <p
                 id="specConfig"
                 class="text-sm sm:text-base font-bold text-sobhaNavy mt-1"
-              ></p>
+              >2, 2.5 &amp; 3 BHK Apartments</p>
             </div>
             <div
               class="bg-white min-h-24 p-3 border border-gray-200 rounded shadow-sm flex flex-col items-center justify-center"
@@ -891,7 +1071,7 @@
               <p
                 id="specRera"
                 class="text-sm sm:text-base font-bold text-sobhaNavy mt-1"
-              ></p>
+              >PRM/KA/RERA/1251/308/PR/150325/007585</p>
             </div>
           </div>
         </div>
@@ -900,127 +1080,494 @@
       <!-- Detail Content Main Grid -->
       <section class="py-12 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="detail-body-layout grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <!-- Left Column: Overview, Floor Plans & Amenities -->
-            <div class="lg:col-span-8 space-y-12">
+            <div class="detail-main-content lg:col-span-8 space-y-8 sm:space-y-12 min-w-0">
               <!-- Overview -->
-              <div>
-                <h2
-                  class="font-serif text-2xl font-bold text-sobhaNavy mb-4 pb-2 border-b-2 border-sobhaGold inline-block"
-                >
-                  Architectural Overview
-                </h2>
-                <p
-                  id="detailOverview"
-                  class="text-gray-600 text-sm leading-relaxed mt-4"
-                >Mana Vista is a high-rise residential project by Mana Projects located at Gattahalli, off Sarjapur Road, South-East Bengaluru. Set on a 5.5 to 6-acre land parcel featuring 3 high-rise towers (2B + G + 14 floors) and 440+ units, the development offers 2, 2.5, and 3 BHK homes designed around 80% open green space and panoramic 180-degree lake views.</p>
-              </div>
+              <section id="detailOverviewSection" class="detail-section-block scroll-mt-28">
+                <div class="bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-6 lg:p-8 border border-gray-200 shadow-sm">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="section-subtitle text-xs uppercase tracking-widest text-[#B38E46] font-bold">Project Narrative</span>
+                  </div>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sobhaNavy mb-5">
+                    Architectural Overview
+                  </h2>
+                  <div
+                    id="detailOverview"
+                    class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed"
+                  ><p class="overview-text leading-relaxed text-slate-700 mb-4">Mana Vista is a high-rise residential project by Mana Projects located at Gattahalli, off Sarjapur Road, South-East Bengaluru. Set on a 5.5 to 6-acre land parcel featuring 3 high-rise towers (2B + G + 14 floors) and 440+ units, the development offers 2, 2.5, and 3 BHK homes designed around 80% open green space and panoramic 180-degree lake views. Buyers researching Mana Builders Bangalore can explore Mana Projects homes in Gattahalli, Off Sarjapur Road, South-East Bengaluru, with project status, location, and configuration details available to compare.</p>
+                    <p class="overview-text leading-relaxed text-slate-700 mb-4">Mana Vista is listed with 2, 2.5 &amp; 3 BHK Apartments across 6 Acres, with ongoing status and possession scheduled for December 2030. Listed floor plan options include 3 BHK. Residents can explore lifestyle amenities such as 3-Floor Clubhouse (12,000 sq ft), Gymnasium, Swimming Pool &amp; Lakeview Deck and Outdoor Sports Arena, with nearby destinations including National Public School (NPS) (2.8 km), Wipro Corporate Office (5.7 km) and RGA Tech Park (5.8 km). Review this Mana Projects project’s floor plans, amenities, and connectivity when comparing homes in Bengaluru.</p>
+              <div class="overview-rera-card mt-5 pt-4 border-t border-[#E8E1D5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/80 p-3.5 sm:p-4 rounded-xl border border-emerald-200/90">
+                <div class="flex items-center gap-2.5 text-emerald-900 text-xs sm:text-sm font-semibold">
+                  <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 text-[10px]">
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  </span>
+                  <span>Official Karnataka RERA Registered</span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                  <span class="text-[10px] sm:text-xs uppercase tracking-wider text-emerald-800 font-bold">RERA No:</span>
+                  <span class="overview-rera font-mono text-xs font-bold text-slate-900 bg-white px-2.5 py-1 rounded border border-emerald-200 break-all select-all">PRM/KA/RERA/1251/308/PR/150325/007585</span>
+                </div>
+              </div></div>
+                </div>
+              </section>
+
+              <!-- Project Highlights -->
+              <section id="detailHighlightsSection" class="detail-section-block scroll-mt-28">
+                <div class="bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-6 lg:p-8 border border-gray-200 shadow-sm">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="section-subtitle text-xs uppercase tracking-widest text-[#B38E46] font-bold">Key Advantages</span>
+                  </div>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sobhaNavy mb-6">
+                    Project Highlights
+                  </h2>
+                  <div id="detailHighlights" class="highlights-grid">
+      <div class="highlight-card">
+        <div class="highlight-icon-wrap"><i class="fa-solid fa-tree" aria-hidden="true"></i></div>
+        <div class="highlight-text-wrap">
+          
+          <span class="highlight-text">Lakeview Park-Centric Residential Enclave</span>
+        </div>
+      </div>
+    
+      <div class="highlight-card">
+        <div class="highlight-icon-wrap"><i class="fa-solid fa-tree" aria-hidden="true"></i></div>
+        <div class="highlight-text-wrap">
+          <strong class="highlight-title">Configuration</strong>
+          <span class="highlight-text">2, 2.5 &amp; 3 BHK Apartments across 6 Acres</span>
+        </div>
+      </div>
+    
+      <div class="highlight-card">
+        <div class="highlight-icon-wrap"><i class="fa-solid fa-key" aria-hidden="true"></i></div>
+        <div class="highlight-text-wrap">
+          <strong class="highlight-title">Possession</strong>
+          <span class="highlight-text">December 2030</span>
+        </div>
+      </div>
+    
+      <div class="highlight-card">
+        <div class="highlight-icon-wrap"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i></div>
+        <div class="highlight-text-wrap">
+          <strong class="highlight-title">Lifestyle Amenities</strong>
+          <span class="highlight-text">3-Floor Clubhouse (12,000 sq ft), Gymnasium &amp; Swimming Pool &amp; Lakeview Deck</span>
+        </div>
+      </div>
+    
+      <div class="highlight-card">
+        <div class="highlight-icon-wrap"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+        <div class="highlight-text-wrap">
+          <strong class="highlight-title">Connectivity</strong>
+          <span class="highlight-text">National Public School (NPS) (2.8 km) and Wipro Corporate Office (5.7 km)</span>
+        </div>
+      </div>
+    
+      <div class="highlight-card">
+        <div class="highlight-icon-wrap"><i class="fa-solid fa-certificate" aria-hidden="true"></i></div>
+        <div class="highlight-text-wrap">
+          <strong class="highlight-title">Karnataka RERA Registered</strong>
+          <span class="highlight-text">PRM/KA/RERA/1251/308/PR/150325/007585</span>
+        </div>
+      </div>
+    </div>
+                </div>
+              </section>
+
+                            <!-- Project Gallery -->
+              <section id="detailGallerySection" class="detail-section-block scroll-mt-28">
+                <div class="bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-6 lg:p-8 border border-gray-200 shadow-sm">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="section-subtitle text-xs uppercase tracking-widest text-[#B38E46] font-bold">Visual Showcase</span>
+                  </div>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sobhaNavy mb-2">
+                    Project Gallery
+                  </h2>
+                  <p class="text-xs sm:text-sm text-gray-600 mb-6">Browse project photos, architectural views, and available floor plans.</p>
+                  <button class="project-gallery-preview" id="projectGalleryPreview" type="button" aria-haspopup="dialog">
+                    <img id="projectGalleryPreviewImage" src="https://media.justflip.in/builder-brand-pages/mana/mana-vista/thumbnail.webp" alt="Mana Vista gallery preview" loading="lazy" decoding="async">
+                    <span class="project-gallery-preview-overlay" style="color: #ffffff !important;">
+                      <span class="project-gallery-image-count" id="projectGalleryImageCount" style="color: #ffffff !important; text-shadow: 0 1px 4px rgba(0,0,0,0.85);">3 Photos &amp; 1 Plans</span>
+                      <span class="project-gallery-preview-action" style="color: #ffffff !important; background: #2c1810 !important; border: 1px solid #C5A059 !important;">
+                        <i class="fa-solid fa-images" style="color: #C5A059 !important;" aria-hidden="true"></i>
+                        <span style="color: #ffffff !important; font-weight: 700;">View Gallery</span>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </section>
 
               <!-- Interactive Floor Plans -->
-              <div>
-                <h2
-                  class="font-serif text-2xl font-bold text-sobhaNavy mb-6 pb-2 border-b-2 border-sobhaGold inline-block"
-                >
-                  Floor Plans & Configurations
-                </h2>
+              <section id="detailFloorPlansSection" class="detail-section-block scroll-mt-28">
+                <div class="bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-6 lg:p-8 border border-gray-200 shadow-sm">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="section-subtitle text-xs uppercase tracking-widest text-[#B38E46] font-bold">Configuration & Layouts</span>
+                  </div>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sobhaNavy mb-6">
+                    Floor Plans & Configurations
+                  </h2>
 
-                <div class="bg-sobhaLightBg p-6 border border-gray-200 rounded">
-                  <!-- Floor Plan Selectors -->
+                  <!-- Floor Plan Selectors (responsive pills) -->
                   <div
                     id="floorPlanTabs"
-                    class="flex flex-wrap gap-2 mb-6 border-b border-gray-200 pb-4"
-                  >
-                    <!-- Dynamic JS Injection -->
-                  </div>
+                    class="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 mb-6 pb-2 border-b border-gray-100 sm:flex-wrap"
+                  ><button id="fpBtn-0" onclick="selectFloorPlan('mana-vista',0)" class="fp-tab-btn px-4 py-2 rounded-full border text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 bg-sobhaNavy text-white shadow-md border-sobhaNavy">3 BHK</button></div>
 
-                  <div
-                    class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"
-                  >
-                    <div
-                      class="bg-white p-4 border border-gray-200 rounded text-center"
-                    >
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-[#FAF8F5] p-4 sm:p-6 border border-gray-200 rounded-xl text-center min-h-[280px] flex items-center justify-center">
                       <img
                         id="floorPlanImg"
-                        src=""
+                        src="https://media.justflip.in/builder-brand-pages/mana/mana-vista/floor-plans/plan-1.webp"
                         alt="Floor Plan"
                         loading="lazy"
                         decoding="async"
-                        class="w-full h-64 object-contain mx-auto"
+                        class="hidden w-full h-64 object-contain mx-auto"
                       />
+                      <div id="floorPlanPlaceholder" class="hidden w-full flex flex-col items-center justify-center py-6 text-center">
+                        <div class="w-14 h-14 rounded-full bg-sobhaNavy/5 text-sobhaNavy flex items-center justify-center mb-3">
+                          <i class="fa-solid fa-compass-drafting text-2xl text-sobhaGold"></i>
+                        </div>
+                        <p class="font-serif text-base font-bold text-sobhaNavy mb-1">Architectural Layout Schematic</p>
+                        <p class="text-xs text-gray-500 max-w-xs mx-auto mb-4">Official master architectural layout and dimensions sheet available upon request.</p>
+                        <button type="button" onclick="triggerEnquiryScroll()" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sobhaNavy bg-white border border-sobhaGold px-4 py-2.5 rounded-full shadow-xs hover:bg-sobhaNavy hover:text-white transition-all">
+                          <i class="fa-solid fa-file-pdf text-sobhaGold"></i> Request Detailed Plan
+                        </button>
+                      </div>
                     </div>
                     <div class="space-y-4">
                       <h3
                         id="fpTitle"
-                        class="font-serif text-xl font-bold text-sobhaNavy"
-                      ></h3>
-                      <div class="space-y-2 text-xs sm:text-sm text-gray-600">
-                        <p
-                          class="flex justify-between border-b border-gray-200 pb-2"
-                        >
-                          <span class="text-gray-400"
-                            >Super Built-up Area:</span
-                          >
-                          <span
-                            id="fpSba"
-                            class="font-bold text-sobhaNavy"
-                          ></span>
+                        class="font-serif text-xl sm:text-2xl font-bold text-sobhaNavy"
+                      >3 BHK</h3>
+                      <div class="space-y-3 text-xs sm:text-sm text-gray-600">
+                        <p class="flex justify-between border-b border-gray-100 pb-2.5">
+                          <span class="text-gray-400 font-medium">Super Built-up Area:</span>
+                          <span id="fpSba" class="font-bold text-sobhaNavy">1,357 Sq. Ft.</span>
                         </p>
-                        <p
-                          class="flex justify-between border-b border-gray-200 pb-2"
-                        >
-                          <span class="text-gray-400">Estimated Price:</span>
-                          <span
-                            id="fpPrice"
-                            class="font-bold text-sobhaGold"
-                          ></span>
+                        <p class="flex justify-between border-b border-gray-100 pb-2.5">
+                          <span class="text-gray-400 font-medium">Estimated Starting Price:</span>
+                          <span id="fpPrice" class="font-bold text-sobhaGold text-base">₹ 1.45 Cr*</span>
                         </p>
                       </div>
                       <button
                         onclick="requestFloorPlanBrochure()"
-                        class="w-full bg-sobhaNavy hover:bg-sobhaGold hover:text-sobhaNavy text-white font-bold text-xs uppercase tracking-wider py-3 transition-colors mt-4"
+                        class="w-full bg-sobhaNavy hover:bg-sobhaGold hover:text-sobhaNavy text-white font-bold text-xs uppercase tracking-wider py-3 rounded-lg transition-colors mt-4 shadow-sm"
                       >
                         Download High-Res Floor Plan PDF
                       </button>
                     </div>
                   </div>
                 </div>
-              </div>
+              </section>
+
+              <!-- Home Loan EMI Financial Estimator -->
+              <section id="detailEmiSection" class="detail-section-block scroll-mt-28">
+                <div class="bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-6 lg:p-8 border border-gray-200 shadow-sm">
+                  <div class="emi-header-row">
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <span class="section-subtitle text-xs uppercase tracking-widest text-[#B38E46] font-bold">Financial Planning</span>
+                      </div>
+                      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sobhaNavy mb-4">
+                        Home Loan EMI Calculator
+                      </h2>
+                      <p class="emi-section-intro">Estimate monthly loan installments with dynamic property pricing and customizable loan terms.</p>
+                    </div>
+                    <div class="emi-sync-badge" id="emiSyncBadge">
+                      <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                      <span>Synced with: <strong id="emiSyncProperty">Mana Vista</strong></span>
+                    </div>
+                  </div>
+
+                  <div class="emi-calculator-container">
+                    <!-- Left Column: Controls & Sliders -->
+                    <div class="emi-controls-col">
+                      <!-- Property Value Slider -->
+                      <div class="emi-control-group">
+                        <div class="emi-label-row">
+                          <label for="emiPropSlider" class="emi-label">
+                            <i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> Property Value
+                          </label>
+                          <div class="emi-val-wrap">
+                            <span class="emi-val-display" id="emiPropDisplay">₹1,01,00,000</span>
+                            <span class="emi-val-sub" id="emiPropSub">(₹1.01 Cr)</span>
+                          </div>
+                        </div>
+                        <div class="emi-slider-wrap">
+                          <input type="range" class="emi-slider" id="emiPropSlider" min="2500000" max="25000000" step="100000" value="10100000" aria-label="Property Value">
+                        </div>
+                        <div class="emi-range-limits">
+                          <span id="emiPropMinLbl">₹25 L</span>
+                          <button type="button" class="emi-reset-link" id="emiResetPriceBtn" title="Reset to project price">
+                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset to Project Price
+                          </button>
+                          <span id="emiPropMaxLbl">₹2.50 Cr</span>
+                        </div>
+                      </div>
+
+                      <!-- Down Payment Slider -->
+                      <div class="emi-control-group">
+                        <div class="emi-label-row">
+                          <label for="emiDownSlider" class="emi-label">
+                            <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i> Down Payment
+                          </label>
+                          <div class="emi-val-wrap">
+                            <span class="emi-val-pill" id="emiDownPctDisplay">20%</span>
+                            <span class="emi-val-display" id="emiDownAmountDisplay">₹20,20,000</span>
+                          </div>
+                        </div>
+                        <div class="emi-slider-wrap">
+                          <input type="range" class="emi-slider" id="emiDownSlider" min="10" max="80" step="1" value="20" aria-label="Down Payment Percentage">
+                        </div>
+                        <div class="emi-range-limits">
+                          <span>10% (Min)</span>
+                          <span class="emi-loan-caption">Loan Amount: <strong id="emiLoanAmount">₹80,80,000</strong></span>
+                          <span>80%</span>
+                        </div>
+                      </div>
+
+                      <!-- Loan Tenure Slider & Quick Chips -->
+                      <div class="emi-control-group">
+                        <div class="emi-label-row">
+                          <label for="emiTenureSlider" class="emi-label">
+                            <i class="fa-solid fa-clock" aria-hidden="true"></i> Loan Tenure
+                          </label>
+                          <div class="emi-val-wrap">
+                            <span class="emi-val-display" id="emiTenureDisplay">20 Years</span>
+                            <span class="emi-val-sub" id="emiTenureMonths">(240 Months)</span>
+                          </div>
+                        </div>
+                        <div class="emi-slider-wrap">
+                          <input type="range" class="emi-slider" id="emiTenureSlider" min="5" max="30" step="1" value="20" aria-label="Loan Tenure in Years">
+                        </div>
+                        <div class="emi-tenure-chips" role="radiogroup" aria-label="Quick Loan Tenure selection">
+                          <button type="button" class="emi-chip" data-years="5">5 Yrs</button>
+                          <button type="button" class="emi-chip" data-years="10">10 Yrs</button>
+                          <button type="button" class="emi-chip" data-years="15">15 Yrs</button>
+                          <button type="button" class="emi-chip active" data-years="20">20 Yrs</button>
+                          <button type="button" class="emi-chip" data-years="25">25 Yrs</button>
+                          <button type="button" class="emi-chip" data-years="30">30 Yrs</button>
+                        </div>
+                      </div>
+
+                      <!-- Interest Rate Slider -->
+                      <div class="emi-control-group">
+                        <div class="emi-label-row">
+                          <label for="emiRateSlider" class="emi-label">
+                            <i class="fa-solid fa-percent" aria-hidden="true"></i> Interest Rate (% p.a.)
+                          </label>
+                          <div class="emi-val-wrap">
+                            <span class="emi-val-display" id="emiRateDisplay">8.50%</span>
+                          </div>
+                        </div>
+                        <div class="emi-slider-wrap">
+                          <input type="range" class="emi-slider" id="emiRateSlider" min="6.5" max="15" step="0.05" value="8.5" aria-label="Interest Rate per annum">
+                        </div>
+                        <div class="emi-range-limits">
+                          <span>6.5%</span>
+                          <span class="emi-bank-note"><i class="fa-solid fa-building-columns"></i> Benchmark home loan rates</span>
+                          <span>15.0%</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Right Column: Results & Interactive SVG Chart -->
+                    <div class="emi-results-col">
+                      <!-- Hero EMI Card -->
+                      <div class="emi-hero-card" style="background: linear-gradient(135deg, #2c1810 0%, #22130c 100%) !important; color: #FFFFFF !important;">
+                        <span class="emi-hero-label" style="color: #FFFFFF !important; font-weight: 700 !important; opacity: 0.95 !important;">Estimated Monthly EMI</span>
+                        <div class="emi-hero-amount" id="emiMonthlyOutput" style="color: #FFFFFF !important; font-weight: 800 !important;">₹70,086</div>
+                        <span class="emi-hero-footnote" id="emiHeroFootnote" style="color: #FFFFFF !important; opacity: 0.9 !important;">*For ₹80.80 L loan at 8.50% for 20 yrs</span>
+                      </div>
+
+                      <!-- Visual Donut Chart + Legend -->
+                      <div class="emi-chart-box">
+                        <div class="emi-donut-wrapper">
+                          <svg class="emi-donut-svg" viewBox="0 0 100 100" width="100" height="100" aria-label="Principal versus interest breakdown chart" role="img">
+                            <circle class="emi-donut-meter" cx="50" cy="50" r="38" />
+                            <circle class="emi-donut-segment emi-segment-principal" id="emiDonutPrincipal" cx="50" cy="50" r="38" stroke-dasharray="119.38 238.76" stroke-dashoffset="0" />
+                            <circle class="emi-donut-segment emi-segment-interest" id="emiDonutInterest" cx="50" cy="50" r="38" stroke-dasharray="119.38 238.76" stroke-dashoffset="-119.38" />
+                          </svg>
+                          <div class="emi-donut-center">
+                            <span class="emi-donut-center-lbl">Total</span>
+                            <span class="emi-donut-center-val" id="emiDonutCenterVal">₹1.68 Cr</span>
+                          </div>
+                        </div>
+                        <div class="emi-chart-legend">
+                          <div class="emi-legend-item">
+                            <span class="emi-legend-bullet bullet-principal"></span>
+                            <div class="emi-legend-info">
+                              <span class="emi-legend-title">Principal Loan</span>
+                              <strong class="emi-legend-value" id="emiLegendPrincipalVal">₹80,80,000</strong>
+                              <span class="emi-legend-pct" id="emiLegendPrincipalPct">(48%)</span>
+                            </div>
+                          </div>
+                          <div class="emi-legend-item">
+                            <span class="emi-legend-bullet bullet-interest"></span>
+                            <div class="emi-legend-info">
+                              <span class="emi-legend-title">Total Interest</span>
+                              <strong class="emi-legend-value" id="emiLegendInterestVal">₹87,40,640</strong>
+                              <span class="emi-legend-pct" id="emiLegendInterestPct">(52%)</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Summary Breakdown List -->
+                      <div class="emi-breakdown-table">
+                        <div class="emi-breakdown-row">
+                          <span class="emi-row-title">Down Payment <span id="emiTableDownPct" class="text-xs text-gray-400">(20%)</span></span>
+                          <strong class="emi-row-value" id="emiTableDown">₹20,20,000</strong>
+                        </div>
+                        <div class="emi-breakdown-row">
+                          <span class="emi-row-title">Principal Loan Amount</span>
+                          <strong class="emi-row-value" id="emiTablePrincipal">₹80,80,000</strong>
+                        </div>
+                        <div class="emi-breakdown-row">
+                          <span class="emi-row-title">Total Interest Payable</span>
+                          <strong class="emi-row-value" id="emiTableInterest">₹87,40,640</strong>
+                        </div>
+                        <div class="emi-breakdown-row emi-row-total">
+                          <span class="emi-row-title">Total Amount Payable</span>
+                          <strong class="emi-row-value" id="emiTableTotal">₹1,88,40,640</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
 
               <!-- Amenities Grid -->
-              <div>
-                <h2
-                  class="font-serif text-2xl font-bold text-sobhaNavy mb-6 pb-2 border-b-2 border-sobhaGold inline-block"
-                >
-                  World-Class Amenities
-                </h2>
-                <div
-                  id="amenitiesGrid"
-                  class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"
-                >
-                  <!-- Dynamic JS Injection -->
+              <section id="detailAmenitiesSection" class="detail-section-block scroll-mt-28">
+                <div class="bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-6 lg:p-8 border border-gray-200 shadow-sm">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="section-subtitle text-xs uppercase tracking-widest text-[#B38E46] font-bold">Curated Facilities</span>
+                  </div>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sobhaNavy mb-6">
+                    World-Class Amenities
+                  </h2>
+                  <div
+                    id="amenitiesGrid"
+                    class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"
+                  ><div class="amenity-item bg-sobhaLightBg p-3 sm:p-4 border border-gray-200 text-xs font-semibold text-sobhaNavy rounded"><i class="fa-solid fa-building-user text-sobhaGold" aria-hidden="true"></i><span>3-Floor Clubhouse (12,000 sq ft)</span></div><div class="amenity-item bg-sobhaLightBg p-3 sm:p-4 border border-gray-200 text-xs font-semibold text-sobhaNavy rounded"><i class="fa-solid fa-dumbbell text-sobhaGold" aria-hidden="true"></i><span>Gymnasium</span></div><div class="amenity-item bg-sobhaLightBg p-3 sm:p-4 border border-gray-200 text-xs font-semibold text-sobhaNavy rounded"><i class="fa-solid fa-person-swimming text-sobhaGold" aria-hidden="true"></i><span>Swimming Pool &amp; Lakeview Deck</span></div><div class="amenity-item bg-sobhaLightBg p-3 sm:p-4 border border-gray-200 text-xs font-semibold text-sobhaNavy rounded"><i class="fa-solid fa-basketball text-sobhaGold" aria-hidden="true"></i><span>Outdoor Sports Arena</span></div><div class="amenity-item bg-sobhaLightBg p-3 sm:p-4 border border-gray-200 text-xs font-semibold text-sobhaNavy rounded"><i class="fa-solid fa-table-tennis-paddle-ball text-sobhaGold" aria-hidden="true"></i><span>Pickleball Court</span></div><div class="amenity-item bg-sobhaLightBg p-3 sm:p-4 border border-gray-200 text-xs font-semibold text-sobhaNavy rounded"><i class="fa-solid fa-spa text-sobhaGold" aria-hidden="true"></i><span>Reflexology Path &amp; Sensory Gardens</span></div><div class="amenity-item bg-sobhaLightBg p-3 sm:p-4 border border-gray-200 text-xs font-semibold text-sobhaNavy rounded"><i class="fa-solid fa-person-running text-sobhaGold" aria-hidden="true"></i><span>Jogging &amp; Walking Trails</span></div><div class="amenity-item bg-sobhaLightBg p-3 sm:p-4 border border-gray-200 text-xs font-semibold text-sobhaNavy rounded"><i class="fa-solid fa-child-reaching text-sobhaGold" aria-hidden="true"></i><span>Kids Play Area &amp; Tot-Lot</span></div><div class="amenity-item bg-sobhaLightBg p-3 sm:p-4 border border-gray-200 text-xs font-semibold text-sobhaNavy rounded"><i class="fa-solid fa-dog text-sobhaGold" aria-hidden="true"></i><span>Pet Park</span></div></div>
                 </div>
-              </div>
+              </section>
 
-              <!-- Connectivity & Location -->
-              <div>
-                <h2
-                  class="font-serif text-2xl font-bold text-sobhaNavy mb-6 pb-2 border-b-2 border-sobhaGold inline-block"
-                >
-                  Location & Neighborhood Highlights
-                </h2>
-                <div
-                  id="connectivityList"
-                  class="bg-sobhaLightBg p-6 border border-gray-200 rounded space-y-3 text-xs sm:text-sm text-gray-700"
-                >
-                  <!-- Dynamic JS Injection -->
+                            <!-- Connectivity & Location -->
+              <section id="detailConnectivitySection" class="detail-section-block scroll-mt-28">
+                <div class="bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-6 lg:p-8 border border-gray-200 shadow-sm">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="section-subtitle text-xs uppercase tracking-widest text-[#B38E46] font-bold">Prime Neighborhood</span>
+                  </div>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sobhaNavy mb-6">
+                    Location &amp; Strategic Connectivity
+                  </h2>
+                  <div class="connectivity-overview">
+                    <div class="connectivity-map-preview">
+                      <div id="connectivity-map-preview-canvas" class="connectivity-map-preview-canvas" role="img" aria-label="Map preview of the property location"></div>
+                      <button class="connectivity-map-trigger" id="connectivity-map-open" type="button">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        Show on Map
+                      </button>
+                    </div>
+                    <div class="connectivity-destinations">
+                      <h3 class="font-serif text-base sm:text-lg font-bold text-sobhaNavy mb-3">Nearby Destinations</h3>
+                      <div
+                        id="connectivityList"
+                        class="location-matrix"
+                      ><div class="connectivity-item loc-item"><span class="connectivity-label"><i class="fa-solid fa-school" aria-hidden="true"></i><span>National Public School (NPS)</span></span><span class="connectivity-distance">2.8 km</span></div><div class="connectivity-item loc-item"><span class="connectivity-label"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Wipro Corporate Office</span></span><span class="connectivity-distance">5.7 km</span></div><div class="connectivity-item loc-item"><span class="connectivity-label"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>RGA Tech Park</span></span><span class="connectivity-distance">5.8 km</span></div><div class="connectivity-item loc-item"><span class="connectivity-label"><i class="fa-solid fa-train" aria-hidden="true"></i><span>Carmelaram Railway Station</span></span><span class="connectivity-distance">6.0 km</span></div></div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </section>
+
+              <!-- Compare Similar Projects -->
+              <section id="detailComparisonSection" class="detail-section-block scroll-mt-28">
+                <div class="bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-6 lg:p-8 border border-gray-200 shadow-sm">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="section-subtitle text-xs uppercase tracking-widest text-[#B38E46] font-bold">Portfolio Comparison</span>
+                  </div>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sobhaNavy mb-4">
+                    Compare Similar Projects
+                  </h2>
+                  <p class="project-comparison-intro">Compare this project with other Mana Projects homes before you decide.</p>
+                  <div class="project-comparison-grid" id="detailComparisonGrid">
+        <article class="project-comparison-card is-current">
+          <div class="comparison-project-card">
+            <div class="comparison-project-image-wrap">
+              <img class="comparison-project-image" src="https://media.justflip.in/builder-brand-pages/mana/mana-vista/thumbnail.webp" alt="Mana Vista project" loading="lazy" decoding="async">
+              <span class="comparison-current-label" style="background:#2c1810 !important; color:#FFFFFF !important; border:1px solid #C5A059 !important; font-weight:800 !important;">Current Project</span>
+            </div>
+            <div class="comparison-project-name">
+              <span>Mana Vista</span>
+              <span class="comparison-project-location">Gattahalli, Off Sarjapur Road, South-East Bengaluru</span>
+            </div>
+            <button type="button" class="comparison-project-link" onclick="triggerEnquiryScroll()">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i> Enquire Now
+            </button>
+            <div class="comparison-project-specs">
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Starting Price</span><span class="comparison-project-spec-value">₹ 1.45 Cr*</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Configuration</span><span class="comparison-project-spec-value">2, 2.5 &amp; 3 BHK Apartments</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Project Area</span><span class="comparison-project-spec-value">6 Acres</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Status</span><span class="comparison-project-spec-value">Ongoing</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Possession</span><span class="comparison-project-spec-value">December 2030</span></div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="project-comparison-card">
+          <div class="comparison-project-card">
+            <div class="comparison-project-image-wrap">
+              <img class="comparison-project-image" src="https://media.justflip.in/builder-brand-pages/mana/the-right-life/thumbnail.webp" alt="The Right Life project" loading="lazy" decoding="async">
+              
+            </div>
+            <div class="comparison-project-name">
+              <span>The Right Life</span>
+              <span class="comparison-project-location">Sarjapur - Varthur Road, Chikkadevapura, Dommasandra, East Bengaluru</span>
+            </div>
+            <button type="button" class="comparison-project-link btn-outline" onclick="navigateToComparedProperty('the-right-life'); return false;">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> View Details
+            </button>
+            <div class="comparison-project-specs">
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Starting Price</span><span class="comparison-project-spec-value">₹ 1.40 Cr*</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Configuration</span><span class="comparison-project-spec-value">2, 3, 3.5 &amp; 4 BHK Apartments &amp; Sky Homes</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Project Area</span><span class="comparison-project-spec-value">100.00 Acres</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Status</span><span class="comparison-project-spec-value">Ongoing</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Possession</span><span class="comparison-project-spec-value">December 2035</span></div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="project-comparison-card">
+          <div class="comparison-project-card">
+            <div class="comparison-project-image-wrap">
+              <img class="comparison-project-image" src="https://media.justflip.in/builder-brand-pages/mana/mana-cresta/thumbnail.webp" alt="Mana Cresta project" loading="lazy" decoding="async">
+              
+            </div>
+            <div class="comparison-project-name">
+              <span>Mana Cresta</span>
+              <span class="comparison-project-location">Chikkanayakanahalli, Off Sarjapur Road, South-East Bengaluru</span>
+            </div>
+            <button type="button" class="comparison-project-link btn-outline" onclick="navigateToComparedProperty('mana-cresta'); return false;">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> View Details
+            </button>
+            <div class="comparison-project-specs">
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Starting Price</span><span class="comparison-project-spec-value">₹ 1.64 Cr*</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Configuration</span><span class="comparison-project-spec-value">2.5 &amp; 3 BHK Apartments</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Project Area</span><span class="comparison-project-spec-value">2.45 Acres</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Status</span><span class="comparison-project-spec-value">Ongoing</span></div>
+              <div class="comparison-project-spec"><span class="comparison-project-spec-label">Possession</span><span class="comparison-project-spec-value">December 2028</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+                </div>
+              </section>
             </div>
 
             <!-- Right Sticky Sidebar CTA -->
-            <div class="lg:col-span-4">
+            <div class="detail-sidebar lg:col-span-4 min-w-0" id="detailEnquirySidebar">
               <div
-                class="sticky top-28 bg-white border-2 border-sobhaNavy p-6 shadow-xl space-y-6"
+                class="sticky top-28 bg-white border border-gray-200 rounded-xl sm:rounded-2xl p-6 shadow-lg space-y-6 scroll-mt-28"
               >
                 <div class="border-b border-gray-200 pb-4">
                   <p
@@ -1034,7 +1581,7 @@
                 </div>
 
                 <form
-                  onsubmit="handleDetailLeadSubmit(event)"
+                  onsubmit="handleDetailLeadSubmit(event)" novalidate novalidate
                   class="space-y-4"
                 >
                   <div>
@@ -1054,12 +1601,42 @@
                       class="block text-[10px] uppercase font-bold text-gray-700 mb-1"
                       >Phone Number *</label
                     >
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+91 98765 43210"
-                      class="w-full border border-gray-300 p-2.5 text-xs focus:outline-none focus:border-sobhaGold"
-                    />
+                    <div class="phone-input-group">
+                      <div class="country-select" id="detailCountrySelect">
+                        <button type="button" class="country-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Country Dial Code">
+                          <span class="country-select-current">IN +91</span>
+                          <i class="fa-solid fa-chevron-down text-[9px] ml-1 opacity-70" aria-hidden="true"></i>
+                        </button>
+                        <div class="country-select-options" role="listbox" aria-label="Country Code List" hidden>
+                          <button type="button" class="country-select-option" role="option" aria-selected="true" data-code="IN" data-dial="+91">IN +91</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AE" data-dial="+971">AE +971</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="US" data-dial="+1">US +1</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="UK" data-dial="+44">UK +44</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SG" data-dial="+65">SG +65</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AU" data-dial="+61">AU +61</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SA" data-dial="+966">SA +966</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="QA" data-dial="+974">QA +974</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="OM" data-dial="+968">OM +968</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="KW" data-dial="+965">KW +965</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="BH" data-dial="+973">BH +973</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="NZ" data-dial="+64">NZ +64</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="DE" data-dial="+49">DE +49</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="HK" data-dial="+852">HK +852</button>
+                          <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="MY" data-dial="+60">MY +60</button>
+                        </div>
+                        <input type="hidden" name="countryCode" value="IN">
+                        <input type="hidden" name="dialCode" value="+91">
+                      </div>
+                      <input
+                        type="tel"
+                        id="detailPhone"
+                        required
+                        maxlength="10"
+                        inputmode="numeric"
+                        placeholder="10-digit mobile number"
+                        class="phone-number-input form-input w-full border border-gray-300 p-2.5 text-xs focus:outline-none focus:border-sobhaGold"
+                      />
+                    </div>
                   </div>
                   <div>
                     <label
@@ -1104,20 +1681,19 @@
                   </button>
                 </form>
 
-                <div
-                  class="bg-sobhaGoldLight p-4 border border-sobhaGold/30 text-center"
-                >
+                <div class="bg-sobhaGoldLight p-4 border border-sobhaGold/30 text-center rounded">
                   <p class="text-xs font-bold text-sobhaNavy">
                     Need Direct Assistance?
                   </p>
-                  <p class="text-xs text-gray-600 mt-1">
-                    Call Advisory Desk:
-                    <a
-                      href="tel:18004250000"
-                      class="font-bold text-sobhaGold underline"
-                      >1800 425 0000</a
-                    >
+                  <p class="text-xs text-gray-700 mt-1.5 flex items-center justify-center gap-1.5 flex-wrap">
+                    <span>Call Sales Desk:</span>
+                    <a href="tel:+917411662228" class="font-bold text-sobhaNavy hover:text-sobhaGold underline" aria-label="Call Sales Desk at +91 74116 62228">+91 74116 62228</a>
                   </p>
+                  <div class="mt-2.5 pt-2 border-t border-sobhaGold/20">
+                    <a href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Mana+Projects+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800" onclick="openWhatsAppChat(); return false;">
+                      <i class="fa-brands fa-whatsapp text-sm text-emerald-600"></i> Instant WhatsApp: +91 74116 62228
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1126,374 +1702,155 @@
       </section>
     </div>
 
-    <!-- 9. FOOTER -->
-    <footer
-      id="siteFooter"
-      class="bg-[#0b1220] text-slate-300 text-sm py-12 sm:py-16 mt-auto"
-    >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="pb-8 border-b border-white/10">
-          <div>
-            <button
-              onclick="showCatalogView()"
-              data-builder-name
-              class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight block focus:outline-none"
-            >
-              SOBHA Limited
-            </button>
-            <p
-              class="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"
-            >
-              Bengaluru
-            </p>
-            <div
-              class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-8 md:items-center"
-            >
-              <p class="text-sm text-slate-300">
-                Explore <span id="footerPropertyCount">0</span> properties by
-                <span data-builder-name>SOBHA Limited</span> featured on this
-                page.
-              </p>
-              <p
-                class="md:justify-self-end max-w-xl leading-relaxed text-slate-300"
-              >
-                This page is published and maintained by
-                <strong class="text-white">M&amp;A Ventures</strong>, an
-                <strong class="text-white">Authorised Channel Partner</strong>.
-                It is not the developer’s official website.
-              </p>
+    
+        <!-- 12. TIMED WHATSAPP POPUP MODAL (Triggers after 3.5 seconds) -->
+    <div class="modal-overlay" id="waPopModal" role="dialog" aria-modal="true" aria-labelledby="waPopModalTitle">
+        <div class="modal-box wa-popup-box">
+            <button class="modal-close-btn" type="button" aria-label="Close WhatsApp modal" onclick="closeModal('waPopModal')">&times;</button>
+            <div class="wa-popup-icon">
+                <i class="fa-brands fa-whatsapp"></i>
             </div>
-          </div>
+            <h2 class="serif-font" id="waPopModalTitle">Get Instant E-Brochure</h2>
+            <p class="wa-popup-subtitle">
+                Receive instant floor plans, pricing sheets, and payment schedules directly on your WhatsApp.
+            </p>
+            <div class="form-group">
+                <div class="phone-input-group">
+                    <div class="country-select" id="waCountrySelect">
+                        <button type="button" class="country-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Country Dial Code">
+                            <span class="country-select-current">IN +91</span>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="country-select-options" role="listbox" aria-label="Country Code List" hidden>
+                            <button type="button" class="country-select-option" role="option" aria-selected="true" data-code="IN" data-dial="+91">IN +91</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AE" data-dial="+971">AE +971</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="US" data-dial="+1">US +1</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="UK" data-dial="+44">UK +44</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SG" data-dial="+65">SG +65</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AU" data-dial="+61">AU +61</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SA" data-dial="+966">SA +966</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="QA" data-dial="+974">QA +974</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="OM" data-dial="+968">OM +968</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="KW" data-dial="+965">KW +965</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="BH" data-dial="+973">BH +973</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="NZ" data-dial="+64">NZ +64</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="DE" data-dial="+49">DE +49</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="HK" data-dial="+852">HK +852</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="MY" data-dial="+60">MY +60</button>
+                        </div>
+                        <input type="hidden" name="countryCode" value="IN">
+                        <input type="hidden" name="dialCode" value="+91">
+                    </div>
+                    <input type="tel" id="waPhoneInput" class="form-input phone-number-input" placeholder="10-digit mobile number" aria-label="WhatsApp Number" maxlength="10" inputmode="numeric" required>
+                </div>
+            </div>
+            <div class="wa-popup-helper">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Instant floor plans, pricing sheets &amp; payment schedule on WhatsApp.</span>
+            </div>
+            <button class="wa-btn" type="button" onclick="sendWhatsAppLead()">
+                <i class="fa-brands fa-whatsapp"></i> Get Info on WhatsApp
+            </button>
         </div>
-        <div
-          class="py-7 border-b border-white/10 text-sm leading-7 text-slate-300"
-        >
-          <p>
-            Disclaimer: this website is operated by an Authorised Channel
-            Partner and is not the developer’s official website. All images are
-            artistic impressions and representative imagery, indicative only.
-            Floor plans, layouts, furniture, fixtures and fittings shown are for
-            illustrative purposes only and do not form part of the offering.
-            Plans, specifications, areas and amenities are subject to change
-            basis receipt of approvals and NOCs; dimensions and areas may
-            change. Drive times are approximate. Nothing on this page
-            constitutes an offer or a contract. Project information on this page
-            is taken from the developer’s brochure and applicable RERA records.
-          </p>
-        </div>
-        <div
-          class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-7 text-xs text-slate-400"
-        >
-          <p>
-            © 2026 · M&amp;A Ventures · Authorised Channel Partner ·
-            <a
-              href="/privacy-policy"
-              class="text-slate-300 underline underline-offset-2 hover:text-white"
-              >Privacy Policy</a
-            >
-          </p>
-          <p>
-            Residential properties by
-            <span data-builder-name>SOBHA Limited</span>
-          </p>
-        </div>
-      </div>
-    </footer>
-    <!-- WhatsApp brochure request -->
-    <button
-      id="whatsappLauncher"
-      class="whatsapp-launcher"
-      type="button"
-      aria-label="Request a brochure on WhatsApp"
-      aria-haspopup="dialog"
-      aria-controls="whatsappDialog"
-    >
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-    </button>
-    <div
-      id="whatsappDialog"
-      class="whatsapp-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="whatsappTitle"
-      aria-describedby="whatsappDescription"
-      hidden
-    >
-      <div class="whatsapp-card">
-        <button
-          id="whatsappClose"
-          class="whatsapp-close"
-          type="button"
-          aria-label="Close dialog"
-        >
-          &times;
-        </button>
-        <div class="whatsapp-mark">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-        </div>
-        <h2 id="whatsappTitle">Get Instant E-Brochure</h2>
-        <p id="whatsappDescription">
-          Receive floor plans, pricing sheets, and payment schedules directly on
-          WhatsApp.
-        </p>
-        <form id="whatsappForm">
-          <label class="sr-only" for="whatsappNumber"
-            >Your WhatsApp number</label
-          >
-          <input
-            id="whatsappNumber"
-            name="phone"
-            type="tel"
-            inputmode="tel"
-            autocomplete="tel"
-            placeholder="Enter Your WhatsApp Number"
-            required
-            pattern="[+0-9() -]{8,20}"
-            aria-describedby="whatsappNumberHelp"
-          />
-          <small id="whatsappNumberHelp"
-            >Include your country code for faster assistance.</small
-          >
-          <button type="submit">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Get Info on
-            WhatsApp
-          </button>
-        </form>
-      </div>
     </div>
-    <style>
-      .whatsapp-launcher {
-        position: fixed;
-        right: max(1.25rem, env(safe-area-inset-right));
-        bottom: max(1.25rem, env(safe-area-inset-bottom));
-        z-index: 80;
-        width: 3.5rem;
-        height: 3.5rem;
-        border: 0;
-        border-radius: 50%;
-        background: #20c96b;
-        color: #fff;
-        font-size: 1.65rem;
-        box-shadow: 0 8px 22px #20c96b55;
-        cursor: pointer;
-        transition:
-          transform 0.2s,
-          box-shadow 0.2s;
-      }
-      .whatsapp-launcher:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 34px #20c96b70;
-      }
-      .whatsapp-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        display: grid;
-        place-items: center;
-        padding: 1rem;
-        background: rgba(10, 21, 38, 0.62);
-        backdrop-filter: blur(7px);
-        -webkit-backdrop-filter: blur(7px);
-      }
-      .whatsapp-overlay[hidden] {
-        display: none;
-      }
-      .whatsapp-card {
-        position: relative;
-        width: min(100%, 38rem);
-        max-height: calc(100dvh - 2rem);
-        overflow: auto;
-        border: 1px solid #e8dfca;
-        border-radius: 1rem;
-        background: #fff;
-        padding: 2rem clamp(1.25rem, 4vw, 2rem) 1.75rem;
-        text-align: center;
-        box-shadow: 0 24px 80px #0a152655;
-      }
-      .whatsapp-close {
-        position: absolute;
-        right: 1rem;
-        top: 0.75rem;
-        width: 2.75rem;
-        height: 2.75rem;
-        border: 0;
-        background: transparent;
-        color: #94a3b8;
-        font-size: 2rem;
-        line-height: 1;
-        cursor: pointer;
-      }
-      .whatsapp-mark {
-        display: grid;
-        place-items: center;
-        width: 4.25rem;
-        height: 4.25rem;
-        margin: 0 auto 1rem;
-        border-radius: 50%;
-        background: #20c96b;
-        color: #fff;
-        font-size: 2.15rem;
-        box-shadow: 0 10px 22px #20c96b40;
-      }
-      .whatsapp-card h2 {
-        margin: 0;
-        color: #111827;
-        font:
-          700 clamp(1.45rem, 3vw, 1.9rem) / 1.2 "Playfair Display",
-          serif;
-      }
-      .whatsapp-card > p {
-        max-width: 32rem;
-        margin: 0.7rem auto 1.2rem;
-        color: #596579;
-        font-size: clamp(0.9rem, 1.6vw, 1.05rem);
-        line-height: 1.6;
-      }
-      #whatsappForm {
-        display: grid;
-        gap: 0.8rem;
-        text-align: left;
-      }
-      #whatsappForm input {
-        width: 100%;
-        min-height: 4rem;
-        border: 1px solid #d6deea;
-        border-radius: 0.55rem;
-        padding: 0.85rem 1rem;
-        font-size: 1rem;
-        color: #172033;
-      }
-      #whatsappForm input::placeholder {
-        color: #9aa4b4;
-      }
-      #whatsappForm small {
-        margin-top: -0.45rem;
-        color: #68758a;
-        font-size: 0.75rem;
-      }
-      #whatsappForm button {
-        min-height: 3.75rem;
-        border: 0;
-        border-radius: 0.55rem;
-        background: #20c96b;
-        color: #fff;
-        font-size: 1.05rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      #whatsappForm button:hover {
-        background: #18b85e;
-      }
-      body.whatsapp-open {
-        overflow: hidden;
-      }
-      @media (max-width: 600px) {
-        .whatsapp-launcher {
-          right: max(1rem, env(safe-area-inset-right));
-          bottom: max(1rem, env(safe-area-inset-bottom));
-          width: 3rem;
-          height: 3rem;
-          font-size: 1.4rem;
-        }
-        .whatsapp-card {
-          padding: 3rem 1rem 1.15rem;
-          border-radius: 0.85rem;
-        }
-        .whatsapp-mark {
-          width: 3.5rem;
-          height: 3.5rem;
-          font-size: 1.8rem;
-          margin-bottom: 0.8rem;
-        }
-        .whatsapp-card > p {
-          margin: 0.6rem auto 1rem;
-        }
-        .whatsapp-close {
-          right: 0.45rem;
-          top: 0.4rem;
-        }
-      }
-      @media (max-height: 520px) {
-        .whatsapp-card {
-          padding-top: 2.5rem;
-        }
-        .whatsapp-mark {
-          width: 3.5rem;
-          height: 3.5rem;
-          font-size: 1.8rem;
-          margin-bottom: 0.8rem;
-        }
-        .whatsapp-card > p {
-          margin: 0.5rem auto 1rem;
-        }
-      }
-    </style>
-    <script>
-      (() => {
-        const overlay = document.getElementById("whatsappDialog");
-        const launcher = document.getElementById("whatsappLauncher");
-        const closeButton = document.getElementById("whatsappClose");
-        const form = document.getElementById("whatsappForm");
-        const phoneInput = document.getElementById("whatsappNumber");
-        const storageKey = "waPopupShown";
-        let previousFocus;
-        const openDialog = () => {
-          previousFocus = document.activeElement;
-          overlay.hidden = false;
-          document.body.classList.add("whatsapp-open");
-          try {
-            sessionStorage.setItem(storageKey, "true");
-          } catch (_) {}
-          window.setTimeout(() => phoneInput.focus(), 40);
-        };
-        const closeDialog = () => {
-          overlay.hidden = true;
-          document.body.classList.remove("whatsapp-open");
-          try {
-            sessionStorage.setItem(storageKey, "true");
-          } catch (_) {}
-          if (previousFocus && previousFocus.focus) previousFocus.focus();
-        };
-        launcher.addEventListener("click", openDialog);
-        closeButton.addEventListener("click", closeDialog);
-        overlay.addEventListener("click", (event) => {
-          if (event.target === overlay) closeDialog();
-        });
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && !overlay.hidden) closeDialog();
-          if (event.key === "Tab" && !overlay.hidden) {
-            const focusable = [...overlay.querySelectorAll("button,input")];
-            if (event.shiftKey && document.activeElement === focusable[0]) {
-              event.preventDefault();
-              focusable.at(-1).focus();
-            } else if (
-              !event.shiftKey &&
-              document.activeElement === focusable.at(-1)
-            ) {
-              event.preventDefault();
-              focusable[0].focus();
-            }
-          }
-        });
-        form.addEventListener("submit", (event) => {
-          event.preventDefault();
-          if (!form.reportValidity()) return;
-          const phone = phoneInput.value.trim();
-          const message = `Hi, I would like the SOBHA e-brochure. My WhatsApp number is ${phone}. Please share floor plans, pricing, and payment schedules.`;
-          closeDialog();
-          window.open(
-            `https://wa.me/918004250000?text=${encodeURIComponent(message)}`,
-            "_blank",
-            "noopener,noreferrer",
-          );
-        });
-        let seen = false;
-        try {
-          seen = sessionStorage.getItem(storageKey) === "true";
-        } catch (_) {}
-        if (!seen) window.setTimeout(openDialog, 3500);
-      })();
-    </script>
-    <script src="js/main.js"></script>
-  </body>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Mana+Projects+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers." target="_blank" rel="noopener noreferrer" class="floating-wa-btn" aria-label="Chat on WhatsApp" onclick="openWhatsAppModal(); return false;">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script type="module" src="js/main.js?v=4.0"></script>
+  
+    <!-- MOBILE BOTTOM STICKY ACTION BAR -->
+    <div id="mobileBottomBar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2 flex items-center justify-between gap-2 shadow-lg">
+      <a href="tel:+917411662228" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#FAF8F5] text-sobhaNavy border border-gray-300 py-2.5 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-gray-100 transition-colors">
+        <i class="fa-solid fa-phone text-sobhaGold" aria-hidden="true"></i> Call
+      </a>
+      <a href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Mana+Projects+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 text-white py-2.5 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-emerald-500 transition-colors" onclick="openWhatsAppChat(); return false;">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+      </a>
+      <button type="button" onclick="triggerEnquiryScroll()" class="flex-[1.2] inline-flex items-center justify-center gap-1.5 bg-sobhaNavy text-white py-2.5 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider shadow-md hover:bg-sobhaGold hover:text-sobhaNavy transition-all">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Enquire
+      </button>
+    </div>
+
+      <!-- Project Gallery Modal Dialog -->
+    <dialog class="project-gallery-dialog" id="projectGalleryDialog" aria-labelledby="projectGalleryTitle">
+      <div class="project-gallery-dialog-content">
+        <div class="project-gallery-dialog-header">
+          <div>
+            <span class="connectivity-map-eyebrow text-xs uppercase tracking-widest text-[#C5A059] font-bold">PROJECT VISUALS</span>
+            <h2 id="projectGalleryTitle" class="font-serif text-lg sm:text-xl font-bold text-white">Project Gallery</h2>
+          </div>
+          <button class="project-gallery-close" id="projectGalleryClose" type="button" aria-label="Close gallery">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="project-gallery-tabs" role="tablist" aria-label="Gallery media categories">
+          <button class="project-gallery-tab" id="projectGalleryProjectTab" type="button" role="tab" aria-selected="true" data-gallery-category="photo">
+            Project Photos
+          </button>
+          <button class="project-gallery-tab" id="projectGalleryFloorPlanTab" type="button" role="tab" aria-selected="false" data-gallery-category="floor-plan" tabindex="-1">
+            Floor Plans
+          </button>
+        </div>
+        <div class="project-gallery-viewer" id="projectGalleryViewer" role="region" aria-roledescription="carousel" aria-label="Gallery viewer">
+          <div class="project-gallery-main">
+            <button class="project-gallery-nav project-gallery-previous" id="projectGalleryPrevious" type="button" aria-label="Previous image">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <img class="project-gallery-current-image" id="projectGalleryCurrentImage" src="" alt="" decoding="async" draggable="false">
+            <button class="project-gallery-nav project-gallery-next" id="projectGalleryNext" type="button" aria-label="Next image">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <span class="project-gallery-counter" id="projectGalleryCounter" aria-live="polite"></span>
+          </div>
+          <div class="project-gallery-thumbnails" id="projectGalleryThumbnails" aria-label="Gallery thumbnails"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Full-screen Interactive Connectivity Map Modal -->
+    <section class="connectivity-map" id="connectivity-map" aria-labelledby="connectivity-map-title" aria-modal="true" role="dialog" hidden>
+      <header class="connectivity-map-header">
+        <div class="connectivity-map-heading">
+          <span class="connectivity-map-eyebrow">LOCATION &amp; CONNECTIVITY</span>
+          <h2 id="connectivity-map-title">Connectivity Map</h2>
+          <p id="connectivity-map-project"></p>
+        </div>
+        <label class="connectivity-map-search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <span class="sr-only">Search listed destinations</span>
+          <input id="connectivity-map-search-input" type="search" placeholder="Search listed destinations" autocomplete="off">
+        </label>
+        <button class="connectivity-map-close" id="connectivity-map-close" type="button" aria-label="Close map">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to property</span>
+        </button>
+      </header>
+      <div class="connectivity-map-layout">
+        <aside class="connectivity-map-sidebar" aria-label="Property connectivity">
+          <div class="connectivity-map-sidebar-heading">
+            <h3>Listed destinations</h3>
+            <span id="connectivity-map-count"></span>
+          </div>
+          <p class="connectivity-map-hint">Choose a destination from this property's connectivity list to view its route.</p>
+          <div class="connectivity-map-list" id="connectivity-map-list"></div>
+          <div class="connectivity-map-directions">
+            <a id="connectivity-map-directions-link" href="#" target="_blank" rel="noopener noreferrer">
+              Open directions in Google Maps
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <small>Destinations come from this property's connectivity data. The route line is provided by OSRM; open Google Maps for turn-by-turn directions.</small>
+          </div>
+        </aside>
+        <div class="connectivity-map-canvas">
+          <div id="connectivity-map-canvas" class="connectivity-leaflet-map" role="application" aria-label="Map showing the property and selected destination"></div>
+          <p id="connectivity-map-route-status" class="connectivity-map-route-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+</body>
 </html>
