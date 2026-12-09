@@ -23,12 +23,11 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Sampurn is a modern high-rise residential development by DS-MAX Properties, located in Varthur near Prestige Tech Forest in East Bengaluru. Spanning 4.62 acres with an impressive 82% open green space, the project features a single G+16 storey high-rise tower offering 615 luxury 2 and 3 BHK apartments. Highlighted by an iconic rooftop infinity pool and over 60 lifestyle amenities, the development offers high accessibility to the Whitefield IT corridor, Embassy Tech Village, and major educational hubs.",
     highlights: [
-      "Strategic East Bengaluru Location Near Prestige Tech Forest & ITPB",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1250/304/PR/270726/008848",
-      "Contemporary 2 & 3 BHK Luxury Residences with Vastu-Compliant Layouts",
-      "Exclusive Lifestyle Clubhouse with Swimming Pool & Wellness Gymnasium",
-      "Possession Scheduled for July 2026 with Flexible Construction-Linked Plans",
-      "Seamless Commute to Whitefield Metro, Marathahalli & Outer Ring Road",
+      "60+ world-class lifestyle amenities",
+      "Iconic rooftop infinity swimming pool overlooking the skyline",
+      "G+16 floors of super-luxury residences in East Bengaluru hub",
+      "Seamless access to Whitefield IT Corridor and Embassy Tech Village",
+      "Direct connectivity via NH-75, NH-648, and NH-44"
     ],
     specs: {
       possession: "June 2031",
@@ -157,12 +156,12 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Sukhino is a premium high-rise residential project by DS-MAX Properties, strategically positioned off Magadi Main Road in Thavarekere, West Bengaluru. Spanning 1.6 acres with an expansive 85% open green space cover, the development features a single G+14 storey high-rise tower housing 180 luxury 2 and 3 BHK residences. Billed as 'A Home by Address, A Retreat by Design', the project offers multi-tier lifestyle amenities and seamless connectivity to Challaghatta Metro Station, NICE Road, and key industrial belts.",
     highlights: [
-      "Expansive 4.23-Acre Master Parcel with 75% Open Green Landscaping",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/310/PR/050526/008622",
-      "Spacious 2 & 3 BHK High-Rise Homes Designed for Natural Cross-Ventilation",
-      "Signature Clubhouse, Jogging Track, Children Play Parks & Sports Courts",
-      "Possession Milestone Scheduled for May 2026 with Clear Title Deeds",
-      "Direct Access to Magadi Main Road, NICE Ring Road & Challaghatta Metro",
+      "RCC frame structure with block masonry construction",
+      "Includes one dedicated car parking space per unit",
+      "Includes pool, gym, party hall and a kids play-gym area",
+      "G+14 landmark tower with exclusive super-luxurious amenities",
+      "Strategic location at key infrastructure junction for high yields",
+      "Direct access to NICE Road linking key city corridors"
     ],
     specs: {
       possession: "March 2031",
@@ -291,12 +290,11 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Sampadha is a high-rise residential development by DS-MAX Properties, strategically situated in Attibele off Hosur Main Road (NH 44) in South-East Bengaluru, just 10 minutes from Electronic City. Spanning 3.52 acres with 75% dedicated open green space, the project features a single 22-storey tower (2B + Stilt + Ground + 22 Floors) housing 550 luxury 2 and 3 BHK apartments. Designed with high space efficiency, modern amenities, and multi-sport facilities, the community provides rapid access to KIADB industrial corridors, top universities, and the Bommasandra Metro Station.",
     highlights: [
-      "Prime South-East Corridor Setting Off Hosur Road & NH 44",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/291225/008366",
-      "Well-Planned 2 & 3 BHK Layouts Optimizing Usable Carpet Area",
-      "Equipped Gymnasium, Multipurpose Party Hall & Landscaped Gardens",
-      "Handover Scheduled for December 2025 with All Statutory Approvals",
-      "Minutes from Electronic City, Attibele Industrial Hub & Sarjapur Road",
+      "Multi-sport arena with tennis court and cricket pitch",
+      "Professional fitness hub with gymnasium and swimming pool",
+      "Strategic access to National Highway 44 at 1.6 Km",
+      "Rapid connectivity to SS Global Hospital within 2.6 Km",
+      "Direct access to Harvest International School within 5.5 Km"
     ],
     specs: {
       possession: "October 2030",
@@ -425,12 +423,11 @@ export const builderData = [
     ],
     overview: "DS MAX Spoorthi Nest is a low-rise residential development by DS-MAX Properties, located along the Sarjapur-Attibele Road at S. Medihalli in South-East Bengaluru. Spanning 1.79 acres, the project comprises 4 low-rise towers (G+4 floors) housing 186 spacious 2 and 3 BHK apartments. Designed to offer value-driven modern living, the community features vitrified tile flooring, UPVC sliding windows, a resident clubhouse, a swimming pool, and well-planned green spaces. It provides smooth connectivity to the Sarjapur IT belt, Electronic City, and key industrial parks.",
     highlights: [
-      "High-Growth Sarjapur-Attibele Growth Corridor in South-East Bengaluru",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/230126/008427",
-      "Smart 2 & 3 BHK Apartments Engineered for Urban Professionals & Families",
-      "Dedicated Clubhouse, Fitness Center & Children Recreational Play Zones",
-      "Target Handover in January 2026 with Structured Milestone Pricing",
-      "Proximity to Top International Schools, Tech Parks & Upcoming Metro",
+      "Exclusive low-rise development with 186 luxury units across G+4 floors",
+      "Recipient of the Excellence in Architectural Innovation Award",
+      "Well-appointed clubhouse designed for relaxation and community",
+      "Located just 12 minutes from the premium Clover Greens Golf Course",
+      "Direct connectivity to major IT and technology corridors for convenience"
     ],
     specs: {
       possession: "December 2030",
@@ -559,12 +556,11 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Shlokam is a super-luxurious high-rise residential project by DS-MAX Properties, strategically located at Navarathna Agrahara near Sadahalli off Airport Road (NH 44) in North Bengaluru. Spanning 5.20 acres, the BIAAPA-approved development features 2 high-rise towers (G+14 floors) housing 992 premium 2 and 3 BHK residences. Designed with modern architectural standards, vitrified tile flooring, and UPVC sliding windows, the project offers quick access to Kempegowda International Airport, Prestige Tech Cloud, and upcoming metro nodes.",
     highlights: [
-      "Strategic North Bengaluru Location Off NH 44 Near KIA Airport Corridor",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/472/PR/250225/007524",
-      "Premium 2 & 3 BHK Residences with Panoramic Horizon Views",
-      "Rooftop Clubhouse, Infinity Swimming Pool & Landscaped Courtyards",
-      "Possession Ready by February 2025 with Immediate Move-In Potential",
-      "Fast Transit to Kempegowda Airport, Aerospace SEZ & Devanahalli SEZ",
+      "Grand G+14 luxury residential towers with BIAAPA approval",
+      "Legacy of 160+ completed projects by award-winning DS-MAX",
+      "Over 60 world-class amenities including a lavish clubhouse",
+      "Proximity to major employment hubs like Tech Cloud IT Park",
+      "Prime location 10 minutes from Kempegowda International Airport"
     ],
     specs: {
       possession: "March 2031",
@@ -693,12 +689,11 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Stanza is a modern high-rise residential township by DS-MAX Properties, located near APC Circle in Jigani, South-East Bengaluru. Spanning 3.50 acres, the development comprises 2 high-rise towers (G+14 floors) housing 465 luxury 2 and 3 BHK apartments. Designed to harmonize serene nature-centric living with urban convenience, the project features vitrified tile flooring, UPVC sliding windows, and comprehensive lifestyle amenities with quick access to the Jigani Industrial Area, Electronic City, and the Bommasandra Metro Station.",
     highlights: [
-      "Established Industrial & Tech Hub Location Near APC Circle, Jigani",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/281125/008287",
-      "Functional 2 & 3 BHK Floor Plans with Generous Natural Light",
-      "Community Clubhouse, Yoga Studio, Indoor Games & 24/7 Gated Security",
-      "Handover Planned for November 2025 with Tier-1 Bank Approvals",
-      "Swift Connectivity to Bommasandra Industrial Area & Electronic City Phase 1",
+      "BMRDA-approved project layout",
+      "Seamless connectivity via Bommasandra-Jigani Road to industrial areas",
+      "Clubhouse features a swimming pool, gym & sauna",
+      "Strong and durable RCC framed structure",
+      "Project design celebrates nature's quiet charm with lush greenery, gardens"
     ],
     specs: {
       possession: "October 2030",
@@ -827,12 +822,13 @@ export const builderData = [
     ],
     overview: "DS MAX Swastika is an exclusive low-density residential development by DS-MAX Properties, located in Anagalapura off Hennur Main Road and Bagalur Road in North Bengaluru. Spanning 0.99 acres, the boutique enclave comprises 2 low-rise blocks (G+4 floors) housing just 68 premium 2 and 3 BHK apartments. Billed as a peaceful retreat built for modern productivity, the community features spacious homes with vitrified tile flooring, UPVC sliding windows, and curated lifestyle amenities. It offers excellent connectivity to Manyata Tech Park, Bhartiya City, top international schools, and the upcoming Nagawara Metro Station.",
     highlights: [
-      "Rapidly Appreciating Hennur-Bagalur High-Density Growth Belt",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/030524/006841",
-      "Spacious 2 & 3 BHK Contemporary Living Spaces with Zero Dead Space",
-      "Full-Fledged Fitness Center, Swimming Pool & Senior Citizen Promenade",
-      "Ready to Move / Advanced Handover Status with Delivered Tower Phases",
-      "Direct Commute to Manyata Tech Park, Outer Ring Road & Airport Expressway",
+      "Just 10 mins to Nagawara & Jakkur Metro",
+      "Near 10+ Renowned Schools & Hospitals",
+      "Luxurious Amenities: Pool, Gym, Party Hall",
+      "Close to Manyata Tech Park",
+      "24/7 Facility Management Services",
+      "Sustainable Rainwater Harvesting System",
+      "ISO & PSARA Certified Staff"
     ],
     specs: {
       possession: "March 2027",
@@ -961,12 +957,13 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Fields is a major high-rise residential development by DS-MAX Properties, located in Anekal off Chandapura-Anekal Road in South-East Bengaluru. Spanning 5.14 acres with generous open green landscapes, the project comprises 4 high-rise towers (G+14 floors) housing 716 thoughtfully designed 2, 3, and 4 BHK luxury residences. Featuring modern architectural design, vitrified tile flooring, and over 60 lifestyle amenities including a rooftop swimming pool and resident clubhouse, the township offers excellent access to Jigani-Bommasandra industrial hubs and Electronic City.",
     highlights: [
-      "Tranquil Gated Enclave Setting Off Chandapura-Anekal Main Road",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1250/304/PR/251024/007179",
-      "Affordable Luxury 2 & 3 BHK Homes with High Rental & Resale Potential",
-      "Lush Landscaped Central Park, Clubhouse & Badminton Court",
-      "Completed Handover in October 2024 with Families Already Residing",
-      "Effortless Access to Electronic City, Hosur Road & Alliance University",
+      "Strategic access to 6 tech parks and 30+ MNCs, just 10 mins from ITPB",
+      "Seamless transit via Kadugodi Tree Park and Hopefarm Metro stations",
+      "Dedicated wellness zone with Sauna, Steam rooms, and Reflexology Pathway",
+      "Professional sports facilities featuring Squash Court and Skating Rink",
+      "Unique lifestyle features including a Bloggers Deck and Climbing Wall",
+      "Hassle-free living with an in-house Super Market and Information Kiosk",
+      "Minutes away from Aster, Manipal, and Vydehi Hospitals"
     ],
     specs: {
       possession: "September 2030",
@@ -1102,12 +1099,12 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Sisira (also known as DS MAX Sky Sisra) is a premium high-rise residential development by DS-MAX Properties, strategically positioned at Rajanukunte off Doddaballapur Road and IVC Road in North Bengaluru. Spanning 5.00 acres, the township features 5 high-rise towers (2B + G + 14 Floors) housing 870 luxury 2 and 3 BHK apartments. Designed around the concept of 'A Season of Refined Living', the community integrates a signature Japanese Garden, dedicated pet wash stations, steam and sauna wellness decks, and comprehensive lifestyle amenities with seamless access to Kempegowda International Airport, Yelahanka New Town, and major tech SEZs.",
     highlights: [
-      "Premier Yelahanka-Rajanukunte North Bengaluru Residential Hotspot",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1250/301/PR/251024/007178",
-      "Modern 2 & 3 BHK Condominiums with Private Balconies & Premium Finishes",
-      "Grand Clubhouse, Gymnasium, Reflexology Path & Children Play Zone",
-      "Possession Handover in October 2024 with Complete OC Compliance",
-      "Close Proximity to BMSIT, Yelahanka Railway Station & IVC Road Corridor",
+      "Strategic access to KIADB Aerospace SEZ and Foxconn within 20 mins",
+      "Integrated commercial resort area located within the project block",
+      "Close to premier universities like Manipal, Presidency, and Nitte",
+      "Quick 20-minute drive to International Airport and proposed Metro",
+      "Signature Japanese Garden and dedicated pet wash facilities",
+      "Luxury wellness features with Sauna, Steam, and Reflexology path"
     ],
     specs: {
       possession: "December 2028",
@@ -1236,12 +1233,12 @@ export const builderData = [
     ],
     overview: "DS MAX Samyak is a high-rise residential development by DS-MAX Properties, strategically positioned at Bheemanakuppe off Mysore Main Road in Kengeri Hobli, West Bengaluru. Spanning 3 acres, the community features 4 high-rise blocks (2B + G + 14 Floors) housing 600 thoughtfully designed 2 and 3 BHK apartments. Designed with vitrified tile flooring, UPVC sliding windows, and a rich collection of modern amenities, the project offers fast access to Challaghatta Metro Station, NICE Road, RajaRajeswari Medical College, and major tech-industrial hubs.",
     highlights: [
-      "Well-Connected West Bengaluru Location Off Mysore Road & Kengeri",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/310/PR/150223/005721",
-      "Efficient 2 & 3 BHK Residential Units with Modern Electrical & Plumbing Fittings",
-      "Community Hall, Swimming Pool, Jogging Circuit & 100% Power Backup",
-      "Ready to Move / Delivered Handover Status with Thriving Resident Community",
-      "Minutes from Kengeri Metro Terminal, Bangalore University & NICE Corridor",
+      "BDA approved project",
+      "Close to renowned educational institutions and hospitals",
+      "10 mins away from Kengeri Metro station",
+      "Availability of charging stations for electric vehicles",
+      "5 mins to Challaghatta metro station",
+      "40+ luxury amenities provided to enhance the life you deserve"
     ],
     specs: {
       possession: "January 2028",
@@ -1370,12 +1367,13 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Blossom is an ultra-luxury high-rise residential development by DS-MAX Properties, located in Begur near Silk Board and Hosur Main Road in South Bengaluru. Spanning 1.52 acres, the project features a single high-rise tower (2B + G + 14 Floors) comprising 255 premium 2 and 3 BHK apartments. Built with modern architectural standards, vitrified tile flooring, hardwood profiled doors, and UPVC sliding windows, the community offers high-end lifestyle amenities, reflexology pathways, and fast access to Electronic City, HSR Layout, and major IT parks.",
     highlights: [
-      "Core South Bengaluru Setting in Lakshmi Layout, Begur, Off Hosur Road",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/310/PR/210324/006724",
-      "Thoughtfully Crafted 2 & 3 BHK City Apartments with Designer Interiors",
-      "State-of-the-Art Clubhouse, Gym, Party Lawn & CCTV Surveillance",
-      "Delivered in March 2024 with Occupancy Certificate Received",
-      "Unmatched Access to Electronic City, Silk Board, Koramangala & Metro",
+      "BBMP approved apartments",
+      "Provision for EV charging points",
+      "Ample land area with low population density for a serene lifestyle",
+      "Less than 10 mins drive to IT Parks, Business Corridors & Industrial Hubs",
+      "Offering a dynamic blend of dining, leisure, and shopping experiences",
+      "A grand entrance that sets the tone for an exceptional living experience",
+      "Enhanced with app and technology for efficiency"
     ],
     specs: {
       possession: "February 2029",
@@ -1504,12 +1502,13 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Sanman (also known as DS MAX Sanman) is a super-luxurious high-rise residential development by DS-MAX Properties, located along Begur-Koppa Road at S. Bingipura in South Bengaluru. Spanning 5.67 acres, the community features 4 high-rise towers (2B + G + 14 Floors) comprising 990 thoughtfully designed 2 and 3 BHK apartments. Featuring modern architectural design, vitrified tile flooring, hardwood doors, and UPVC sliding windows, the project is equipped with a Japanese garden, reflexology pathway, sports facilities, and offers excellent connectivity to Electronic City Phase 1, Candor International School, and the Pink & Yellow Line Metro corridors.",
     highlights: [
-      "Strategic South Hub Connecting Electronic City and Bannerghatta Road",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/160824/006973",
-      "Contemporary 2 & 3 BHK Homes with Optimized Floor Plates",
-      "Rooftop Swimming Pool, Health Club, Landscaped Garden & Intercom",
-      "Possession Delivered August 2024 with High Customer Satisfaction",
-      "Surrounded by Reputed Hospitals, Tech Campuses & Shopping Centers",
+      "Awarded for Innovation & Most Reliable Brand – DS-MAX",
+      "EV charging points and hi-speed lifts",
+      "Super luxurious homes with stylish architecture",
+      "Outdoor features: Japanese garden, water curtain, skating",
+      "Project funded by Tata Capital Housing Finance Ltd",
+      "15 mins to Kalena Agrahara & Singasandra Metro stations",
+      "Near Birla International School, Begur Koppa Circle Road, off E-City"
     ],
     specs: {
       possession: "January 2030",
@@ -1631,12 +1630,12 @@ export const builderData = [
     ],
     overview: "DS MAX Sista Grand is a premium low-density residential development by DS-MAX Properties, located in Banashankari 5th Stage (Bharath Housing Society Layout), Uttarahalli in South Bengaluru. Spanning 2.20 acres, the boutique project features a low-rise structure (B + S + G + 3 Floors) comprising 212 spacious 3 and 4 BHK luxury apartments. Designed to provide serene and elegant living, the community features hardwood timber doors, UPVC sliding windows, vitrified tile flooring, a swimming pool, a fully equipped gym, and reflexology pathways, offering rapid access to Vajarahalli Metro Station, Kanakapura Road, and Mysore Road.",
     highlights: [
-      "Established Banashankari 5th Stage Urban Neighborhood in South Bengaluru",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/310/PR/151223/006489",
-      "Architecturally Elegant 2 & 3 BHK Apartments with Generous Daylight",
-      "Clubhouse, Fully Equipped Fitness Studio, Kids Pool & Senior Seating",
-      "Ready to Move Completed Project with Ready Keys and Registered Units",
-      "Seamless Access to Kanakapura Road Metro, Uttarahalli Main Road & Ring Road",
+      "BBMP approved layout",
+      "Aesthetically built structure with spacious apartments",
+      "End-to-end facility management services",
+      "Less than 15 minutes drive to major city junctions",
+      "Located near 10+ renowned schools, hospitals, & industrial hubs",
+      "5 minutes to Vajarahalli metro station"
     ],
     specs: {
       possession: "December 2027",
@@ -1765,12 +1764,12 @@ export const builderData = [
     ],
     overview: "DS MAX Sahara Grand is a premium low-density residential project by DS-MAX Properties, strategically situated at Somasundarapalya in the HSR Layout Sector 2 extension corridor (Kudlu) in South Bengaluru. Spanning 2.50 acres, the boutique enclave features low-rise blocks (G+4 floors) housing 220 spacious 2 and 3 BHK luxury residences. Built with high-grade vitrified tile flooring, UPVC sliding windows, and quality timber doors, the project integrates lifestyle amenities like a swimming pool, clubhouse, and fitness center, providing effortless connectivity to HSR Layout, Koramangala, and Electronic City.",
     highlights: [
-      "Prestigious HSR Layout Sector 2 Extension Corridor in Somasundarapalya",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/160824/006972",
-      "Spacious 2 & 3 BHK Luxury Residences with Premium Architectural Specs",
-      "Integrated Clubhouse, Swimming Pool, Multipurpose Hall & Covered Car Parking",
-      "Delivered Handover in August 2024 with Immediate Registration Available",
-      "Prime Hub Bordering HSR Layout, Kudlu Gate, Koramangala & Bellandur",
+      "Low rise residential development featuring basement ground and 4 floors",
+      "BDA approved luxury project with Mediterranean architectural styling",
+      "Loaded with amenities including a swimming pool and modern gymnasium",
+      "End-to-end facility management with 24/7 support",
+      "Complete home interior solutions with free design consultations",
+      "Surrounded by renowned schools, hospitals, and hubs"
     ],
     specs: {
       possession: "January 2029",
@@ -1899,12 +1898,13 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Samurai is a Japanese-inspired high-rise residential development by DS-MAX Properties, strategically positioned along Soukya Road in Whitefield Extension (Kacharakanahalli), East Bengaluru. Spanning 1.79 acres, the development features a high-rise tower (2B + G + 14 Floors) housing 280 premium 2 and 3 BHK apartments. Designed to blend serene, zen-inspired living with urban functionality, the community offers top-tier amenities including a swimming pool, clubhouse, sauna, and sports facilities with rapid access to ITPL, Hope Farm Metro Station, and major tech corridors.",
     highlights: [
-      "High-Growth Whitefield Extension Belt on Soukya Road, East Bengaluru",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1250/304/PR/150224/006622",
-      "Smartly Crafted 2 & 3 BHK Residences for Modern Tech Professionals",
-      "Swimming Pool, Gymnasium, Jogging Path & Landscaped Green Zones",
-      "Possession Delivered February 2024 with Ready-to-Occupy Units",
-      "Direct Proximity to ITPL, Kadugodi Metro Station, Hope Farm & Whitefield",
+      "Approved by BMRDA and fully compliant with Karnataka RERA regulations",
+      "Features a modern clubhouse equipped with swimming pool and toddler pool",
+      "Equipped with dedicated EV charging points for both cars and bikes",
+      "Less than 15 minutes from Hopefarm metro station",
+      "Located close to renowned schools, hospitals, business and industrial hubs",
+      "Situated in close proximity to International Tech Park Bangalore",
+      "Developed by renowned builder DS-MAX Group led by Chairman Dr K V Satish"
     ],
     specs: {
       possession: "December 2028",
@@ -2033,12 +2033,13 @@ export const builderData = [
     ],
     overview: "DS MAX Spoorthi is a low-rise residential enclave by DS-MAX Properties, situated along the Sarjapur-Attibele Road at S. Medihalli in South-East Bengaluru. Spanning 3.57 acres across 8 low-rise blocks (G+4 Floors) with 436 units, the project offers functional 2 BHK apartments crafted for modern lifestyle comfort. Featuring vitrified tile flooring, UPVC sliding windows, a resident clubhouse, a swimming pool, and landscaped open green spaces, the development offers smooth connectivity to Sarjapur town, Electronic City, and key educational hubs like Azim Premji University.",
     highlights: [
-      "Established Gated Community in BEML Cooperative Layout, Sarjapur Belt",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/290122/004660",
-      "Spacious 2 & 3 BHK Apartments with High Open Space Ratio",
-      "Fully Operational Clubhouse, Badminton Court, Gym & Children Park",
-      "Delivered Ready to Move Community with 100% Resident Occupancy",
-      "Minutes from Wipro Corporate Headquarters, RGA Tech Park & Sarjapur Circle",
+      "Futuristic location with best-in-class city connectivity",
+      "Built on an ample stretch of land. Stilt+4 structure with 436 Units",
+      "Luxurious amenities: Swimming Pool, Gym, Play Area, Party Hall",
+      "Surrounded by renowned educational institutions and companies",
+      "A ten-minute drive from the proposed metro station.",
+      "Loan Approved by all Major Banks",
+      "Properties with 100% power backup available"
     ],
     specs: {
       possession: "December 2026",
@@ -2160,12 +2161,12 @@ export const builderData = [
     ],
     overview: "DS MAX Sukruth is a modern low-rise residential development by DS-MAX Properties, located off Hosur Main Road at Madivala near Chandapura in South-East Bengaluru. Spanning 2.54 acres, the project features low-rise blocks (G+3 Floors) housing 304 thoughtfully designed 2 and 3 BHK apartments. Built with vitrified tile flooring, Redsal wood doors, and aluminum/UPVC sliding windows, the community offers peaceful and well-ventilated living loaded with lifestyle amenities such as a resident clubhouse, swimming pool, landscaped gardens, and quick connectivity to the Bommasandra Metro Station and Electronic City.",
     highlights: [
-      "Peaceful Residential Enclave on Chandapura-Anekal Road Near Hosur Highway",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/308/PR/280222/004739",
-      "Functional 2 & 3 BHK Layouts Designed for Low Maintenance Living",
-      "Clubhouse, Fitness Zone, Dedicated Play Area & 24/7 Security Coverage",
-      "Delivered Ready-to-Move Project with Active Resident Welfare Association",
-      "Effortless Commute to Bommasandra Industrial Estate & Electronic City",
+      "Sprawling across 2.54 acres for a spacious living experience",
+      "Offers 20+ luxurious amenities including a pool",
+      "Closely located to reputed schools and hospitals",
+      "Features premium European water closets",
+      "BMRDA-approved apartments thoughtfully designed for modern living",
+      "Properties with 100% power backup available"
     ],
     specs: {
       possession: "February 2026",
@@ -2294,12 +2295,11 @@ export const builderData = [
     ],
     overview: "DS MAX Sky Sanjeevini is a super-luxurious high-rise residential development by DS-MAX Properties, strategically located at Nagarur Colony in Dasanapura off Tumkur Road (NH 48), West Bengaluru. Spanning 1.50 acres, the high-rise development features a tower structure (2B + G + 9 Floors) housing 207 premium 2 and 3 BHK apartments. Designed to blend urban elegance with tranquil living, the project features vitrified tile flooring, UPVC sliding windows, branded FRLS insulated copper wiring, and an array of lifestyle amenities with quick access to BIEC, Golden Palms Resort, IKEA Nagasandra, and the Nagasandra Metro Station.",
     highlights: [
-      "Prime West Bengaluru Transit Corridor Off Tumkur Road & NH 48",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/060923/006244",
-      "Thoughtfully Designed 2 & 3 BHK Homes with Unobstructed Views",
-      "Clubhouse, Swimming Pool, Fitness Center & Landscaped Open Courtyards",
-      "Delivered in September 2023 with Occupancy Certificate Received",
-      "Quick Connectivity to Nagasandra Metro Station, BIEC & Peenya Industrial Hub",
+      "Low population density ensures an eternal, serene living experience",
+      "App & technology-backed end-to-end facility management",
+      "Advanced 24x7 security with CCTV, boom barriers, and a dedicated kiosk",
+      "Awarded 'Excellence in Architectural Innovation 2023'",
+      "Strategic location near upcoming Madavara/BIEC Metro Station (10 mins)"
     ],
     specs: {
       possession: "August 2027",

@@ -25,12 +25,12 @@ export const builderData = [
     overview:
       "Assetz City of Palms is a premium luxury residential plotted development by Assetz Property Group located off IVC Road in Devanahalli, North Bengaluru. Spanning a massive 35-acre master development (with Phase 1 covering ~25 acres and offering 442 plots out of a total 642 plots), the gated community features expansive green parks, wide paved internal roads, underground utility cabling, and a modern clubhouse designed for custom luxury villa construction.",
     highlights: [
-      "Prime 40-Acre Plotted Master Development with 620 Premium Villa Plots",
-      "Strategic Location right off IVC Road with Swift Airport & KIADB Access",
-      "World-Class 25,000 Sq. Ft. Lifestyle Clubhouse with Sports Arena",
-      "Underground Cabling, Paved Walkways & 100% LED Street Infrastructure",
-      "Over 50% Dedicated to Tree-Lined Greenery, Organic Gardens & Parks",
-      "Officially Karnataka RERA Approved with Clear BIAAPA Sanctions"
+      "35-acre luxury living around an exclusive coconut sanctuary",
+      "State-of-the-art clubhouse spanning approximately 20,000 sq ft",
+      "Over 30 curated amenities including twelve distinct sporting facilities",
+      "Master-planned roads with cycling tracks & seamless paths",
+      "Developed by Assetz Property Group in association with Dasta",
+      "Strategically located off IVC Road with excellent airport connectivity"
     ],
     specs: {
       possession: "February 2029",
@@ -173,12 +173,13 @@ export const builderData = [
     overview:
       "Assetz Miru & Miyo is a Japanese-inspired biophilic eco-luxe residential project by Assetz Property Group, located off Doddaballapur Road in Yelahanka, North Bengaluru. Spanning 6.35 acres with 77% dedicated open green space, the project features 3 high-rise towers (2B + G + 19 Floors) housing approximately 350 spacious 3 BHK luxury residences. Centered around a 23,000 sq. ft. modern clubhouse and 30+ lifestyle amenities, the homes feature zero-waste water management, laminated wooden flooring in bedrooms, and 3-track UPVC sliding doors with mosquito mesh.",
     highlights: [
-      "Japanese-Inspired Biophilic Architecture with Zen Gardens & Reflective Ponds",
-      "Expansive 3 BHK Luxury Apartments with 3-Sided Open Ventilation",
-      "Multi-Tier Clubhouse featuring Heated Indoor Pool, Spa & Co-Working Lounge",
-      "15 Minutes to Kempegowda International Airport & Devanahalli Business Hubs",
-      "Extensive 78% Open Green Spaces with Bamboo Groves & Reflexology Pathways",
-      "Advanced Smart Home Automation & 3-Tier Electronic Surveillance"
+      "77% of project area in open landscapes and curated green spaces",
+      "Carbon healing homes design with sustainable sponge effect",
+      "23,000 sq ft clubhouse with banquet hall, gym and leisure spaces",
+      "9.6 ft x 11.6 ft luxury terrace balconies for outdoor living",
+      "Comprehensive sports facilities with padel and pickleball courts",
+      "EV charging stations in designated area",
+      "Developed by Assetz with 24,000+ premium units delivered"
     ],
     specs: {
       possession: "March 2031",
@@ -323,12 +324,13 @@ export const builderData = [
     overview:
       "Assetz Muse & Maison is a high-end, low-density boutique residential project by Assetz Property Group located in Gattahalli, off Hosa Road and Sarjapur Road in South-East Bengaluru. Spread across 2.14 acres with 78% open spaces, the development comprises a single high-rise tower (Basement + Ground + 16 Floors) housing just 128 exclusive 3 BHK luxury residences. Anchored by a 13,000 sq. ft. modern clubhouse, the project features temperature-controlled swimming pools, padel tennis courts, biophilic design elements, and terracotta jaali screens for passive cooling.",
     highlights: [
-      "Boutique Low-Density Living with Only 128 Exclusive 3 BHK High-Rise Homes",
-      "Zero Wall Sharing Design for Ultimate Privacy and Natural Daylight",
-      "Grand Rooftop Sky Lounge with Panoramic Skyline Views & Infinity Edge Pool",
-      "5 Minutes to Wipro Corporate Office, RGA Tech Park & Sarjapur Corridor",
-      "Double-Height Grand Entrance Lobby with Concierge & Valet Reception",
-      "Eco-Friendly IGBC Gold Rated Construction with Solar Lighting & STP"
+      "Seismic resistant RCC framed structure with system formwork",
+      "Expansive 78% open space for serene living",
+      "Premium 13,000 sq ft clubhouse",
+      "Temperature-controlled swimming pool",
+      "Gymnasium with calisthenics court",
+      "EV charging stations in designated areas",
+      "Dedicated senior citizen alcove for social interaction"
     ],
     specs: {
       possession: "March 2030",
@@ -453,12 +455,13 @@ export const builderData = [
     overview:
       "Assetz Mizumi Reserve is a expansive 80-acre Japanese-inspired lakeside residential township development by Assetz Property Group, located in Kudlu / Choodasandra off HSR Layout Extension and Hosur Road. Featuring 77% open green spaces, Phase 1 spans over 9.5 acres with 3 high-rise towers (22 floors) housing 440 luxury 3 & 4 BHK residences. Anchored by a grand 63,000 sq. ft. clubhouse, units feature large living balconies (up to 170 sq. ft.), laminated wooden flooring in bedrooms, and 3-track UPVC sliding doors with mosquito mesh.",
     highlights: [
-      "Serene Lakefront Living with Unobstructed Views of Choodasandra Lake",
-      "Ultra-Spacious 3 & 4 BHK Palatial Homes with Deep Viewing Sundecks",
-      "Lakeside Promenade, Floating Gazebos & Sunset Viewing Decks",
-      "Prime Proximity to HSR Layout, Koramangala & Electronic City Flyover",
-      "Over 45 Lifestyle Amenities across a Signature 35,000 Sq. Ft. Club",
-      "RERA Certified Sustainable Architecture with Zero-Carbon Water Recycling"
+      "Luxury homes beside two pristine lakes",
+      "High ~75% carpet area efficiency including RERA and balcony spaces",
+      "Each phase features an expansive 63,000 sq. ft. world-class clubhouse",
+      "Over 2 acres exclusively dedicated to leisure and lifestyle amenities",
+      "Temperature-controlled pools for year-round luxury living",
+      "Indoor leisure features including a professional-grade bowling alley",
+      "EV fast charging stations in designated areas"
     ],
     specs: {
       possession: "December 2030",
@@ -595,12 +598,13 @@ export const builderData = [
     overview:
       "Assetz Melodies of Life Apartments is a carbon-healing, sustainable luxury residential apartment enclave by Assetz Property Group, located in Choodasandra, off Hosa Road and Sarjapur Road in South-East Bengaluru. Built on a 3.03-acre land parcel, the project comprises 2 high-rise towers (B + G + 13 Floors) offering exclusive 3 BHK residences. The development is part of the larger Melodies of Life township ecosystem, featuring biophilic design, carbon-healing landscapes, energy-efficient fixtures, and access to dual 38,000 sq. ft. clubhouses.",
     highlights: [
-      "Harmonious Eco-Luxe Residences Designed around Natural Flora & Water Features",
-      "Smart 3 BHK Configurations with High-Ceiling Living Areas & Glass Balconies",
-      "Resort-Grade Swimming Pool, Olympic Badminton Courts & Open Amphitheater",
-      "Seamless Connectivity to Sarjapur Tech Corridor, Electronic City & Outer Ring Road",
-      "75% Open Green Landscaped Grounds with Butterfly Garden & Jogging Circuit",
-      "Comprehensive Multi-Tiered Security with Smart Access Intercom"
+      "Expansive 74% open space across a lush 3-acre landscape",
+      "Grand 38,000 sq. ft. clubhouse with diverse recreational zones",
+      "Unique Padel and Pickleball courts for active lifestyles",
+      "Integrated co-working hub and library with a dedicated café",
+      "Future-ready EV charging stations and organic waste converter",
+      "Seismic-resistant RCC structure built with advanced system formwork",
+      "Premium laminated wooden flooring and wooden-finish UPVC windows"
     ],
     specs: {
       possession: "November 2030",
@@ -731,12 +735,13 @@ export const builderData = [
     overview:
       "Assetz Meru & Meadow is a premium eco-luxe high-rise residential development by Assetz Property Group located just off Kanakapura Road near Doddakallasandra in South Bengaluru. Spread across 5 acres with an impressive 87% open green area, the project comprises 2 high-rise towers (2B + Ground + 30 Floors) offering around 520 spacious luxury 3 BHK residences. Anchored by a massive 63,000 sq. ft. clubhouse and over 30 lifestyle amenities, the development emphasizes sustainable design, high carpet efficiency, and seamless connectivity via the nearby Namma Metro line.",
     highlights: [
-      "Majestic High-Rise Towers Overlooking the Turahalli Forest Reserve",
-      "3 BHK Residences with French Windows and Wide Private Terraces",
-      "Walking Distance to Doddakallasandra Metro Station (Green Line)",
-      "Signature Clubhouse with Squash Court, Billiards & Aerobics Studio",
-      "Pedestrian-Friendly Podium with Lush Meadow Gardens & Senior Citizen Pavilion",
-      "100% Vaastu Compliant Homes with Premium CP Fittings & Vitrified Finishes"
+      "87% open space across 5-acre project for enhanced living",
+      "High carpet area efficiency maximizes usable space",
+      "31,000 sq ft grand clubhouse with premium lifestyle amenities",
+      "Over 30 luxury amenities, including a temperature-controlled pool",
+      "Large living balconies up to 125 sq. ft. for seamless outdoor living",
+      "Pedestrian-friendly community with a significant ~79% drive-free zone",
+      "Outdoor working pods and a dedicated pet park for enhanced lifestyle"
     ],
     specs: {
       possession: "December 2030",
@@ -871,12 +876,13 @@ export const builderData = [
     overview:
       "Assetz Zen & Sato is a Japanese-inspired quiet luxury high-rise residential project by Assetz Property Group, located in Sathanur off Bagalur Main Road in Yelahanka, North Bengaluru. Spanning 7.0 acres with 74% open green spaces, the project features 4 high-rise towers (2B + G + 14 Floors) comprising 412 spacious luxury residences. Designed around biophilic principles with large living balconies (up to 216 sq. ft.), the development offers dedicated padel and pickleball courts, a community farmers' market, and high carpet efficiency.",
     highlights: [
-      "Contemporary Minimalist Japanese Architectural Philosophy with Natural Light",
-      "Expansive 3 & 4 BHK Luxury Residences with Dedicated Work-From-Home Niches",
-      "10 Minutes to North Bengaluru IT Investment Region (ITIR) & Airport Toll",
-      "Clubhouse with Indoor Badminton, Bowling Alley, Sauna & Yoga Pavilion",
-      "Over 80% Verdant Open Space Featuring Zen Stone Gardens & Water Cascades",
-      "Comprehensive 24/7 Security with Biometric Access & CCTV Coverage"
+      "30+ world-class amenities for modern urban living",
+      "Discover 18,000 sq. ft. exclusive clubhouse with modern amenities",
+      "EV charging stations and energy-efficient lighting provided",
+      "Top-tier finishes ensure superior quality and aesthetics",
+      "Smart Power utilizes renewable energy from solar panels",
+      "74% area dedicated to open spaces and lush greenery",
+      "Carbon Healing Home ensures 64% overall water savings"
     ],
     specs: {
       possession: "May 2030",
@@ -1007,12 +1013,11 @@ export const builderData = [
     overview:
       "Assetz The Secret Lake is a premium, nature-infused residential plotted development by Assetz Property Group, situated off IVC Road in Devanahalli, North Bengaluru. Bordering a natural 191-acre lake, the master-planned project spans over 44.18 acres with 20+ acres dedicated to lush green open spaces and forest corridors. Featuring 701 villa plots, the gated enclave is anchored by a 19,000 sq. ft. modern lifestyle clubhouse and wide chamber-free internal road networks designed for custom luxury villa living.",
     highlights: [
-      "Exclusive 701-Unit Gated Plotted Enclave Surrounding a Natural Lake",
-      "Ready-to-Construct Villa Plots with Individual Water, Power & Fiber Ducts",
-      "Private Waterfront Promenade, Boardwalks & Angling Pavilions",
-      "Quick 15-Minute Drive to Kempegowda International Airport Terminals",
-      "Grand 30,000 Sq. Ft. Resort Club with Squash, Tennis & Banquet Lawn",
-      "Karnataka RERA Registered with Clear BDA / BIAAPA Title Approvals"
+      "Premier lakefront development adjacent to a 191-acre natural lake",
+      "Over 20 acres of dedicated open spaces for an active outdoor lifestyle",
+      "Luxury 19,000 sq. ft. clubhouse with 25+ premium lifestyle amenities",
+      "Specialized sports arena for Padel Tennis, Pickleball, and Futsal",
+      "Eco-conscious living featuring a Miyawaki Forest and sustainable systems"
     ],
     specs: {
       possession: "March 2030",
@@ -1158,12 +1163,13 @@ export const builderData = [
     overview:
       "Assetz Trees & Tandem is a biophilic, eco-conscious high-rise residential project by Assetz Property Group, located in Kodathi / Chokkasandra off Sarjapur Road in South-East Bengaluru. Spanning 7.0 acres with a rare 90% open green space cover, the development features 2 high-rise towers (22 floors) housing 364 luxury 3 BHK residences. Designed with private elevated garden spaces, wide living balconies (115 to 170 sq. ft.), laminated wooden bedroom flooring, and 3-track UPVC sliding windows, the project is anchored by a grand 3-acre clubhouse and 30+ lifestyle amenities.",
     highlights: [
-      "Nature-Centric Urban Living with over 1,000 Mature Trees on Site",
-      "Airy 3 BHK Apartments with Generous Balconies Overlooking Canopy Greens",
-      "Direct Access to Sarjapur Main Road, Carmelarampura Station & Top Schools",
-      "Elevated Skywalk, Treehouse Cabanas & Children's Forest Adventure Trail",
-      "State-of-the-Art Wellness Club with Temperature-Controlled Lap Pool",
-      "Rainwater Harvesting, Organic Waste Converters & Solar Common Lighting"
+      "364 homes in 90% open space for serenity and spaciousness",
+      "Units with up to 267 sq. ft. private garden space",
+      "Living balconies of 115 to 170 sq. ft. blend indoor and outdoor",
+      "30+ world-class amenities, including a swimming pool",
+      "A certified carbon healing home, where luxury meets sustainable living",
+      "Lush greenery and 100+ trees keep temperatures cooler",
+      "Elevated garden residences for enhanced privacy"
     ],
     specs: {
       possession: "August 2029",
@@ -1295,12 +1301,13 @@ export const builderData = [
     overview:
       "Assetz Ren & Rei is a Japanese-inspired boutique high-rise residential project by Assetz Property Group, located in Gattahalli, off Rayasandra Main Road and Hosa Road near Sarjapur Road in South-East Bengaluru. Spanning 3.79 acres with over 73% open spaces, the development features 2 high-rise towers (Basement + Ground + 13 Floors) housing just 218 premium 3 BHK residences (only 4 units per floor per core). Anchored by a 14,000 sq. ft. clubhouse and biophilic landscaping, the homes are designed with zero wasted corridor space, laminated wooden bedroom flooring, and 3-track UPVC windows.",
     highlights: [
-      "Exclusive Boutique Enclave with Only 218 Handcrafted 3 BHK Units",
-      "Japanese Aesthetic with Clean Linear Profiles and Acoustic Double Glazing",
-      "Proximity to Decathlon, Greenwood High, Inventure Academy & Primus",
-      "Rooftop Wellness Spa, Hydrotherapy Pool & Outdoor Screening Deck",
-      "Zero Vehicular Movement on Ground Level for Safe Family Strolls",
-      "Full Power Backup, EV Charging Points & Dedicated Delivery Bays"
+      "Luxury redefined with a 12,000 sq. ft. clubhouse and amenities",
+      "Spacious living balconies up to 9.6 x 11 ft. for relaxation",
+      "Located near Sarjapur, Electronic City, and Hosur Road",
+      "Outdoor spaces crafted with timeless materials",
+      "Exclusively a 3BHK community for elevated living",
+      "Equipped with EV charging provisions to support a sustainable lifestyle",
+      "Includes an organic waste converter for environmentally conscious living"
     ],
     specs: {
       possession: "January 2029",
@@ -1429,12 +1436,13 @@ export const builderData = [
     overview:
       "Assetz 22 & Crest is a luxury high-rise residential project by Assetz Property Group, located in the Yeshwanthpur Industrial Suburb near Mahalakshmi Layout in West Bengaluru. Spanning 1.79 acres with 79% dedicated open green space, the project comprises 2 high-rise towers featuring 122 spacious 3 BHK luxury residences. Designed to optimize natural light and airflow, the community offers state-of-the-art sports facilities, a modern clubhouse, and rapid access to major transit hubs and commercial centers.",
     highlights: [
-      "Iconic High-Rise Landmark Situated in the Heart of Yeshwanthpur",
-      "5 Minutes to Sandal Soap Factory & Yeshwanthpur Metro Stations",
-      "Luxury 3 BHK Homes with Panoramic City Skyline Views from High Floors",
-      "Sky Fitness Center, Heated Swimming Pool & Executive Business Lounge",
-      "Direct Connectivity to Malleshwaram, Rajajinagar & Columbia Asia Hospital",
-      "World-Class Acoustical Isolation and Mivan High-Precision Construction"
+      "Designed by acclaimed Katerra architects for refined living",
+      "Homes with no common walls for maximum privacy & tranquility",
+      "Panoramic West Bengaluru horizon views from high-rise towers",
+      "Low density living with three lifts per core",
+      "Contemporary minimalist architecture using rich materials",
+      "Strategic location 3 minutes from Orion Mall & ISKCON Temple",
+      "World-class clubhouse with luxury spa, sauna & steam"
     ],
     specs: {
       possession: "March 2022",
@@ -1564,12 +1572,13 @@ export const builderData = [
     overview:
       "Assetz Melodies of Life is a premier 39-acre nature-inspired residential plotted township by Assetz Property Group, located in Choodasandra, off Hosa Road and Sarjapur Road in South-East Bengaluru. Featuring over 505 villa-sized plots amidst 1,000+ planted trees and a 15,000 sq. ft. Miyawaki urban forest, the master-planned layout dedicates over 45% of its land to open green spaces and avenues. Anchored by a grand 22,000+ sq. ft. lifestyle clubhouse with 25+ amenities, it provides seamless dual entry/exit access connecting both Electronic City and the Sarjapur IT corridor.",
     highlights: [
-      "Gated 505-Plot Plotted Community in the Established Sarjapur Growth Triangle",
-      "Plug-and-Play Infrastructure with Underground Utility Conduits & Wide Roads",
-      "Thematic Music Gardens, Outdoor Sound Pods & Sensory Reflexology Paths",
-      "10 Minutes to Electronic City Phase 1 & Bellandur Tech Hubs",
-      "Lavish Clubhouse with Multi-Purpose Sports Court & Party Lawn",
-      "Strictly Guarded 24/7 Gated Perimeter with Smart RFID Boom Barriers"
+      "Spread across 5.5 acres of lush green open spaces",
+      "Enjoy 25+ thoughtfully curated lifestyle amenities",
+      "BDA and RERA approved for assured trust and transparency",
+      "Over 1,000 trees ensuring cleaner air and a fresher environment",
+      "12m & 9m wide internal roads with dual grand entry plazas",
+      "Secure gated boundary with clear entry and exit signages",
+      "Smartly planned infrastructure for seamless community living"
     ],
     specs: {
       possession: "August 2026",
@@ -1716,12 +1725,13 @@ export const builderData = [
     overview:
       "Assetz Sora & Saki is a Japanese-inspired eco-luxury residential and integrated retail township by Assetz Property Group, located in Gummanahalli within the KIADB Aerospace Park off Bagalur Main Road in North Bengaluru. Spanning 11.28 acres with 74% dedicated open green space, the development features 7 high-rise towers (Basement + Ground + 18 Floors) housing over 900 luxury 3 & 4 BHK apartments. Designed around biophilic principles, the project integrates 50,000 sq. ft. of high-street retail, a 2.5-acre central amenity park, expansive living balconies (up to 135 sq. ft.), and zero-waste environmental infrastructure.",
     highlights: [
-      "High-Growth Investment Corridors Adjacent to Shell, Boeing & Foxconn Campuses",
-      "Large-Format 3 & 4 BHK Residences with Wide Panoramic Balconies",
-      "Twin Clubhouses Spread across 50,000+ Sq. Ft. of Recreational Space",
-      "10 Minutes to Airport Road Expressway & Upcoming Blue Line Metro Station",
-      "Extensive 80% Open Greenery with Multi-Sport Courts & Skating Rink",
-      "Certified IGBC Platinum Sustainable Building with Low Carbon Footprint"
+      "Expansive 2.5-acre amenities zone with a modern clubhouse",
+      "50,000 sq. ft. of integrated retail space for daily convenience",
+      "A host of thoughtfully curated indoor and outdoor amenities",
+      "74% open space for a serene and green environment",
+      "Just 15 minutes from Kempegowda International Airport (BIAL)",
+      "Spacious living balconies for enhanced comfort",
+      "Properties with 100% power backup available"
     ],
     specs: {
       possession: "September 2028",
@@ -1861,12 +1871,12 @@ export const builderData = [
     overview:
       "Assetz 66 & Shibui (The Black Series) is an ultra-exclusive, Japanese Shibui-inspired luxury residential project by Assetz Property Group, located directly on Whitefield Main Road in Sathya Sai Layout, East Bengaluru. Spanning 2 acres, this boutique high-density development comprises a single 12-storey tower featuring only 96 bespoke 3 & 4 BHK signature residences. Defined by its striking black clay tile exterior façade, Italian marble flooring in living spaces, and expansive balconies, the project offers a tranquil sanctuary right next to Nexus Whitefield Mall and major IT corridors.",
     highlights: [
-      "Ultra-Exclusive Boutique Development of Just 96 Bespoke Residences",
-      "Walking Distance to Whitefield Main Road, Metro Station & Forum Mall",
-      "Curated Shibui Interiors Featuring Natural Wood & Stone Textures",
-      "Private Elevator Lobbies with Direct Access to Individual Residences",
-      "Rooftop Horizon Pool with Jacuzzi, Cigar Lounge & Private Dining Rooms",
-      "Unmatched Prime Whitefield Address in a Quiet, Leafy By-Lane"
+      "Aspirational lifestyle with 26% green space for serenity",
+      "Boutique high-rise in Whitefield with Shibui design",
+      "First project in Assetz's Black Series for luxury living",
+      "96 exclusive residences on Whitefield Main Road for privacy",
+      "Two large balcony decks with 270-degree views from units",
+      "International standard clubhouse and amenities for social interactions"
     ],
     specs: {
       possession: "June 2028",
@@ -1998,12 +2008,13 @@ export const builderData = [
     overview:
       "Assetz Promise of Spring is an expansive 23-acre eco-luxe residential plotted development by Assetz Property Group, located right off NH 44 near Avathi Village in Devanahalli, North Bengaluru. Featuring 320 custom villa plots amidst 47% open green spaces, 5,000+ planted trees, and a dedicated 1-acre central park, the community is anchored by a lavish 3-acre clubhouse and comprehensive underground infrastructure designed for sustainable luxury villa living near the airport corridor.",
     highlights: [
-      "Picturesque 320-Unit Plotted Haven Along the North Bengaluru Aerotropolis",
-      "Floral Theme with Seasonal Cherry Blossom & Jacaranda Tree Avenues",
-      "Direct Frontage Access from National Highway 44 with Zero Toll Bottlenecks",
-      "Grand Clubhouse with Swimming Pool, Badminton Courts & Cafe",
-      "Broad 40-Ft and 30-Ft Concrete Roads with Tree-Lined Cobblestone Walkways",
-      "Clear BIAAPA & RERA Approvals for Hassle-Free Bank Loan Assistance"
+      "5000+ trees within the project",
+      "47% open space",
+      "4 Acres of Green Cover",
+      "1-Acre Regenerative Park",
+      "Strategically situated on the Bangalore-Hyderabad Highway",
+      "Meticulously planned infrastructure",
+      "Not just for you your furry friends also get a pets park for themselves"
     ],
     specs: {
       possession: "October 2026",
@@ -2141,12 +2152,12 @@ export const builderData = [
     overview:
       "Assetz Canvas & Cove is a premium lakefront high-rise residential township by Assetz Property Group located near Begur Lake and the NICE Ring Road in South Bengaluru. Spanning 17 acres with 69% open green spaces, the project features 7 high-rise towers (Basement + Ground + 28 Floors) housing spacious 3 and 4 BHK luxury residences. Designed for sustainable living, the enclave offers scenic lake views, large living balconies, and comprehensive fitness and recreation infrastructure.",
     highlights: [
-      "Vibrant Lakefront Living Overlooking 23 Acres of Scenic Waterbody",
-      "Diverse Studio, 2 & 3 BHK Layouts with Optimized Space Utilization",
-      "Direct Connectivity to NICE Road, Electronic City & Bannerghatta Road",
-      "Signature Club with 30+ Resort Amenities, Cricket Pitch & Futsal Arena",
-      "Expansive 85% Open Space with Lakeside Amphitheater & Camping Lawns",
-      "Advanced Water Recycling and Solar Powered Common Area Utilities"
+      "Expansive 8.5 acres with a 5-acre waterfront park",
+      "Homes with 72% carpet area efficiency and site-responsive architecture",
+      "18,000 sq. ft. clubhouse featuring fitness, leisure and community spaces",
+      "Carbon Healing Homes with water and energy management",
+      "Adjacent to 137-acre Begur Lake for eco-luxury living",
+      "Properties with 100% power backup available"
     ],
     specs: {
       possession: "March 2028",
@@ -2285,12 +2296,13 @@ export const builderData = [
     overview:
       "Assetz Soho & Sky is an upscale residential high-rise development by Assetz Property Group inspired by the iconic architectural character of New York's SoHo district, located in Jakkur, North Bengaluru. Spanning 4.51 acres with roughly 78% open green spaces, the low-density community features 5 high-rise towers comprising thoughtfully crafted luxury 3 and 4 BHK residences. The project is anchored by a 16,000 sq. ft. lifestyle clubhouse, zero-waste organic conversion systems, and advanced water conservation infrastructure.",
     highlights: [
-      "New York Soho-Inspired Industrial Chic Architecture with Exposed Brick Accents",
-      "Spacious 3 & 4 BHK Sky Homes with 11-Ft High Ceilings & Large Terraces",
-      "Unobstructed Views of Jakkur Flying Club & Surrounding Lake Greens",
-      "5 Minutes to Bellary Road Highway & Kempegowda Airport Corridor",
-      "Rooftop Sky Deck with Cocktail Bar, Astronomy Zone & Infinity Pool",
-      "Comprehensive Smart Home Automation for Lighting, ACs & Digital Locks"
+      "A \"Carbon Healing Home\" with 75% open space ratio",
+      "Inspired by New York's iconic Soho district architectural style",
+      "Zero waste to landfill concept with organic waste converters",
+      "Achieves 76% water saving through comprehensive conservation",
+      "Spacious 16,000 sqft clubhouse for fitness and social amenities",
+      "Prime Jakkur location, set to become the city's newest landmark",
+      "Proximity to Manyata Tech Park (3 Km) and major IT hubs"
     ],
     specs: {
       possession: "September 2026",
@@ -2418,12 +2430,15 @@ export const builderData = [
     overview:
       "Assetz 18 & Oak is a premier 177-acre golf-centric ultra-luxury villa and plotted township by Assetz Property Group, located in Sevaganapalli off Sarjapur-Attibele Road in South-East Bengaluru. Set right around an 18-hole championship golf course (Clover Greens), the development features 246 bespoke 3, 4, and 5 BHK luxury golf villas and estate plots with panoramic fairway views. The community offers an uncrowded environment anchored by a full-fledged golf club, swimming pools, tennis courts, and high-end lifestyle amenities.",
     highlights: [
-      "Prestigious 246-Unit Golf Villa Community Surrounding a Private Executive Course",
-      "Expansive 4 & 5 BHK Triplex Villas with Private Swimming Pools & Lawns",
-      "Championship Golf Putting Greens, Driving Nets & Clubhouse Pro Shop",
-      "Serene Countryside Setting Minutes Away from Sarjapur Tech Hubs",
-      "Lush Oak-Lined Boulevards with Cycling Tracks and Underground Services",
-      "Full Gated Estate Security with 24/7 Patrols & Concierge Services"
+      "Just 3 km from Indus Intl. School",
+      "18-hole golf course by Phil Ryan",
+      "107 acres of pristine greenery",
+      "Massive 90,000 sq.ft. clubhouse",
+      "Fully equipped golf academy",
+      "Eco-friendly water conservation",
+      "Sustainable drainage systems",
+      "Rainwater harvesting system",
+      "Underground electrical cabling"
     ],
     specs: {
       possession: "Ready to Move",

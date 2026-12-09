@@ -22,12 +22,13 @@ export const builderData = [
     ],
     overview: "Nikoo Homes 8 is a residential project by Bhartiya Urban located within the Bhartiya City township on Thanisandra Main Road, North Bengaluru. The project offers Studio, 1, 2, 3, and 4 BHK apartments along with Loft duplexes set within a thoughtfully designed township community focused on modern lifestyle and convenience.",
     highlights: [
-      "Iconic 126-Acre Bhartiya City Integrated Township Location",
-      "Prime Thanisandra Main Road Corridor with Swift Airport & ORR Access",
-      "Curated Studio to 4 BHK Residences & Signature Duplex Lofts",
-      "Adjacent to Bhartiya City Centre Mall, Leela Hotel & IT SEZ",
-      "Over 50 Curated Township Amenities, Central Park & Cycling Tracks",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/070526/008628",
+      "Garden-led living integrating homes with lush green pastures",
+      "Extensive landscape master plan with 22 distinct garden zones",
+      "Housing configurations include unique lofts and courtyard villas",
+      "The Black Swan clubhouse features a spa, gym, and screening room",
+      "Italian-inspired modular kitchens for modern Indian living",
+      "Organic kitchen gardens promoting healthy modern living",
+      "Proximity to Bhartiya City - the City of Joy - ten minutes away"
     ],
     specs: {
       possession: "March 2031",
@@ -201,12 +202,11 @@ export const builderData = [
     ],
     overview: "Nikoo Homes 9 is a newly launched residential project by Bhartiya Urban located at KIADB Aerospace Park, Bagalur in North Bengaluru. The project features studio, 1, 2, 3 BHK apartments, lofts, and sky villas designed around a car-free central spine, themed gardens, and integrated township living.",
     highlights: [
-      "Expansive 13.50-Acre Master Development in High-Growth Aerospace Park",
-      "Direct Proximity to Shell Technology Centre, Boeing & Hardware Park",
-      "Studio to 3 BHK Premium Layouts with Car-Free Central Spine",
-      "Just 15 Minutes to Kempegowda International Airport Bengaluru",
-      "Lavish Clubhouse, Sports Arena, Swimming Pool & Green Podiums",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/100926/008930",
+      "Vj international school is 1 km and cmr university is 2.6 km away",
+      "NH 44 is 7.5 km and kempegowda airport is 11.9 km away",
+      "Manipal hospital is 8.8 km and bhartiya mall is 8.3 km away",
+      "Clubhouse, swimming pool, gymnasium, and indoor games on site",
+      "Gated community with 24x7 power backup and CCTV camera security"
     ],
     specs: {
       possession: "December 2030",
@@ -363,12 +363,13 @@ export const builderData = [
     ],
     overview: "Nikoo Homes 6 is a residential project by Bhartiya Urban located on Kogilu Main Road near Bhartiya City in North Bengaluru. The project offers Studio, 1, 2, 2.5, 3, 3.5, 4 BHK apartments and Loft duplexes set across 8 acres of land with 632 residential units and extensive green spaces.",
     highlights: [
-      "Prime 8.00-Acre Gated Community on Kogilu Main Road",
-      "Just 1.2 km from Upcoming Kogilu Cross Metro Station (Blue Line)",
-      "Thoughtful Studio to 4 BHK Homes Designed for Maximum Natural Light",
-      "Minutes from Canadian International School & Phoenix Mall of Asia",
-      "Comprehensive Wellness Amenities, Gymnasium & Landscaped Parks",
-      "Officially Karnataka RERA Approved: PRM/KA/RERA/1251/309/PR/230124/006575",
+      "Private decks,bay windows and the well-appointed Italian kitchens",
+      "Street Lights Double-Up as Wi-Fi Hotspot",
+      "Multi-Optional In-house Learning Center",
+      "Plethora of modern amenities",
+      "Rooftop Swimming Pool is available",
+      "Providing Sensory Gardens with in premises",
+      "38.86% price appreciation in the last 1 year"
     ],
     specs: {
       possession: "September 2029",
@@ -536,12 +537,15 @@ export const builderData = [
     ],
     overview: "Nikoo Homes V is a residential development by Bhartiya Urban situated within the Bhartiya City township on Thanisandra Main Road, North Bengaluru. The project features Studio, 1, 2, 2.5, 3, 3.5, and 4 BHK apartments, along with Loft duplexes, designed for modern urban living in a self-contained township.",
     highlights: [
-      "8.00-Acre Master Enclave within Self-Contained Bhartiya City",
-      "Walking Distance to Chaman Bhartiya School & Retail High Street",
-      "Versatile Configurations from Studio to 4 BHK Luxury Apartments",
-      "Swift Connectivity to Manyata Tech Park & Hebbal Flyover",
-      "Clubhouse with Infinity Pool, Co-Working Lounge & Fitness Center",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/090224/006629",
+      "Luxurious Black Swan Club",
+      "1km Frontage on Proposed Peripheral Ring Road",
+      "Garden Living with Integrated Homes & Gardens",
+      "Proximity to 55+ Multinational IT Companies",
+      "Luxurious Leela Hotel & Convention Centre",
+      "Chaman Bhartiya School with Innovation Lab",
+      "Stunning Infinity Pool for Relaxation",
+      "Central Park with Landscaped Gardens",
+      "Italian Inspired Kitchen in Every Home"
     ],
     specs: {
       possession: "June 2030",
@@ -688,12 +692,11 @@ export const builderData = [
     ],
     overview: "Bhartiya Garden Estate is a premium residential township by Bhartiya Urban located in Sadahalli, near Devanahalli, North Bengaluru. Spread across 29 acres, the development features 10 high-rise towers (2B + G + 22/24 floors) comprising 1RK, 1, 2, 3, and 4 BHK apartments alongside row houses/villas set in a garden-centric community.",
     highlights: [
-      "Sprawling 29-Acre Master Township Enclave near Airport Corridor",
-      "Exclusive Low-Density Plotted Layout & Low-Rise Row Houses",
-      "Just 0.5 km from Bellary Road (NH 44) & 8 Minutes to BIAL Airport",
-      "Surrounded by Nature Trails, Organic Farms & Open Spaces",
-      "Private Clubhouse with Sports Courts, Pool & Event Lawns",
-      "Karnataka RERA Registered: PRM/KA/RERA/1250/303/PR/090125/007358",
+      "Bhartiya Mall of Bengaluru and Ramblas high street retail on-site",
+      "3 million sq. ft. LEED Gold commercial hub hosting global tech firms",
+      "Extensive green zones featuring a central park and sensory gardens",
+      "In-campus world-class education at Chaman Bhartiya School",
+      "Sustainable LEED Platinum smart buildings with planted bioswales"
     ],
     specs: {
       possession: "August 2030",
@@ -850,12 +853,12 @@ export const builderData = [
     ],
     overview: "Nikoo Homes 4 (Nikoo Homes IV) is a residential project by Bhartiya Urban situated within the Bhartiya City integrated township on Thanisandra Main Road, North Bengaluru. Spread across 4.07 acres, the project comprises 3 high-rise towers (2B + G + 32 floors) with 716 residential units offered in 1, 2, 2.5, 3, 3.5, and 4 BHK configurations including Loft duplexes.",
     highlights: [
-      "4.07-Acre Prime Residential Enclave inside Bhartiya City",
-      "Ready / Nearing Handover Phase with Direct Access to Central Park",
-      "Spacious 1 to 4 BHK Apartments with Italian-Design Modular Spaces",
-      "Only 6.0 km from Manyata Embassy Business Park",
-      "Rooftop Swimming Pool, Yoga Deck & Indoor Badminton Courts",
-      "Karnataka RERA Approved: PRM/KA/RERA/1251/309/PR/180222/004715",
+      "Part of Bhartiya City, a 100+ acre development",
+      "Range of amenities: clubhouse, pools, family doctor",
+      "Exclusive 1BHK-4BHK + Loft Apartment",
+      "Urban integrated living with everything within reach",
+      "selected units offer expansive decks overlooking the vibrant cityscape",
+      "10.71% price appreciation in the last 1 year"
     ],
     specs: {
       possession: "July 2025",
@@ -1023,12 +1026,13 @@ export const builderData = [
     ],
     overview: "Nikoo Homes II is a residential project by Bhartiya Urban located within the Bhartiya City township on Thanisandra Main Road, North Bengaluru. The project offers 1, 2, 3, and 4 BHK apartments, studios, and loft duplexes set within a sprawling 125-acre integrated city township with extensive open spaces and modern urban amenities.",
     highlights: [
-      "Established 8.46-Acre Flagship Community with Vibrant Resident Life",
-      "Fully Delivered & OC Received with Occupied Homes",
-      "Direct Access to Bhartiya City Mall & The Leela Bhartiya City",
-      "Studio to 4 BHK Expansive Layouts with Panoramic City Views",
-      "Active Community Clubhouse, Amphitheater & Swimming Pool",
-      "Officially Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/171014/000282",
+      "Sky Gardens at many levels",
+      "Sun Rise and Sun Set viewpoints",
+      "Early learning center within premises",
+      "Private decks, cinema pods, skywalk, preschool, and more",
+      "Homes are nestled amongst numerous gardens of different character",
+      "Rooftop observation platform with rooftop swimming pool and restaurant",
+      "AL Fresco Restaurant at rooftop for residents"
     ],
     specs: {
       possession: "June 2021",

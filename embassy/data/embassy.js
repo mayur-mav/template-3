@@ -22,12 +22,11 @@ export const builderData = [
     ],
     overview: "Embassy South Reserve is the high-rise luxury apartment enclave located within the 85-acre Embassy Origins biophilic eco-township in Tharahunise, North of Yelahanka. Spread over 14 acres, the enclave features 855 premium residences (2B + G + 29 floors) surrounded by 4,000 mature trees, riparian nature trails, sky wellness features, and exclusive access to the central eco-lake and clubhouse.",
     highlights: [
-      "Biophilic Luxury High-Rise Residences in Embassy Origins",
-      "Configuration: 2, 2.5, 3 & 3.5 BHK Luxury Apartments (855 Units) across 14.00 Acres (Part of 85-Acre Township)",
-      "Possession: September 2032",
-      "Lifestyle Amenities: Dedicated High-Rise Luxury Clubhouse, 5.37 Crore-Litre Central Eco-Lake Access & Rooftop Walking Circuit & Sky Wellness Deck",
-      "Connectivity: Chapparkallu Road / Yelahanka-Doddaballapur Rd (1.5 km) and Rajanukunte Railway Station (4.5 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/090926/008925",
+      "Prime Connectivity: 0.11 km from Embassy Knowledge Park and 7 km from NH 44",
+      "Close Proximity to Premier Education: 1.4 km from Vidyashilp University and 2.5 km from Stonehill School",
+      "Rapid Transit Access: 8.8 km from Life Care Hospital and 13.9 km from Bangalore Airport",
+      "Comprehensive Lifestyle Amenities: Clubhouse, Fully Equipped Gym, Swimming Pool, Spa, and Yoga/Meditation Zone",
+      "Sustainable Infrastructure: Solar Power Integration, Rainwater Harvesting, In-House STP, and Organic Waste Converter"
     ],
     specs: {
       possession: "September 2032",
@@ -169,12 +168,11 @@ export const builderData = [
     ],
     overview: "Embassy Riverine is an ultra-exclusive, low-density luxury villa enclave by Embassy Group (Promoter: Summit Developments Ltd.) located within the 85-acre Embassy Origins biophilic township in Tharahunise, North of Yelahanka. Spanning approximately 50 acres, the development features just 217 G+2 independent villas surrounded by a natural riparian water corridor, 19 acres of distributed green biomes, a 40,000 sq. ft. central clubhouse, and private L-shaped gardens.",
     highlights: [
-      "Low-Density Biophilic Eco-Luxe Signature Villas",
-      "Configuration: 4.5 & 5 BHK Independent G+2 Luxury Villas (217 Units) across 50.00 Acres (Villa Precinct of 85-Acre Township)",
-      "Possession: September 2032",
-      "Lifestyle Amenities: 40,000 Sq. Ft. Grand Villa Clubhouse, 5.37 Crore-Litre Central Eco-Lake & Riparian Trail & 550 - 2,100 Sq. Ft. L-Shaped Private Gardens",
-      "Connectivity: Chapparkallu Road / Yelahanka-Doddaballapur Rd (1.5 km) and Rajanukunte Railway Station (4.5 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/090926/008924",
+      "1.4 km from embassy knowledge park and 2 km from vidyashilp university",
+      "3.4 km from stonehill school and 9.5 km from life care hospital",
+      "14.5 km from kempegowda airport and 7.2 km from NH 44",
+      "Gated community with 24x7 security, power backup, and EV charging",
+      "Clubhouse, gym, swimming pool, and multipurpose court"
     ],
     specs: {
       possession: "September 2032",
@@ -302,12 +300,13 @@ export const builderData = [
     ],
     overview: "Embassy Lake Terraces is an iconic, award-winning ultra-luxury residential landmark by Embassy Group located on Bellary Road, Hebbal, North Bengaluru. Designed by Singapore-based Andy Fisher Workshop, the 14.5-acre IGBC Gold-certified development features 9 twisted high-rise towers (2B + G + 21 floors) housing 467 expansive 3, 4, and 5 BHK residences across distinct formats—Garden Blocks, Sky Blocks, and Signature Towers—offering panoramic views of Hebbal and Nagavara Lakes.",
     highlights: [
-      "Iconic Twisted-Tower Ultra-Luxury Lakefront Residences",
-      "Configuration: 3, 4 & 5 BHK Simplex, Duplex & Signature Penthouse Residences (467 Units) across 14.50 Acres",
-      "Possession: Ready to Move (OC Received)",
-      "Lifestyle Amenities: 50,000 Sq. Ft. World-Class Clubhouse, Rooftop Sky Lounge & Fine Dining & Indoor Heated Pool & Outdoor Swimming Pool",
-      "Connectivity: Hebbal Flyover Junction (0.2 km) and Hebbal / Nagavara Lake (0.5 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/171016/000602",
+      "Sky villas up to 9,900 sq.ft with direct private elevator access",
+      "2-acre Sky Deck aero-promenade on 11th floor with viewing decks",
+      "Unique walk-in aviary, butterfly garden, and dedicated paw park",
+      "Signature units with private plunge pools and expansive terrace decks",
+      "Five residential towers featuring exclusive rooftop helipads",
+      "IGBC Green Homes Gold certified with solar heating and zero-discharge",
+      "50,000 sqft. clubhouse with 32,000 sqft. outdoor amenities"
     ],
     specs: {
       possession: "Ready to Move (OC Received)",
@@ -434,12 +433,13 @@ export const builderData = [
     ],
     overview: "Embassy Grove is an ultra-exclusive, low-density enclave of golf-facing luxury duplex and triplex villaments by Embassy Group. Located off HAL Old Airport Road in Rustam Bagh Layout (Kodihalli) and directly overlooking the 18-hole Karnataka Golf Association (KGA) golf course, the 7.93-acre development comprises just 106 bespoke villaments. Every residence features VRF central air conditioning, a private plunge pool with a sundeck, personal landscaped gardens/terraces, and multi-car basement parking.",
     highlights: [
-      "Ultra-Luxury Golf-Facing Villaments with Private Plunge Pools",
-      "Configuration: 4 & 4.5 BHK Duplex & Triplex Villaments (106 Units) across 8 Acres",
-      "Possession: Ready to Move (OC Received)",
-      "Lifestyle Amenities: Private Plunge Pool & Sundeck per Villament, Direct Panoramic Views of KGA 18-Hole Golf Course & Luxury Clubhouse & Poolside Lounge",
-      "Connectivity: Karnataka Golf Association (KGA) (0.1 km) and Manipal Hospital Old Airport Road (0.8 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/171019/000614",
+      "IGBC Green Homes Platinum pre-certified for eco-friendly living",
+      "Exclusive ultra-luxury duplex and triplex villaments",
+      "WAYS by Embassy services: Customized home maintenance for each resident",
+      "Awarded as best residential development by Asia Pacific Property Awards",
+      "Sustainable luxury homes with IGBC platinum certification",
+      "OC received",
+      "Home automation and security systems in each villament"
     ],
     specs: {
       possession: "Ready to Move (OC Received)",
@@ -577,12 +577,13 @@ export const builderData = [
     ],
     overview: "Four Seasons Private Residences at Embassy ONE is India’s premier branded ultra-luxury residential landmark, located at Mekhri Circle on Bellary Road near Sadashivanagar in Central-North Bengaluru. Developed by Embassy Group in conjunction with Four Seasons Hotels and Resorts, the iconic development spans two high-rise glass towers (North & South Towers) housing 109 bespoke residences, fully serviced with Four Seasons hospitality, private concierge, fine-dining restaurants, and luxury wellness facilities.",
     highlights: [
-      "Legendary Branded Luxury Residences Managed by Four Seasons",
-      "Configuration: 1, 2, 3 & 4 BHK Branded Residences & Penthouses (109 Units) across 6.50 Acres (Mixed-Use Complex)",
-      "Possession: Ready to Move (OC Received)",
-      "Lifestyle Amenities: 24/7 Dedicated Four Seasons Concierge & Valet, Four Seasons Hotel Dining & Far & East Restaurant & The Spa at Four Seasons & Wellness Centre",
-      "Connectivity: Mekhri Circle / Bellary Road (0.1 km) and Sadashivanagar Elite Residential Hub (0.5 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/191130/000619",
+      "Fully serviced lifestyle managed by dedicated Four Seasons staff",
+      "Exquisite interiors designed by New York-based Yabu Pushelberg",
+      "Integrated 6.5-acre campus with luxury hotel, retail, and office space",
+      "Ultra-luxury specs with 10-foot ceilings and Travertine marble",
+      "Exclusive double-height climate-controlled wine chamber",
+      "Dedicated Four Seasons App for seamless home service management",
+      "South Tower Occupancy Certificate received with handovers commenced"
     ],
     specs: {
       possession: "Ready to Move (OC Received)",
@@ -716,12 +717,13 @@ export const builderData = [
     ],
     overview: "Embassy Springs Plots offer ready-to-construct villa and estate plots within the 288-acre flagship master-planned township by Embassy Group in Devanahalli, North Bengaluru. Spanning 809 premium plot units ranging from 2,100 to 5,400 sq. ft., the development features wide tree-lined internal roads, underground plug-and-play utilities (power, water, telecom, and sewage), direct access to 45+ acres of green space, 32 individual parks, a 5.5-acre central lake, and the 1.5 lakh sq. ft. mega clubhouse.",
     highlights: [
-      "Master-Planned Eco-Township Villa & Estate Plots",
-      "Configuration: Premium Villa Plots (2,100 - 5,400 Sq. Ft.) — 809 Plot Units across 288.00 Acres (Township Masterplan)",
-      "Possession: Ready for Registration & Construction",
-      "Lifestyle Amenities: 1.5 Lakh Sq. Ft. Township Mega Clubhouse, 5.5-Acre Central Eco-Lake & Waterfront Promenade & Underground Cabling & Plug-and-Play Utilities",
-      "Connectivity: Bellary Road / NH 44 Airport Corridor (3.0 km) and Devanahalli Town / Fort (5.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1250/303/PR/171016/000633",
+      "5.5 acres of the manmade lake in the township",
+      "Community park with 8 km of cycle track and recreational space",
+      "Link parks with basic amenities for residents",
+      "Energy conservation methods as per ECBC norms",
+      "Golden Brick Award for Best Township Project over 200 acres",
+      "Ecological landscape by leading Cicada-Landscape Architects",
+      "20.0% price appreciation in the last 1 year"
     ],
     specs: {
       possession: "Ready for Registration & Construction",
@@ -848,12 +850,13 @@ export const builderData = [
     ],
     overview: "Embassy Greenshore is a premium 14-acre nature-oriented, lakeside residential development by Embassy Group, located adjacent to the 288-acre Embassy Springs township ecosystem in Devanahalli, North Bengaluru. Featuring 8 high-rise towers (2B + G + 18 floors) with 878 luxury residences, the project is designed around a 3.6-acre pedestrian-friendly central park, zen gardens, and a natural lakefront ambiance.",
     highlights: [
-      "14-Acre Premium Lakeside Residences within Embassy Springs Ecosystem",
-      "Configuration: 2, 3 & 4 BHK Luxury Lakefront Apartments (878 Units) across 14.34 Acres",
-      "Possession: December 2031",
-      "Lifestyle Amenities: 3.6-Acre Pedestrian Central Park & Zen Garden, Lakeside Promenade & Natural Lake Views & Exclusive Resident Clubhouse & Recreation Hall",
-      "Connectivity: National Highway 44 (NH 44) (2.5 km) and Devanahalli Town (5.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1250/303/PR/201125/008265",
+      "Integrated within a massive 288-acre self-contained township ecosystem",
+      "Premium lake-side residences with cross-ventilated interiors",
+      "Expansive 3.6-acre pedestrian-friendly Central Park and Zen garden",
+      "Grand clubhouse with swimming pool and multi-sport courts",
+      "Strategic proximity to Kempegowda International Airport",
+      "Pedestrian-centric masterplan with dedicated jogging tracks",
+      "Dedicated walkways & jogging trails integrated into the landscape"
     ],
     specs: {
       possession: "December 2031",
@@ -981,12 +984,15 @@ export const builderData = [
     ],
     overview: "Embassy Edge is a smart-home high-rise residential enclave located within the 288-acre Embassy Springs master-planned township in Devanahalli, North Bengaluru. Spanning 12 acres, the project comprises 5 high-rise towers (Stilt + Ground + 14 floors) housing 826 luxury apartments integrated with Amazon Alexa-enabled home automation. Residents enjoy dedicated amenities including a 26,102 sq. ft. clubhouse while having full access to the broader 288-acre township infrastructure.",
     highlights: [
-      "Alexa-Enabled Smart High-Rise Residences within Embassy Springs",
-      "Configuration: 1, 2, 2.5 & 3 BHK Smart High-Rise Apartments (826 Units) across 7.77 Acres (Part of 288-Acre Township)",
-      "Possession: December 2027",
-      "Lifestyle Amenities: 26,102 Sq. Ft. Dedicated High-Rise Clubhouse, Alexa Voice-Controlled Smart Home Automation & Outdoor Swimming Pool & Children's Splash Pool",
-      "Connectivity: Bellary Road / NH 44 Airport Corridor (3.0 km) and Devanahalli Town (5.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1250/303/PR/180526/001825",
+      "Sprawling 288-acre Embassy Springs",
+      "Active Community Connections",
+      "Efficient Road Network",
+      "In-house International School",
+      "Luxurious Lifestyle Facilities",
+      "Smart Alexa-enabled Homes",
+      "Flexible Payment Options",
+      "IGBC Green Homes Certified",
+      "Spacious Homes with Wider Windows"
     ],
     specs: {
       possession: "December 2027",
@@ -1121,12 +1127,13 @@ export const builderData = [
     ],
     overview: "Embassy Verde is a newly launched, eco-luxe high-rise residential enclave by Embassy Group set within the 288-acre Embassy Springs master township in Devanahalli, North Bengaluru. Spanning 9 acres with nearly 85% dedicated open and green spaces, the development comprises 3 high-rise towers (G + 18 floors) offering 700+ luxury apartments in 1, 2, 2.5, and 3 BHK formats. Residents enjoy high-efficiency smart layouts, IGBC pre-certification, a 30,000 sq. ft. exclusive clubhouse, and full access to the broader 288-acre township infrastructure.",
     highlights: [
-      "Eco-Luxe Biophilic Residences within Embassy Springs Ecosystem",
-      "Configuration: 1, 2, 2.5 & 3 BHK Eco-Luxe Apartments (700 Units) across 9.53 Acres (Part of 288-Acre Township)",
-      "Possession: December 2030",
-      "Lifestyle Amenities: 30,000 Sq. Ft. Exclusive Resident Clubhouse, 4.29-Acre Central Park & Eco-Walkways & Swimming Pool, Sun Deck & Kids Splash Pool",
-      "Connectivity: Bellary Road / NH 44 Airport Highway (2.5 km) and Devanahalli Town (5.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1250/303/PR/101224/007284",
+      "Part of the 'Masterplan for Happiness' at Embassy Springs",
+      "IGBC Green Homes Gold/Platinum rated projects",
+      "Uninterrupted views of world-class amenities and lush garden spaces",
+      "Verde means green, surrounded by serene natural beauty",
+      "Vehicle-free podium, pedestrian-only zones, peaceful paths",
+      "Efficient unit design maximizing utility, no wasted areas",
+      "Developed by Embassy Group, a large, experienced conglomerate"
     ],
     specs: {
       possession: "December 2030",
@@ -1261,12 +1268,11 @@ export const builderData = [
     ],
     overview: "Embassy East Avenue is an exclusive high-rise residential development by Embassy Group (Vigor Developments Pvt. Ltd.) located right on ITPL Main Road in Hoodi, Whitefield, directly opposite Nexus Shantiniketan Mall. Spread over 3.75 acres, the project comprises 3 high-rise towers (G + 22 floors) featuring 393 modern luxury residences in 2, 2.5, 3, and 4 BHK (Jodi) configurations, centered around a traffic-free podium and a 19,000 sq. ft. clubhouse.",
     highlights: [
-      "Modern High-Rise Luxury Enclave in IT Corridor",
-      "Configuration: 2, 2.5, 3 & 4 BHK High-Rise Residences (393 Units) across 3.75 Acres",
-      "Possession: September 2028",
-      "Lifestyle Amenities: 19,000 Sq. Ft. Modern Resident Clubhouse, Elevated Traffic-Free Podium Lawn & Swimming Pool & Outdoor Jacuzzi Deck",
-      "Connectivity: Nexus Shantiniketan Mall (0.1 km) and ITPL (International Tech Park Bangalore) (1.0 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/446/PR/200224/006649",
+      "Maximum privacy with minimal common walls between apartments",
+      "Zero South-facing units for reduced heat and natural cooling",
+      "Unobstructed panoramic views from every residential unit",
+      "Premium lifestyle amenities featuring a signature rooftop pool",
+      "Triple-height grand entrance lobby for a premium arrival experience"
     ],
     specs: {
       possession: "September 2028",
@@ -1407,12 +1413,12 @@ export const builderData = [
     ],
     overview: "Embassy Boulevard is an iconic, ultra-exclusive 51-acre gated villa community by Embassy Group located right on NH 44 (Bellary Road) near Yelahanka in North Bengaluru. Designed by award-winning Singaporean architecture firm Andy Fisher Workshop, the low-density development features 170 bespoke 4 and 5 BHK private pool villas across five distinct villa types (Pine, Willow, Cedar, Oak, and Cypress). Every villa is equipped with a private swimming pool, private elevator, expansive terrace garden, double-height living spaces, and VRF air-conditioning, centered around a 100,000 sq. ft. leisure clubhouse.",
     highlights: [
-      "Ultra-Luxury Bespoke Private Pool Villas by Andy Fisher Workshop",
-      "Configuration: 4 & 5 BHK Independent Ultra-Luxury Villas with Private Pools (170 Units) across 51.00 Acres",
-      "Possession: Ready to Move (OC Received)",
-      "Lifestyle Amenities: 100,000 Sq. Ft. World-Class Luxury Clubhouse (Club Unwind), Private Heated Swimming Pool & Deck in Every Villa & Personal Private Elevator in Every Villa",
-      "Connectivity: Bellary Road / NH 44 Highway (0.1 km) and Yelahanka Air Force Station / Junction (3.5 km)",
-      "Karnataka RERA Registered: PRM/KA/RERA/1251/309/PR/171015/000628",
+      "24/7 dedicated global concierge services provided by Quintessentially",
+      "Exclusive membership to the premier 240-acre International Riding School",
+      "Preferential admission to the nearby Stonehill International School",
+      "Grand double-height ceilings with premium Italian marble flooring",
+      "Centrally air-conditioned villas featuring advanced VRV systems",
+      "Properties with 100% power backup available"
     ],
     specs: {
       possession: "Ready to Move (OC Received)",
@@ -1539,10 +1545,13 @@ export const builderData = [
     ],
     overview: "Embassy Pristine is an IGBC Gold-certified luxury waterfront residential community by Embassy Group, situated off Outer Ring Road at Ibblur Junction, Bellandur in South-East Bengaluru. Spanning 14.5 acres with 80% open spaces bordered by a natural lake and protected green zone, the development comprises 9 high-rise towers (2B + G + 14 floors) housing 424 residences. Designed with zero common walls, private foyers, and staff quarters with separate entry for each apartment, it offers 3, 4, and 5 BHK apartments along with duplex penthouses.",
     highlights: [
-      "Configuration: 3, 4 & 5 BHK Apartments & Duplex Penthouses (424 Units) across 14.50 Acres",
-      "Possession: Ready to Move (OC Received)",
-      "Lifestyle Amenities: 65,000 Sq. Ft. Hospitality-Managed Clubhouse & Spa, Indoor Heated Pool & Outdoor Swimming Pools & Zero Common Wall Architecture & Private Foyers",
-      "Connectivity: Outer Ring Road (ORR) / Ibblur Junction (0.2 km) and Bellandur Eco-Space / Tech Parks (1.5 km)",
+      "Zero common wall design with private foyers for villa-like privacy",
+      "Grand 65,267 sq. ft. hospitality-managed luxury club and spa",
+      "Dedicated staff rooms with separate external access for every unit",
+      "Two temperature-controlled outdoor swimming pools",
+      "IGBC Gold pre-certified green building with sustainable design",
+      "Optimized architectural design for over 50% natural daylight",
+      "11.72% price appreciation in the last 1 year"
     ],
     specs: {
       possession: "Ready to Move (OC Received)",
