@@ -112,7 +112,7 @@ function renderProjectsCatalog() {
         <h3 class="font-serif text-xl sm:text-2xl font-bold text-sobhaNavy mb-2 hover:text-sobhaGold transition-colors">${p.title}</h3>
         <p class="text-gray-500 text-xs mb-4">${p.location}</p>
         <div class="border-t border-gray-100 pt-3 mt-auto flex items-center justify-between gap-3">
-          <div class="min-w-0"><p class="text-[10px] text-gray-600 uppercase">Starting From</p><p class="text-lg font-bold text-sobhaNavy">${p.price}</p></div>
+          <div class="min-w-0"><p class="text-[10px] text-gray-600 uppercase">Starting From</p><p class="text-lg font-bold text-sobhaNavy whitespace-nowrap">${p.price}</p></div>
           <button type="button" class="shrink-0 bg-sobhaNavy hover:bg-sobhaGold hover:text-sobhaNavy text-white text-[11px] font-semibold px-3 sm:px-4 py-2 uppercase transition-all shadow-sm">View Full Details</button>
         </div>
       </div>
