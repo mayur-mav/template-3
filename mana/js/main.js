@@ -2449,6 +2449,238 @@ function openWhatsAppChat(target = null, maybeBhk = null) {
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
+/* ==================== LEAD CAPTURE & CRM API CONFIGURATION ==================== */
+const API_CONFIG = {
+  endpoint: 'https://leadapi.homebble.in/formdataRoute/getFormdata',
+  method: 'POST',
+  timeoutMs: 8000,
+  headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json'
+  },
+  partner: {
+    name: 'M&A Ventures',
+    type: 'Authorised Channel Partner',
+    builder: 'Mana Projects',
+    contactPhone: '+91 74116 62228',
+    whatsappPhone: '917411662228',
+    brokerRera: ''
+  }
+};
+
+// Background Geolocation / IP Lookup (Non-blocking)
+let userGeoData = { ip: '', city: '', country: '', latitude: '', longitude: '' };
+try {
+  if (typeof fetch === 'function') {
+    fetch('https://ipwho.is/')
+      .then(r => r.json())
+      .then(res => {
+        if (res && res.success !== false) {
+          userGeoData = {
+            ip: res.ip || '',
+            city: res.city || '',
+            country: res.country || '',
+            latitude: res.latitude ? String(res.latitude) : '',
+            longitude: res.longitude ? String(res.longitude) : ''
+          };
+        }
+      })
+      .catch(() => {});
+  }
+} catch (e) {}
+
+function getUtmParams() {
+  const search = typeof window !== 'undefined' && window.location ? window.location.search : '';
+  const params = new URLSearchParams(search);
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  const isMobile = /Mobi|Android|iPhone/i.test(ua);
+  return {
+    utm_source: params.get('utm_source') || params.get('source') || '',
+    utm_medium: params.get('utm_medium') || params.get('medium') || '',
+    utm_campaign: params.get('utm_campaign') || params.get('campaign') || '',
+    utm_term: params.get('utm_term') || params.get('term') || '',
+    utm_device: params.get('utm_device') || params.get('device') || (isMobile ? 'mobile' : 'desktop')
+  };
+}
+
+function getClientBrowser() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  if (/edg/i.test(ua)) return 'Edge';
+  if (/opr\//i.test(ua) || /opera/i.test(ua)) return 'Opera';
+  if (/chrome|crios/i.test(ua)) return 'Chrome';
+  if (/firefox|fxios/i.test(ua)) return 'Firefox';
+  if (/safari/i.test(ua)) return 'Safari';
+  return '';
+}
+
+function getClientOS() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  if (/windows/i.test(ua)) return 'Windows';
+  if (/android/i.test(ua)) return 'Android';
+  if (/iphone|ipad|ipod/i.test(ua)) return 'iOS';
+  if (/mac/i.test(ua)) return 'macOS';
+  if (/linux/i.test(ua)) return 'Linux';
+  return '';
+}
+
+/**
+ * Sends the lead to the CRM API (same 16-field payload as the Godrej site).
+ * Returns { success, error?, payload }.
+ */
+async function sendLeadToApi(leadData) {
+  const utms = getUtmParams();
+  const cleanPhone = (leadData.phone || leadData.mobileNumber || '').replace(/\s+/g, '');
+  const resolvedProject = (leadData.project || '').trim()
+    || (activeProject ? activeProject.title : '')
+    || WHATSAPP_CONFIG.defaultProject;
+
+  const requestBody = {
+    name: leadData.name || leadData.fullName || '',
+    phone: cleanPhone,
+    email: leadData.email || '',
+    utm_source: utms.utm_source,
+    utm_medium: utms.utm_medium,
+    utm_campaign: utms.utm_campaign,
+    utm_term: utms.utm_term,
+    utm_device: utms.utm_device,
+    user_city: userGeoData.city || '',
+    user_country: userGeoData.country || (cleanPhone.startsWith('+91') ? 'India' : ''),
+    browser: getClientBrowser(),
+    ip_address: userGeoData.ip || '',
+    os: getClientOS(),
+    latitude: userGeoData.latitude || '',
+    longitude: userGeoData.longitude || '',
+    project: resolvedProject
+  };
+
+  // Test hook: window.LEAD_TEST_SERVER_DOWN = true simulates a failed submission
+  if ((typeof window !== 'undefined' && window.LEAD_TEST_SERVER_DOWN === true) || API_CONFIG.endpoint === 'fail') {
+    console.warn('[Lead Capture - Test Mode]: Simulating server failure.', requestBody);
+    return { success: false, error: 'Network connection timeout', payload: requestBody };
+  }
+
+  if (API_CONFIG.endpoint) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.timeoutMs || 8000);
+    try {
+      const res = await fetch(API_CONFIG.endpoint, {
+        method: API_CONFIG.method || 'POST',
+        headers: API_CONFIG.headers || { 'Content-Type': 'application/json' },
+        body: JSON.stringify(requestBody),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      if (res.ok) {
+        const resData = await res.json().catch(() => ({}));
+        console.log('[Lead Capture]: API submission successful:', resData);
+        return { success: true, data: resData, payload: requestBody };
+      }
+      console.warn(`[Lead Capture - API Error]: Server returned HTTP ${res.status}.`);
+      return { success: false, error: `Server error (HTTP ${res.status})`, payload: requestBody };
+    } catch (err) {
+      clearTimeout(timeoutId);
+      console.warn('[Lead Capture - Fallback]: Network/timeout error reaching server:', err);
+      return {
+        success: false,
+        error: err.name === 'AbortError' ? 'Network connection timeout' : (err.message || 'Network error'),
+        payload: requestBody
+      };
+    }
+  }
+
+  console.log('[Lead Capture - Local Mode]: API endpoint not set. Payload:', requestBody);
+  return { success: true, mode: 'local', payload: requestBody };
+}
+
+function escapeLeadHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showEnquiryStatusModal(status, leadData, errorMsg) {
+  const modal = document.getElementById('enquiryStatusModal');
+  const content = document.getElementById('statusModalContent');
+  if (!modal || !content) return;
+
+  const lead = (leadData && typeof leadData === 'object') ? { ...leadData } : {};
+  lead.fullName = (lead.fullName || lead.name || '').trim();
+  lead.name = lead.fullName;
+  lead.mobileNumber = (lead.mobileNumber || lead.phone || '').trim();
+  lead.phone = lead.mobileNumber;
+  lead.email = (lead.email || '').trim();
+  lead.preferredBhk = (lead.preferredBhk || lead.bhk || '').trim();
+  lead.bhk = lead.preferredBhk;
+  lead.project = (lead.project || '').trim() || (activeProject ? activeProject.title : WHATSAPP_CONFIG.defaultProject);
+
+  if (status === 'success') {
+    content.innerHTML = `
+      <div class="partner-verified-badge">
+        Authorised Channel Partner · M&amp;A Ventures
+      </div>
+      <h3 class="status-modal-title" id="statusModalTitle">Enquiry Successfully Submitted!</h3>
+      <p class="status-modal-greeting">Thank you, <strong>${escapeLeadHtml(lead.fullName || 'Valued Customer')}</strong>.</p>
+
+      <div class="enquiry-summary-box">
+        <div class="summary-row">
+          <span class="summary-label"><i class="fa-solid fa-building" aria-hidden="true"></i> Project:</span>
+          <span class="summary-val"><strong>${escapeLeadHtml(lead.project)}</strong></span>
+        </div>
+        ${lead.preferredBhk ? `
+        <div class="summary-row">
+          <span class="summary-label"><i class="fa-solid fa-bed" aria-hidden="true"></i> BHK Preference:</span>
+          <span class="summary-val"><strong>${escapeLeadHtml(lead.preferredBhk)}</strong></span>
+        </div>` : ''}
+        <div class="summary-row">
+          <span class="summary-label"><i class="fa-solid fa-phone" aria-hidden="true"></i> Contact:</span>
+          <span class="summary-val">${escapeLeadHtml(lead.mobileNumber || 'Provided')}</span>
+        </div>
+      </div>
+
+      <p class="status-modal-desc">
+        Your enquiry has been received by <strong>M&amp;A Ventures</strong>, the Authorised Channel Partner for ${escapeLeadHtml(API_CONFIG.partner.builder)}. Our dedicated property advisor will contact you within 15 minutes.
+      </p>
+
+      <div class="partner-quick-contact">
+        <span>Need immediate consultation or brochure on WhatsApp?</span>
+        <a href="${WHATSAPP_CONFIG.buildUrl(lead)}" target="_blank" rel="noopener noreferrer" class="btn-partner-wa">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Sales Desk
+        </a>
+      </div>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="status-fail-badge">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Submission Unsuccessful
+      </div>
+      <h3 class="status-modal-title" id="statusModalTitle">Unable to Submit Online</h3>
+      <p class="status-modal-desc">
+        We could not connect to the lead dispatch service (${escapeLeadHtml(errorMsg || 'Network or server issue')}). Please connect directly with our sales desk on WhatsApp for instant assistance.
+      </p>
+
+      <div class="partner-quick-contact">
+        <span>Instant Consultation:</span>
+        <a href="${WHATSAPP_CONFIG.buildUrl(lead)}" target="_blank" rel="noopener noreferrer" class="btn-partner-wa">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Connect via WhatsApp
+        </a>
+      </div>
+    `;
+  }
+
+  modal.hidden = false;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+if (typeof window !== 'undefined') {
+  window.testSuccessModal = (p) => showEnquiryStatusModal('success', p || { name: 'Test User', project: WHATSAPP_CONFIG.defaultProject, phone: '+91 9876543210' });
+  window.testFailureModal = (p, err) => showEnquiryStatusModal('failure', p || { name: 'Test User', project: WHATSAPP_CONFIG.defaultProject, phone: '+91 9876543210' }, err || 'Network connection timeout');
+}
+
 function closeModal(id) {
   const modal = typeof id === 'string' ? document.getElementById(id) : id;
   if (modal) {
@@ -2513,6 +2745,9 @@ function sendWhatsAppLead() {
     project: currentProj
   };
 
+  sendLeadToApi(leadPayload).catch(err => console.error('[WhatsApp Lead Error]:', err));
+
+  closeModal('waPopModal');
   const dialog = document.getElementById('whatsappDialog');
   if (dialog) {
     dialog.hidden = true;
@@ -2525,7 +2760,7 @@ function sendWhatsAppLead() {
 }
 
 /* ==================== FORM SUBMISSIONS WITH VALIDATION ==================== */
-function handleLeadSubmit(e) {
+async function handleLeadSubmit(e) {
   e.preventDefault();
   const form = e.target;
   form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
@@ -2616,15 +2851,31 @@ function handleLeadSubmit(e) {
     preferredBhk: null
   };
 
-  document.getElementById("enquiryAlert")?.classList.remove("hidden");
-  form.reset();
-  resetCountrySelector(form);
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalBtnContent = submitBtn ? submitBtn.innerHTML : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Submitting...';
+  }
 
-  openWhatsAppChat(leadData);
+  const result = await sendLeadToApi(leadData);
+
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnContent;
+  }
+
+  if (result.success) {
+    showEnquiryStatusModal('success', leadData);
+    form.reset();
+    resetCountrySelector(form);
+  } else {
+    showEnquiryStatusModal('failure', leadData, result.error);
+  }
   return false;
 }
 
-function handleDetailLeadSubmit(e) {
+async function handleDetailLeadSubmit(e) {
   e.preventDefault();
   const form = e.target;
   form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
@@ -2705,11 +2956,27 @@ function handleDetailLeadSubmit(e) {
     bhk: selectedUnit
   };
 
-  alert("Thank you! Opening WhatsApp to share your priority visit details with our advisory desk.");
-  form.reset();
-  resetCountrySelector(form);
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalBtnContent = submitBtn ? submitBtn.innerHTML : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Submitting...';
+  }
 
-  openWhatsAppChat(leadData);
+  const result = await sendLeadToApi(leadData);
+
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnContent;
+  }
+
+  if (result.success) {
+    showEnquiryStatusModal('success', leadData);
+    form.reset();
+    resetCountrySelector(form);
+  } else {
+    showEnquiryStatusModal('failure', leadData, result.error);
+  }
   return false;
 }
 function renderBuilderFaq(faqs) {

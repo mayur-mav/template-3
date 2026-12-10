@@ -64,7 +64,7 @@
         },
       };
     </script>
-    <link rel="stylesheet" href="css/styles.css?v=4.0" />
+    <link rel="stylesheet" href="css/styles.css?v=4.1" />
 
     <!-- Font Awesome Icons (Non-Render-Blocking) -->
     <link
@@ -1602,12 +1602,20 @@
         </div>
     </div>
 
+    <!-- ENQUIRY STATUS MODAL (SUCCESS & FAILURE POPUP) -->
+    <div class="modal-overlay" id="enquiryStatusModal" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
+      <div class="modal-box status-modal-box">
+        <button class="modal-close-btn" type="button" aria-label="Close dialog" onclick="closeModal('enquiryStatusModal')">&times;</button>
+        <div id="statusModalContent"></div>
+      </div>
+    </div>
+
     <!-- FLOATING WHATSAPP BUTTON -->
     <a href="https://api.whatsapp.com/send/?phone=917411662228&text=Hi%2C+I+am+interested+in+Bhartiya+Group+projects+in+Bangalore.+Please+share+brochures%2C+pricing+details%2C+and+ongoing%2Fnew+launch+offers." target="_blank" rel="noopener noreferrer" class="floating-wa-btn" aria-label="Chat on WhatsApp" onclick="openWhatsAppModal(); return false;">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <script type="module" src="js/main.js?v=4.0"></script>
+    <script type="module" src="js/main.js?v=4.1"></script>
   
     <!-- MOBILE BOTTOM STICKY ACTION BAR -->
     <div id="mobileBottomBar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2 flex items-center justify-between gap-2 shadow-lg">

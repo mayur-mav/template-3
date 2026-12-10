@@ -4696,3 +4696,133 @@ html body .emi-donut-center-lbl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==================== ENQUIRY STATUS MODAL ==================== */
+.status-modal-box {
+  max-width: 500px;
+  padding: 32px 26px;
+  text-align: center;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.partner-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #065f46;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.status-modal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 8px 0 6px;
+  font-family: 'Playfair Display', serif;
+}
+
+.status-modal-greeting {
+  font-size: 0.96rem;
+  color: #475569;
+  margin-bottom: 16px;
+}
+
+.status-modal-desc {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.enquiry-summary-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.enquiry-summary-box .summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.enquiry-summary-box .summary-row:last-child {
+  border-bottom: 0;
+}
+
+.enquiry-summary-box .summary-label {
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.enquiry-summary-box .summary-val {
+  color: #0f172a;
+}
+
+.partner-quick-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.partner-quick-contact span {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.btn-partner-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 9px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn-partner-wa:hover {
+  background: #1ebc59;
+  color: #ffffff;
+}
+
+.status-fail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
