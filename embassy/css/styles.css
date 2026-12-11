@@ -4094,11 +4094,21 @@ footer a {
     flex: none !important;
     min-height: auto !important;
   }
+  .emi-chart-box {
+    justify-content: center !important;
+    gap: 32px !important;
+  }
+  .emi-chart-box .emi-chart-legend {
+    flex: 0 1 auto !important;
+  }
 }
 
 @media (max-width: 640px) {
   .emi-calculator-container {
     padding: 16px !important;
+    gap: 16px !important;
+  }
+  .emi-chart-box {
     gap: 16px !important;
   }
   .emi-breakdown-table {
