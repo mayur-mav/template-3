@@ -4946,8 +4946,195 @@ html body .emi-donut-center-lbl {
   cursor: wait;
 }
 
+/* Keep the floor plan form inside the viewport on every screen */
+.modal-overlay#floorPlanLeadModal {
+  padding: 16px;
+}
+
+.wa-popup-box.fp-lead-box {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.fp-lead-box *,
+.fp-lead-box *::before,
+.fp-lead-box *::after {
+  box-sizing: border-box;
+}
+
+.fp-lead-box .phone-input-group {
+  min-width: 0;
+}
+
+.fp-lead-box .country-select-options {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.fp-lead-box .fp-lead-submit {
+  flex-shrink: 0;
+}
+
+/* Phones */
 @media (max-width: 480px) {
-  .fp-lead-box {
-    padding: 30px 18px 22px;
+  .modal-overlay#floorPlanLeadModal {
+    padding: 12px;
+  }
+
+  .wa-popup-box.fp-lead-box {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 26px 18px 20px;
+    border-radius: 14px;
+  }
+
+  .fp-lead-box .modal-close-btn {
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 1.2rem;
+  }
+
+  .fp-lead-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+  }
+
+  .fp-lead-box h2.serif-font {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+    padding: 0 28px;
+  }
+
+  .fp-lead-box .wa-popup-subtitle {
+    font-size: 0.84rem;
+    margin-bottom: 16px;
+  }
+
+  .fp-lead-form .form-group {
+    margin-bottom: 12px;
+  }
+
+  /* 16px inputs stop iOS Safari zooming in on focus */
+  .fp-lead-input,
+  .fp-lead-box .phone-number-input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .fp-lead-box .country-select-trigger {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+
+  .fp-lead-helper {
+    font-size: 0.75rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .fp-lead-helper i {
+    margin-top: 2px;
+  }
+
+  .fp-lead-submit {
+    min-height: 46px;
+    margin-top: 12px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Short screens (iPhone SE, small Androids, browser bars open) */
+@media (max-height: 720px) {
+  .wa-popup-box.fp-lead-box {
+    padding-top: 22px;
+    padding-bottom: 18px;
+  }
+
+  .fp-lead-icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+  }
+
+  .fp-lead-box h2.serif-font {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+
+  .fp-lead-box .wa-popup-subtitle {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .fp-lead-form .form-group {
+    margin-bottom: 10px;
+  }
+
+  .fp-lead-label {
+    margin-bottom: 4px;
+  }
+
+  .fp-lead-input,
+  .fp-lead-box .phone-number-input,
+  .fp-lead-box .country-select-trigger {
+    min-height: 42px;
+  }
+
+  .fp-lead-helper {
+    margin-top: 2px;
+  }
+
+  .fp-lead-submit {
+    min-height: 44px;
+    margin-top: 10px;
+  }
+}
+
+/* Very narrow phones (320px) */
+@media (max-width: 360px) {
+  .wa-popup-box.fp-lead-box {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .fp-lead-box h2.serif-font {
+    font-size: 1.15rem;
+  }
+
+  .fp-lead-box .country-select-trigger {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .fp-lead-box .phone-number-input {
+    padding: 8px 10px;
+  }
+}
+
+/* Landscape phones: drop decoration so the fields fit */
+@media (max-height: 500px) {
+  .fp-lead-icon,
+  .fp-lead-helper {
+    display: none;
+  }
+
+  .fp-lead-box .wa-popup-subtitle {
+    margin-bottom: 10px;
   }
 }
