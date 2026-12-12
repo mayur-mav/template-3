@@ -1926,7 +1926,135 @@ function triggerEnquiryScroll() {
   if (projectTitle) setEnquiryProject(projectTitle);
 }
 function requestFloorPlanBrochure() {
-  triggerEnquiryScroll();
+  openFloorPlanLeadModal();
+}
+
+function openFloorPlanLeadModal() {
+  const modal = document.getElementById('floorPlanLeadModal');
+  const form = document.getElementById('floorPlanLeadForm');
+  if (!modal || !form) {
+    triggerEnquiryScroll();
+    return;
+  }
+
+  form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+  form.querySelectorAll('.field-error-msg').forEach(el => el.remove());
+
+  const projectTitle = activeProject ? activeProject.title : WHATSAPP_CONFIG.defaultProject;
+  const currentUnit = (document.getElementById('fpTitle')?.textContent || '').trim();
+  const unitSelect = document.getElementById('fpLeadUnit');
+  if (unitSelect) {
+    const plans = (activeProject?.floorPlans || []).map(fp => fp.type).filter(Boolean);
+    const unique = [...new Set(plans)];
+    unitSelect.replaceChildren();
+    const placeholder = new Option('Select a unit type', '');
+    placeholder.disabled = true;
+    unitSelect.appendChild(placeholder);
+    unique.forEach(type => unitSelect.appendChild(new Option(type, type)));
+    unitSelect.value = unique.includes(currentUnit) ? currentUnit : (unique.length === 1 ? unique[0] : '');
+  }
+
+  const subtitle = document.getElementById('fpLeadSubtitle');
+  if (subtitle) {
+    subtitle.textContent = `Share your details and our advisor will send the official ${currentUnit ? currentUnit + ' ' : ''}floor plan PDF for ${projectTitle}.`;
+  }
+
+  modal.hidden = false;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('fpLeadName')?.focus(), 50);
+}
+
+async function handleFloorPlanLeadSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  if (form.dataset.submitting === 'true') return false;
+  form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+  form.querySelectorAll('.field-error-msg').forEach(el => el.remove());
+
+  const nameInput = document.getElementById('fpLeadName');
+  const phoneInput = document.getElementById('fpLeadPhone');
+  const unitSelect = document.getElementById('fpLeadUnit');
+
+  let firstInvalid = null;
+  const fail = (el, msg) => {
+    showFieldError(el, msg);
+    if (!firstInvalid) firstInvalid = el;
+  };
+
+  const nameVal = (nameInput?.value || '').replace(/\s+/g, ' ').trim();
+  if (!nameVal) {
+    fail(nameInput, 'Please enter your full name');
+  } else if (nameVal.length < 2) {
+    fail(nameInput, 'Please enter a valid name (at least 2 characters)');
+  } else if (!/^[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F .'-]*$/.test(nameVal)) {
+    fail(nameInput, 'Name can only contain letters, spaces, dots, hyphens and apostrophes');
+  }
+
+  const country = getSelectedCountryForInput(phoneInput);
+  let digits = (phoneInput?.value || '').replace(/\D/g, '');
+  if (!digits) {
+    fail(phoneInput, 'Please enter your mobile number');
+  } else if (!country.prefixRegex.test(digits)) {
+    fail(phoneInput, `${country.name} mobile numbers must start with ${country.startDesc}.`);
+  } else if (digits.length < country.min || digits.length > country.max) {
+    fail(phoneInput, country.min === country.max
+      ? `Enter a valid ${country.min}-digit ${country.name} mobile number.`
+      : `Enter a valid ${country.min}-${country.max}-digit ${country.name} mobile number.`);
+  } else if (country.pattern && !country.pattern.test(digits)) {
+    fail(phoneInput, `Please enter a valid ${country.name} mobile number (e.g. ${country.example}).`);
+  }
+
+  const unitVal = unitSelect ? unitSelect.value : '';
+  if (unitSelect && unitSelect.options.length > 1 && !unitVal) {
+    fail(unitSelect, 'Please select a unit type');
+  }
+
+  if (firstInvalid) {
+    firstInvalid.focus();
+    return false;
+  }
+
+  if (country.code === 'IN') digits = sanitizeIndianPhone(digits);
+  const formattedPhone = `${country.dial} ${digits}`;
+  const projectTitle = activeProject ? activeProject.title : (document.getElementById('detailTitle')?.textContent || WHATSAPP_CONFIG.defaultProject);
+
+  const leadData = {
+    fullName: nameVal,
+    name: nameVal,
+    phone: formattedPhone,
+    mobileNumber: formattedPhone,
+    email: '',
+    project: projectTitle,
+    preferredBhk: unitVal,
+    bhk: unitVal
+  };
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalBtnContent = submitBtn ? submitBtn.innerHTML : '';
+  form.dataset.submitting = 'true';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Submitting...';
+  }
+
+  const result = await sendLeadToApi(leadData);
+
+  form.dataset.submitting = 'false';
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnContent;
+  }
+
+  closeModal('floorPlanLeadModal');
+  if (result.success) {
+    form.reset();
+    resetCountrySelector(form);
+    showEnquiryStatusModal('success', leadData);
+  } else {
+    showEnquiryStatusModal('failure', leadData, result.error);
+  }
+  return false;
 }
 /* ==================== COUNTRY CODES & PHONE INPUT VALIDATION ==================== */
 const COUNTRY_CODES = [
@@ -3466,6 +3594,9 @@ window.openWhatsAppModal = openWhatsAppModal;
 window.sendWhatsAppLead = sendWhatsAppLead;
 window.handleLeadSubmit = handleLeadSubmit;
 window.handleDetailLeadSubmit = handleDetailLeadSubmit;
+window.requestFloorPlanBrochure = requestFloorPlanBrochure;
+window.openFloorPlanLeadModal = openFloorPlanLeadModal;
+window.handleFloorPlanLeadSubmit = handleFloorPlanLeadSubmit;
 window.WHATSAPP_CONFIG = WHATSAPP_CONFIG;
 window.COUNTRY_CODES = COUNTRY_CODES;
 
@@ -3475,11 +3606,13 @@ document.addEventListener('click', (event) => {
     closeModal('waPopModal');
     closeModal('whatsappDialog');
   }
+  if (event.target.id === 'floorPlanLeadModal') closeModal('floorPlanLeadModal');
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
     closeModal('waPopModal');
     closeModal('whatsappDialog');
+    if (document.getElementById('floorPlanLeadModal')?.classList.contains('active')) closeModal('floorPlanLeadModal');
   }
 });
 

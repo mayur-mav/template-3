@@ -59,7 +59,7 @@
         },
       };
     </script>
-    <link rel="stylesheet" href="css/styles.css?v=4.1" />
+    <link rel="stylesheet" href="css/styles.css?v=4.2" />
 
     <!-- Font Awesome Icons (Non-Render-Blocking) -->
     <link
@@ -1775,6 +1775,68 @@
         </div>
     </div>
 
+    <!-- FLOOR PLAN PDF LEAD MODAL -->
+    <div class="modal-overlay" id="floorPlanLeadModal" role="dialog" aria-modal="true" aria-labelledby="fpLeadModalTitle" hidden>
+        <div class="modal-box wa-popup-box fp-lead-box">
+            <button class="modal-close-btn" type="button" aria-label="Close floor plan form" onclick="closeModal('floorPlanLeadModal')">&times;</button>
+            <div class="fp-lead-icon">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            </div>
+            <h2 class="serif-font" id="fpLeadModalTitle">Download High-Res Floor Plan</h2>
+            <p class="wa-popup-subtitle" id="fpLeadSubtitle">
+                Share your details and our advisor will send the official floor plan PDF to you.
+            </p>
+            <form id="floorPlanLeadForm" class="fp-lead-form" onsubmit="handleFloorPlanLeadSubmit(event)" novalidate>
+                <div class="form-group">
+                    <label class="fp-lead-label" for="fpLeadName">Your Name *</label>
+                    <input type="text" id="fpLeadName" name="fullName" class="form-input fp-lead-input" placeholder="Full Name" autocomplete="name" maxlength="60" required>
+                </div>
+                <div class="form-group">
+                    <label class="fp-lead-label" for="fpLeadPhone">Phone Number *</label>
+                    <div class="phone-input-group">
+                        <div class="country-select" id="fpLeadCountrySelect">
+                            <button type="button" class="country-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Country Dial Code">
+                                <span class="country-select-current">IN +91</span>
+                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                            <div class="country-select-options" role="listbox" aria-label="Country Code List" hidden>
+                            <button type="button" class="country-select-option" role="option" aria-selected="true" data-code="IN" data-dial="+91">IN +91</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AE" data-dial="+971">AE +971</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="US" data-dial="+1">US +1</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="UK" data-dial="+44">UK +44</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SG" data-dial="+65">SG +65</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="AU" data-dial="+61">AU +61</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="SA" data-dial="+966">SA +966</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="QA" data-dial="+974">QA +974</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="OM" data-dial="+968">OM +968</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="KW" data-dial="+965">KW +965</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="BH" data-dial="+973">BH +973</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="NZ" data-dial="+64">NZ +64</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="DE" data-dial="+49">DE +49</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="HK" data-dial="+852">HK +852</button>
+                            <button type="button" class="country-select-option" role="option" aria-selected="false" data-code="MY" data-dial="+60">MY +60</button>
+                            </div>
+                            <input type="hidden" name="countryCode" value="IN">
+                            <input type="hidden" name="dialCode" value="+91">
+                        </div>
+                        <input type="tel" id="fpLeadPhone" name="phone" class="form-input phone-number-input" placeholder="10-digit mobile number" autocomplete="tel-national" maxlength="10" inputmode="numeric" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="fp-lead-label" for="fpLeadUnit">Floor Plan / Unit Type *</label>
+                    <select id="fpLeadUnit" name="preferredUnitType" class="form-input fp-lead-input" required></select>
+                </div>
+                <div class="wa-popup-helper fp-lead-helper">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>Your details are safe. No spam, only the plan you asked for.</span>
+                </div>
+                <button type="submit" class="fp-lead-submit">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> Get Floor Plan PDF
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- ENQUIRY STATUS MODAL (SUCCESS & FAILURE POPUP) -->
     <div class="modal-overlay" id="enquiryStatusModal" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
       <div class="modal-box status-modal-box">
@@ -1788,7 +1850,7 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <script type="module" src="js/main.js?v=4.1"></script>
+    <script type="module" src="js/main.js?v=4.2"></script>
   
     <!-- MOBILE BOTTOM STICKY ACTION BAR -->
     <div id="mobileBottomBar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2 flex items-center justify-between gap-2 shadow-lg">
